@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "product": "NeroNet",
-  "release": "2.2.1",
-  "basedOn": "2.2.0",
+  "release": "2.2.2",
+  "basedOn": "2.2.1",
   "controlAbi": 9,
-  "sourceCommit": "1f36d0627d7a6e2783708b2d15d1659fc2ac4948",
-  "sourceIdentity": "85e17daa811b942109d767ccb114bb7508fef73c6e7b49ce3a7dd5d9daa2e666",
-  "ruleId": "7e311f153bc417813251facec7f24b3e04413bb39c004eb32abeff19ef964242",
+  "sourceCommit": "c5868f5732535422c8ad3f0f11f4054946b7d5bc",
+  "sourceIdentity": "abe18dde9246e04fae8401c147e9874a0f9fb67e745b1c54329242c98ca96c4d",
+  "ruleId": "bf028aed0b59389d80d5f8bebd43624b09eaea47d12be756e6d3ffbcd7611b08",
   "compiler": "MSVC 14.44.35207 x64",
   "windowsSdk": "10.0.26100.0",
   "compileFlags": [
@@ -26,17 +26,17 @@
     "childLocator": false
   },
   "changes": [
-    "Release policy: QunAlbum.trpc.qzone.webapp_qun_media.QunMedia.GetAlbumList (group albums) allowed"
+    "Discovery: the table store and the executor accessor are found by register and control-flow boundaries instead of instruction counts"
   ],
   "artifacts": [
     {
       "name": "neronet_native_host.exe",
-      "sha256": "a9caab396550a3e4ba0d866934c0a0d47c45342432ac13564ace05c0f76d285c",
-      "sameAsPrevious": true
+      "sha256": "55b55dea48f5160ce88c0cef16de0008533a6c4bc5638df63530fe21abbfda25",
+      "sameAsPrevious": false
     },
     {
       "name": "neronet_live_binding.dll",
-      "sha256": "a61d47566802730bfefb3de1e95f393ea01f4a5c7aa6f66107e3311fad198719",
+      "sha256": "348aa2608467e054dd6bf32f9f8c76350e4ba8678f1f43488fc1d409aa7bcc8f",
       "sameAsPrevious": false
     },
     {

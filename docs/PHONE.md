@@ -108,4 +108,4 @@ QQ 命令已覆盖日常管理。需要 OneBot 连接、动作权限、日志、
 
 - API Key、Bark 链接、SendKey 只私聊发给机器人。
 - 服务器、两个管理界面都使用强密码，管理界面开启两步验证。
-- 想先核对安装脚本本身的签名再运行：见 Docker 包（`NeroNet-2.2.1-docker.zip`）里 README 的「一键安装」。
+- 想先核对安装脚本本身的签名再运行：见 Docker 包（`NeroNet-2.2.2-docker.zip`）里 README 的「一键安装」。

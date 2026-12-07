@@ -49,10 +49,10 @@ var init_product = __esm({
     "product.json"() {
         product_default = {
             name: "NeroNet",
-            version: "2.2.1",
+            version: "2.2.2",
             slug: "neronet",
             copyrightHolder: "NeroNet 项目组",
-            ownershipStatement: "Copyright 2026 NeroNet 项目组 · PolyForm Noncommercial 1.0.0"
+            ownershipStatement: "Copyright 2026 NeroNet 项目组 · NeroNet 许可协议"
         };
     }
 });

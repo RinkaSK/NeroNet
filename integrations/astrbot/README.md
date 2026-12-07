@@ -1,6 +1,6 @@
 # NeroNet × AstrBot 接入指南
 
-适用版本：NeroNet 2.2.1（Windows 版；Linux 版的说明在 Linux 包里）；AstrBot 4.x（测试使用 AstrBot v4.29.4 和 v4.30.0-alpha.1）。
+适用版本：NeroNet 2.2.2（Windows 版；Linux 版的说明在 Linux 包里）；AstrBot 4.x（测试使用 AstrBot v4.29.4 和 v4.30.0-alpha.1）。
 
 本目录的文件：本指南、`connect-astrbot.bat`（双击运行）、`Connect-AstrBot.ps1`（一步配置脚本）和它调用的 `connect-astrbot.mjs`。
 

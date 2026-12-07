@@ -1,8 +1,8 @@
 {
   "schema": 3,
   "controlAbi": 9,
-  "buildEvidenceSha256": "1a05c56c916a72d69c2fd8d628f897b03b9bbed541ca6a3bf9d9648af2a3dfb8",
-  "bindingRuleId": "7e311f153bc417813251facec7f24b3e04413bb39c004eb32abeff19ef964242",
+  "buildEvidenceSha256": "54eb35eda16ae7d3f54296ca934fcb3b8f002e735f94ac02b679d8e8c1f01f25",
+  "bindingRuleId": "bf028aed0b59389d80d5f8bebd43624b09eaea47d12be756e6d3ffbcd7611b08",
   "artifacts": [
     {
       "name": "licenses/Capstone-LICENSE.txt",
@@ -22,12 +22,12 @@
     {
       "name": "neronet_live_binding.dll",
       "bytes": 404992,
-      "sha256": "a61d47566802730bfefb3de1e95f393ea01f4a5c7aa6f66107e3311fad198719"
+      "sha256": "348aa2608467e054dd6bf32f9f8c76350e4ba8678f1f43488fc1d409aa7bcc8f"
     },
     {
       "name": "neronet_native_host.exe",
-      "bytes": 3035648,
-      "sha256": "a9caab396550a3e4ba0d866934c0a0d47c45342432ac13564ace05c0f76d285c"
+      "bytes": 3039232,
+      "sha256": "55b55dea48f5160ce88c0cef16de0008533a6c4bc5638df63530fe21abbfda25"
     },
     {
       "name": "neronet_receive_consumer.dll",

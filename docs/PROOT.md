@@ -50,12 +50,12 @@ apt install -y ./linuxqq.deb
 
 ```sh
 cd ~
-wget https://github.com/RinkaSK/NeroNet/releases/download/v2.2.1/NeroNet-2.2.1-linux-arm64-with-node.tar.gz
-tar -xzf NeroNet-2.2.1-linux-arm64-with-node.tar.gz
-cd NeroNet-2.2.1-linux-arm64-with-node
+wget https://github.com/RinkaSK/NeroNet/releases/download/v2.2.2/NeroNet-2.2.2-linux-arm64-with-node.tar.gz
+tar -xzf NeroNet-2.2.2-linux-arm64-with-node.tar.gz
+cd NeroNet-2.2.2-linux-arm64-with-node
 ```
 
-有更新的版本时，把命令里的 `2.2.1` 换成[发布页](https://github.com/RinkaSK/NeroNet/releases/latest)上的版本号。
+有更新的版本时，把命令里的 `2.2.2` 换成[发布页](https://github.com/RinkaSK/NeroNet/releases/latest)上的版本号。
 
 ## 4. 启动和登录
 
@@ -70,7 +70,7 @@ NeroNet 会自动识别 PRoot，启动虚拟显示和 QQ，不需要改配置。
 
    ```sh
    proot-distro login ubuntu
-   cd ~/NeroNet-2.2.1-linux-arm64-with-node
+   cd ~/NeroNet-2.2.2-linux-arm64-with-node
    ./login-qr.sh
    ```
 
@@ -91,7 +91,7 @@ cat data/webui-initial-password.txt
 
 - **不要关闭运行 `./start.sh` 的那个 Termux 会话**，它结束时 NeroNet 和 QQ 也会结束。可以切到后台、锁屏。
 - 停止：在另一个会话里进入 Ubuntu 和 NeroNet 目录，运行 `./stop.sh`。
-- 手机重启后：打开 Termux，依次运行 `termux-wake-lock`、`proot-distro login ubuntu`、`cd ~/NeroNet-2.2.1-linux-arm64-with-node`、`./start.sh`。勾选过自动登录的话不用再扫码。
+- 手机重启后：打开 Termux，依次运行 `termux-wake-lock`、`proot-distro login ubuntu`、`cd ~/NeroNet-2.2.2-linux-arm64-with-node`、`./start.sh`。勾选过自动登录的话不用再扫码。
 
 ## 7. 更新
 

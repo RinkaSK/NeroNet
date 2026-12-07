@@ -21,10 +21,10 @@
 </p>
 
 <p align="center">
-  <img alt="版本" src="https://img.shields.io/badge/version-2.2.1-a83650">
+  <img alt="版本" src="https://img.shields.io/badge/version-2.2.2-a83650">
   <img alt="平台" src="https://img.shields.io/badge/platform-Windows%20x64%20%7C%20Linux%20x64%20%7C%20Linux%20ARM64-555">
   <img alt="协议" src="https://img.shields.io/badge/OneBot-v11-555">
-  <img alt="许可" src="https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-555">
+  <img alt="许可" src="https://img.shields.io/badge/license-NeroNet%20License-555">
 </p>
 
 ---
@@ -49,13 +49,13 @@ NeroNet 让一个已登录的 QQ 作为 **OneBot v11** 实现端运行：QQ 消�
 
 | 文件 | 大小 | 适合 |
 |---|---|---|
-| `NeroNet-2.2.1-win-x64-with-node.zip` | 约 37 MB | Windows，**推荐**。附带官方 Node.js 24.22.1，解压即可使用 |
-| `NeroNet-2.2.1-win-x64.zip` | 约 4 MB | Windows，已经安装了 Node.js 24（x64）的电脑 |
-| `NeroNet-2.2.1-linux-x64-with-node.tar.gz` | 约 48 MB | Linux x64，**推荐**。附带 Node.js 24.22.1 |
-| `NeroNet-2.2.1-linux-x64.tar.gz` | 约 5 MB | Linux x64，已经安装了 Node.js 24 的机器 |
-| `NeroNet-2.2.1-linux-arm64-with-node.tar.gz` | 约 47 MB | Linux ARM64，**推荐**。附带 Node.js 24.22.1 |
-| `NeroNet-2.2.1-linux-arm64.tar.gz` | 约 5 MB | Linux ARM64，已经安装了 Node.js 24 的机器 |
-| `NeroNet-2.2.1-docker.zip` | 很小 | Docker 构建文件（x86-64 和 ARM64 通用），不含镜像 |
+| `NeroNet-2.2.2-win-x64-with-node.zip` | 约 37 MB | Windows，**推荐**。附带官方 Node.js 24.22.1，解压即可使用 |
+| `NeroNet-2.2.2-win-x64.zip` | 约 4 MB | Windows，已经安装了 Node.js 24（x64）的电脑 |
+| `NeroNet-2.2.2-linux-x64-with-node.tar.gz` | 约 48 MB | Linux x64，**推荐**。附带 Node.js 24.22.1 |
+| `NeroNet-2.2.2-linux-x64.tar.gz` | 约 5 MB | Linux x64，已经安装了 Node.js 24 的机器 |
+| `NeroNet-2.2.2-linux-arm64-with-node.tar.gz` | 约 47 MB | Linux ARM64，**推荐**。附带 Node.js 24.22.1 |
+| `NeroNet-2.2.2-linux-arm64.tar.gz` | 约 5 MB | Linux ARM64，已经安装了 Node.js 24 的机器 |
+| `NeroNet-2.2.2-docker.zip` | 很小 | Docker 构建文件（x86-64 和 ARM64 通用），不含镜像 |
 | `install-docker.sh` | 很小 | Linux 服务器一行安装（Docker），见 [手机部署](docs/PHONE.md) |
 
 同一平台的两个包只差一个 Node.js。Releases 页面列出了每个压缩包的 SHA-256；解压后包内每个文件的 SHA-256 在 `SHA256SUMS.txt` 里，启动时会自动核对。
@@ -71,7 +71,7 @@ NeroNet 让一个已登录的 QQ 作为 **OneBot v11** 实现端运行：QQ 消�
 
 ## 快速开始
 
-1. 下载 `NeroNet-2.2.1-win-x64-with-node.zip`，解压到自己的用户目录下的一个文件夹，例如 `C:\Users\<用户名>\NeroNet`（多人使用的电脑上，不要放在 `D:\` 这类所有账户都能修改的位置；NeroNet 第一次启动时会把 data 文件夹设为只有当前用户可以访问）。解压前可以在 zip 的“属性”里勾选“解除锁定”；否则第一次双击 start.bat 时 Windows 可能提示“无法验证发布者”，点“运行”即可。
+1. 下载 `NeroNet-2.2.2-win-x64-with-node.zip`，解压到自己的用户目录下的一个文件夹，例如 `C:\Users\<用户名>\NeroNet`（多人使用的电脑上，不要放在 `D:\` 这类所有账户都能修改的位置；NeroNet 第一次启动时会把 data 文件夹设为只有当前用户可以访问）。解压前可以在 zip 的“属性”里勾选“解除锁定”；否则第一次双击 start.bat 时 Windows 可能提示“无法验证发布者”，点“运行”即可。
 2. 登录机器人 QQ。也可以先启动 NeroNet 再登录，NeroNet 会在 QQ 登录后自动接入。
 3. 双击 `start.bat`。窗口里会显示接入的 QQ 进程、当前状态和管理界面地址：
 
@@ -123,7 +123,7 @@ Linux 版与 Windows 版是同一个应用：OneBot 服务、动作、管理界�
 - 组件在 QQ 启动时加载，所以接入一个已在运行的 QQ 需要把它重启一次（NeroNet 会自动进行，也可以关闭）。
 - 识别 QQ 的结果保存在 `~/.cache/NeroNet/binding-cache`。
 
-Docker 镜像不直接提供，需要用 `NeroNet-2.2.1-docker.zip` 里的构建文件自己构建，用法见其中的 README。`install-docker.sh` 会自动完成构建、扫码登录和 AstrBot 接入，只有手机时见 [手机部署](docs/PHONE.md)。
+Docker 镜像不直接提供，需要用 `NeroNet-2.2.2-docker.zip` 里的构建文件自己构建，用法见其中的 README。`install-docker.sh` 会自动完成构建、扫码登录和 AstrBot 接入，只有手机时见 [手机部署](docs/PHONE.md)。
 
 ## 接入机器人框架
 
@@ -138,8 +138,8 @@ AstrBot 和 qq-bridge 都是独立的第三方项目，与 NeroNet 没有关联�
 ## 测试情况
 
 - **QQ 版本**：NeroNet 不限定 QQ 版本，遇到新版本会先识别再接入。Windows 版测试过的是 QQ 9.9.25 及以后的版本，更早的版本请先更新 QQ。QQ 以后的版本如果改动了内部结构，可能识别不了，这时会显示原因，不会带着问题运行；可以先把 NeroNet 更新到最新版本再试，或者[提交 issue](../../issues)。
-- **Windows**：2.2.1 的发行包在 QQ 9.9.37 上测试了全部动作和空闲占用（入站消息和回复在 2.2.0 上测试过）；QQ 9.9.31 至 9.9.38（测试版）测试了识别、接入和消息收发；Windows 10 22H2 测试了识别。
-- **Linux x64 和 ARM64**：2.2.1 的发行包测试了全部动作和空闲占用：x64 在 Docker 里（Linux QQ 3.2.36 测试版，以及 QQ 自动更新后的 3.2.36-55173），ARM64 在 PRoot 里（Linux QQ 3.2.35）；2.2.0 在 Ubuntu 24.04 上另外测试了入站消息和回复。更早版本的发行包分别在 Ubuntu 24.04 和 Linux QQ 3.2.35 上完整测试：全部动作（消息、媒体、文件、转发、互动、QQ 空间、群管理、群公告、好友和加群请求）、入站消息和回复、断网恢复、QQ 退出或被挤下线后的自动重新接入、更新换版本、管理界面、AstrBot 和 qq-bridge 的接入，消息走向在 QQ 的两种内部通道上都测过。x64 还在 Linux QQ 3.2.33、3.2.34 上测试了识别、接入和消息收发，并在 Linux QQ 3.2.36（测试版）上完整测试。
+- **Windows**：2.2.2 的发行包在 QQ 9.9.37 上测试了登录、接入和动作，2.2.1 测试了全部动作和空闲占用（入站消息和回复在 2.2.0 上测试过）；QQ 9.9.31 至 9.9.38（测试版）测试了识别、接入和消息收发；Windows 10 22H2 测试了识别。
+- **Linux x64 和 ARM64**：2.2.2 的发行包在 x64 Docker（Linux QQ 3.2.35）和 ARM64 PRoot（Linux QQ 3.2.36-55173）上测试了登录、接入和动作；2.2.1 的发行包测试了全部动作和空闲占用：x64 在 Docker 里（Linux QQ 3.2.36 测试版，以及 QQ 自动更新后的 3.2.36-55173），ARM64 在 PRoot 里（Linux QQ 3.2.35）；2.2.0 在 Ubuntu 24.04 上另外测试了入站消息和回复。更早版本的发行包分别在 Ubuntu 24.04 和 Linux QQ 3.2.35 上完整测试：全部动作（消息、媒体、文件、转发、互动、QQ 空间、群管理、群公告、好友和加群请求）、入站消息和回复、断网恢复、QQ 退出或被挤下线后的自动重新接入、更新换版本、管理界面、AstrBot 和 qq-bridge 的接入，消息走向在 QQ 的两种内部通道上都测过。x64 还在 Linux QQ 3.2.33、3.2.34 上测试了识别、接入和消息收发，并在 Linux QQ 3.2.36（测试版）上完整测试。
 - **Docker**：x86-64 和 ARM64 镜像都测试了构建、扫码登录、自动登录、重启和停止，以及容器内的动作；也测试了限制 CPU（x86-64 0.1 个核心、ARM64 0.2 个）时的接入。一行安装（`install-docker.sh`）在 x86-64 和 ARM64 服务器上测试了全新安装、扫码登录、AstrBot 接入、QQ 管理命令和大模型对话。
 - **稳定性**：没有做过长时间连续运行的专门测试。
 - 不支持的消息类型、未测试的场景等细节见 [已知限制](docs/KNOWN_LIMITS.md)。
@@ -182,7 +182,7 @@ AstrBot 和 qq-bridge 都是独立的第三方项目，与 NeroNet 没有关联�
 | [AstrBot 接入](integrations/astrbot/README.md) | 同机、跨机器、Docker，测试过的插件 |
 | [qq-bridge 接入](integrations/qq-bridge/README.md) | 适配器、DSH Web 和桌面客户端、与 AstrBot 共存 |
 | [使用须知](EULA.md)、[数据说明](PRIVACY.md) | 首次登录管理界面时需要确认 |
-| Linux 包内的 `README.md`、`docs/`；`NeroNet-2.2.1-docker.zip` 内的 `README.md` | Linux（x64 / ARM64）和 Docker 的安装、运行、部署和已知限制 |
+| Linux 包内的 `README.md`、`docs/`；`NeroNet-2.2.2-docker.zip` 内的 `README.md` | Linux（x64 / ARM64）和 Docker 的安装、运行、部署和已知限制 |
 
 ## 目录
 
@@ -199,7 +199,7 @@ AstrBot 和 qq-bridge 都是独立的第三方项目，与 NeroNet 没有关联�
 | `docs\` | 部署说明、已知限制、部署配置示例 |
 | `scripts\` | 校验、安装、导出诊断包的 PowerShell 脚本；2.x 的启动和停止脚本（转到 `start.bat`、`stop.bat` 同样的命令，3.0 删除） |
 | `data\` | 运行后生成：配置、消息库、日志（识别 QQ 的结果另存于 `%LOCALAPPDATA%\NeroNet\binding-cache`） |
-| `LICENSE`、`LICENSE.zh-CN.md` | 许可证（英文原文）和中文参考译文 |
+| `LICENSE`、`LICENSE.zh-CN.md` | 许可协议（英文版和中文版） |
 | `THIRD_PARTY_NOTICES.md` | 第三方组件的许可 |
 | `SHA256SUMS.txt` | 包内全部文件的 SHA-256 |
 
@@ -212,11 +212,13 @@ AstrBot 和 qq-bridge 都是独立的第三方项目，与 NeroNet 没有关联�
 
 ## 许可
 
-NeroNet 按 **PolyForm Noncommercial License 1.0.0** 提供，许可全文见 [LICENSE](LICENSE)，中文参考译文见 [LICENSE.zh-CN.md](LICENSE.zh-CN.md)（两者不一致时以英文原文为准）。
+2.2.2 起，NeroNet 按 **NeroNet 许可协议** 提供，全文见 [LICENSE.zh-CN.md](LICENSE.zh-CN.md)（中文）和 [LICENSE](LICENSE)（英文），两者不一致时以中文版为准。2.2.1 及以前的版本仍按 PolyForm Noncommercial License 1.0.0。本协议不是开源许可，公开源代码和发行包只是为了透明、学习和非商业的自行部署。
 
-- 可以使用、修改和再分发，但只能用于**非商业用途**。个人、学习、研究和兴趣项目，以及学校、公益组织等都属于非商业用途。
-- 再分发（无论原样还是修改后）时，必须附上许可证全文或其链接，并保留这一行：`Required Notice: Copyright 2026 NeroNet 项目组`。
-- 本许可适用于 NeroNet 自身，包括 `native\` 中的编译产物。Native 组件只以编译产物形式提供。
-- 需要商业使用的，请联系 NeroNet 项目组另行授权。
+- 只能用于**非商业用途**。个人、学习、研究和兴趣项目，以及学校、公益组织等都属于非商业用途。
+- 可以修改，可以为自己或本组织内部构建安装包或容器镜像并部署到自己的设备上，可以向本仓库提交贡献，可以附带许可协议原样再分发完整的官方发行包。
+- **满足条件可以发布非官方的非商业版本**（修改版或容器镜像、整合包等）：不收费；显著标明“非官方”并附上本仓库链接；Native 组件原样取自官方发行包；不把官方 Logo 和角色形象用于发行版自身、不冒充官方；不捆绑 QQ 安装包；附带许可协议全文并保留声明。不满足的需要先取得书面授权。
+- `native\` 中的 Native 组件是专有组件：只能随完整的官方发行包安装运行，不得单独分发、修改或用于其他项目，不得反编译或逆向工程。发现安全问题请通过本仓库的私密安全报告告诉我们。
+- 可以描述性地提及 NeroNet，例如“适用于 NeroNet 的……（非官方）”；未经授权不得使用官方 Logo 和角色形象，不得把 NeroNet 用作自己产品的主名称，也不得暗示与项目组有关。
+- 商业用途（出售或转售、付费托管或代部署、并入付费产品、收费对外提供服务等）须事先取得书面授权。申请授权请在本仓库提交 Issue；涉及安全的问题请用私密安全报告。
 
 第三方组件按各自的许可提供，见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。`integrations\qq-bridge\adapter\` 中包含修改过的 qq-bridge 文件，受其上游许可（PolyForm Noncommercial 1.0.0）约束，详见该目录的 `LICENSE`。

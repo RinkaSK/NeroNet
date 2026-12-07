@@ -1,6 +1,6 @@
 # NeroNet 部署与更新
 
-适用版本：2.2.1（Windows 版）。示例中的路径和进程号请换成实际值。Linux（x64 / ARM64）和 Docker 的部署说明在各自的包和构建文件里。
+适用版本：2.2.2（Windows 版）。示例中的路径和进程号请换成实际值。Linux（x64 / ARM64）和 Docker 的部署说明在各自的包和构建文件里。
 
 ## 1. 准备
 
@@ -248,7 +248,7 @@ QQ 自身更新后，NeroNet 第一次接入新版本时会先识别（通常几
 | `get_group_todo_list` | 群待办列表（`message_id`、`message_seq`、`text`、时间）；消息不在本地记录里时 `message_id` 为 null |
 | `set_group_todo`、`complete_group_todo`、`cancel_group_todo` | 设置、完成、取消群待办，按 `message_id` 或 `group_id` 加 `message_seq` 指定消息；在 `group-notice` 档案里。设置需要机器人是管理员 |
 | `get_qun_album_list` | 群相册列表（`album_id`、`name`、`photo_count`、创建者、时间）（2.2.1） |
-| `upload_image_to_qun_album` | 上传一张图片到群相册：`group_id`、`album_id`（取自 `get_qun_album_list`）、`file`，`album_name` 可省略。上传中断时不会自动重传（2.2.1） |
+| `upload_image_to_qun_album` | 上传一张图片到群相册：`group_id`、`album_id`（取自 `get_qun_album_list`）、`file`，`album_name` 可省略。上传中断时不会自动重传（2.2.2） |
 | `clean_cache` | 清空图片缓存和下载目录，返回删除的文件数 |
 | `get_online_clients` | 机器人账号的在线设备。QQ 在设备变化时推送完整列表，这里返回本次运行中最近一次推送的列表；还没收到推送时为空 |
 | `set_group_kick_members` | 批量移出群成员，在 `group-admin` 档案里 |
@@ -291,7 +291,7 @@ QQ 自身更新后，NeroNet 第一次接入新版本时会先识别（通常几
    $node    = 'C:\Tools\node-v24.22.1-win-x64\node.exe'
    $profile = 'C:\NeroNet-config\deployment.json'
    .\scripts\Test-NeroNet.ps1 -NodePath $node
-   .\scripts\Install-NeroNet.ps1 -NodePath $node -DeploymentProfile $profile -Destination 'C:\NeroNet\2.2.1'
+   .\scripts\Install-NeroNet.ps1 -NodePath $node -DeploymentProfile $profile -Destination 'C:\NeroNet\2.2.2'
    ```
 
    安装脚本把文件复制到一个新目录并再次核对。目标目录已存在时拒绝执行，不会覆盖旧版本。
@@ -299,7 +299,7 @@ QQ 自身更新后，NeroNet 第一次接入新版本时会先识别（通常几
 3. 启动和停止：
 
    ```powershell
-   Set-Location 'C:\NeroNet\2.2.1'
+   Set-Location 'C:\NeroNet\2.2.2'
    & $node .\app\index.mjs start -DeploymentProfile $profile -HomeDirectory 'C:\NeroNet-data\bot'
    & $node .\app\index.mjs stop -HomeDirectory 'C:\NeroNet-data\bot'
    .\scripts\Export-Diagnostics.ps1 -HomeDirectory 'C:\NeroNet-data\bot'   # 导出诊断包
