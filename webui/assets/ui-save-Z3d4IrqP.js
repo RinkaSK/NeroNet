@@ -1,0 +1,1 @@
+async function e(e,t){let n=(await e.get(`/api/ui`)).config,r=await e.post(`/api/ui`,t(n),{acceptErrors:!0});if(!r.success)throw Error(r.message??`保存失败`);return r.config}export{e as t};

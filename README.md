@@ -21,7 +21,7 @@
 </p>
 
 <p align="center">
-  <img alt="版本" src="https://img.shields.io/badge/version-2.2.2-a83650">
+  <img alt="版本" src="https://img.shields.io/badge/version-2.3.0-a83650">
   <img alt="平台" src="https://img.shields.io/badge/platform-Windows%20x64%20%7C%20Linux%20x64%20%7C%20Linux%20ARM64-555">
   <img alt="协议" src="https://img.shields.io/badge/OneBot-v11-555">
   <img alt="许可" src="https://img.shields.io/badge/license-NeroNet%20License-555">
@@ -41,7 +41,7 @@ NeroNet 让一个已登录的 QQ 作为 **OneBot v11** 实现端运行：QQ 消�
 - **自动恢复**：QQ 重新登录或连接中断后自动重新接入；失败时写明原因和处理办法。
 - **管理界面**：在浏览器里查看状态、配置服务、看日志、调试动作，默认只允许本机访问。
 - **只用手机部署**：在 Linux 云服务器的网页终端运行一行命令，自动装好 QQ、NeroNet 和 AstrBot，日常在 QQ 里管理，见 [手机部署](docs/PHONE.md)。
-- **安卓手机直接运行**：在 Termux 的 Ubuntu（PRoot）里运行 Linux QQ 和 NeroNet，不需要服务器，见 [PRoot 教程](docs/PROOT.md)。
+- **安卓手机直接运行（实验性）**：在 Termux 的 Ubuntu（PRoot）里运行 Linux QQ 和 NeroNet，不需要服务器，见 [PRoot 教程](docs/PROOT.md)。
 
 ## 下载
 
@@ -49,13 +49,13 @@ NeroNet 让一个已登录的 QQ 作为 **OneBot v11** 实现端运行：QQ 消�
 
 | 文件 | 大小 | 适合 |
 |---|---|---|
-| `NeroNet-2.2.2-win-x64-with-node.zip` | 约 37 MB | Windows，**推荐**。附带官方 Node.js 24.22.1，解压即可使用 |
-| `NeroNet-2.2.2-win-x64.zip` | 约 4 MB | Windows，已经安装了 Node.js 24（x64）的电脑 |
-| `NeroNet-2.2.2-linux-x64-with-node.tar.gz` | 约 48 MB | Linux x64，**推荐**。附带 Node.js 24.22.1 |
-| `NeroNet-2.2.2-linux-x64.tar.gz` | 约 5 MB | Linux x64，已经安装了 Node.js 24 的机器 |
-| `NeroNet-2.2.2-linux-arm64-with-node.tar.gz` | 约 47 MB | Linux ARM64，**推荐**。附带 Node.js 24.22.1 |
-| `NeroNet-2.2.2-linux-arm64.tar.gz` | 约 5 MB | Linux ARM64，已经安装了 Node.js 24 的机器 |
-| `NeroNet-2.2.2-docker.zip` | 很小 | Docker 构建文件（x86-64 和 ARM64 通用），不含镜像 |
+| `NeroNet-2.3.0-win-x64-with-node.zip` | 约 37 MB | Windows，**推荐**。附带官方 Node.js 24.22.1，解压即可使用 |
+| `NeroNet-2.3.0-win-x64.zip` | 约 4 MB | Windows，已经安装了 Node.js 24（x64）的电脑 |
+| `NeroNet-2.3.0-linux-x64-with-node.tar.gz` | 约 48 MB | Linux x64，**推荐**。附带 Node.js 24.22.1 |
+| `NeroNet-2.3.0-linux-x64.tar.gz` | 约 5 MB | Linux x64，已经安装了 Node.js 24 的机器 |
+| `NeroNet-2.3.0-linux-arm64-with-node.tar.gz` | 约 47 MB | Linux ARM64，**推荐**。附带 Node.js 24.22.1 |
+| `NeroNet-2.3.0-linux-arm64.tar.gz` | 约 5 MB | Linux ARM64，已经安装了 Node.js 24 的机器 |
+| `NeroNet-2.3.0-docker.zip` | 很小 | Docker 构建文件（x86-64 和 ARM64 通用），不含镜像 |
 | `install-docker.sh` | 很小 | Linux 服务器一行安装（Docker），见 [手机部署](docs/PHONE.md) |
 
 同一平台的两个包只差一个 Node.js。Releases 页面列出了每个压缩包的 SHA-256；解压后包内每个文件的 SHA-256 在 `SHA256SUMS.txt` 里，启动时会自动核对。
@@ -71,7 +71,7 @@ NeroNet 让一个已登录的 QQ 作为 **OneBot v11** 实现端运行：QQ 消�
 
 ## 快速开始
 
-1. 下载 `NeroNet-2.2.2-win-x64-with-node.zip`，解压到自己的用户目录下的一个文件夹，例如 `C:\Users\<用户名>\NeroNet`（多人使用的电脑上，不要放在 `D:\` 这类所有账户都能修改的位置；NeroNet 第一次启动时会把 data 文件夹设为只有当前用户可以访问）。解压前可以在 zip 的“属性”里勾选“解除锁定”；否则第一次双击 start.bat 时 Windows 可能提示“无法验证发布者”，点“运行”即可。
+1. 下载 `NeroNet-2.3.0-win-x64-with-node.zip`，解压到自己的用户目录下的一个文件夹，例如 `C:\Users\<用户名>\NeroNet`（多人使用的电脑上，不要放在 `D:\` 这类所有账户都能修改的位置；NeroNet 第一次启动时会把 data 文件夹设为只有当前用户可以访问）。解压前可以在 zip 的“属性”里勾选“解除锁定”；否则第一次双击 start.bat 时 Windows 可能提示“无法验证发布者”，点“运行”即可。
 2. 登录机器人 QQ。也可以先启动 NeroNet 再登录，NeroNet 会在 QQ 登录后自动接入。
 3. 双击 `start.bat`。窗口里会显示接入的 QQ 进程、当前状态和管理界面地址：
 
@@ -123,7 +123,7 @@ Linux 版与 Windows 版是同一个应用：OneBot 服务、动作、管理界�
 - 组件在 QQ 启动时加载，所以接入一个已在运行的 QQ 需要把它重启一次（NeroNet 会自动进行，也可以关闭）。
 - 识别 QQ 的结果保存在 `~/.cache/NeroNet/binding-cache`。
 
-Docker 镜像不直接提供，需要用 `NeroNet-2.2.2-docker.zip` 里的构建文件自己构建，用法见其中的 README。`install-docker.sh` 会自动完成构建、扫码登录和 AstrBot 接入，只有手机时见 [手机部署](docs/PHONE.md)。
+Docker 镜像不直接提供，需要用 `NeroNet-2.3.0-docker.zip` 里的构建文件自己构建，用法见其中的 README。`install-docker.sh` 会自动完成构建、扫码登录和 AstrBot 接入，只有手机时见 [手机部署](docs/PHONE.md)。
 
 ## 接入机器人框架
 
@@ -182,7 +182,7 @@ AstrBot 和 qq-bridge 都是独立的第三方项目，与 NeroNet 没有关联�
 | [AstrBot 接入](integrations/astrbot/README.md) | 同机、跨机器、Docker，测试过的插件 |
 | [qq-bridge 接入](integrations/qq-bridge/README.md) | 适配器、DSH Web 和桌面客户端、与 AstrBot 共存 |
 | [使用须知](EULA.md)、[数据说明](PRIVACY.md) | 首次登录管理界面时需要确认 |
-| Linux 包内的 `README.md`、`docs/`；`NeroNet-2.2.2-docker.zip` 内的 `README.md` | Linux（x64 / ARM64）和 Docker 的安装、运行、部署和已知限制 |
+| Linux 包内的 `README.md`、`docs/`；`NeroNet-2.3.0-docker.zip` 内的 `README.md` | Linux（x64 / ARM64）和 Docker 的安装、运行、部署和已知限制 |
 
 ## 目录
 

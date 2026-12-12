@@ -52,7 +52,7 @@ qq-bridge 是第三方项目，作者已声明停止维护。下面的适配由 
   - 正向 WebSocket（默认 `ws://127.0.0.1:3001/`）：收事件、发消息。
   - HTTP（默认 `http://127.0.0.1:3000`）：部分动作和 MCP 工具。
 - qq-bridge 通过本机 HTTP 调用 DSH 来运行模型回合。
-- NeroNet 实现的动作默认全部开放，qq-bridge 用到的动作都在其中，不需要再开放；2.0 及更早版本使用的 `qqbridge`、`qqbridge-stickers` 档案已经不需要。群管理、群文件管理、好友和加群请求、群公告和读取凭据需要手动开启，qq-bridge 不调用它们，也不需要为它开启。
+- NeroNet 实现的动作默认全部开放，qq-bridge 用到的动作都在其中，不需要再开放；2.0 及更早版本使用的 `qqbridge`、`qqbridge-stickers` 档案已经不需要。需要手动开启的几组（作用于其他人、无法撤销或交出网页登录凭据，分组见 NeroNet 部署说明第 8 节「接入 OneBot 客户端」中的「动作权限」）qq-bridge 不调用，也不需要为它开启。
 
 ## 3. 准备
 
@@ -425,6 +425,7 @@ NeroNet 接收图片没有 1 MiB 的限制；下面的限制是 qq-bridge 把图
 | 日志出现 `NERONET_ONEBOT_UNREACHABLE … (ECONNREFUSED); is NeroNet running?` | NeroNet 没有运行，或者地址、端口不对。NeroNet 启动后，Bridge 会自动重连，不需要重启 |
 | 工具调用返回 `retcode 1404`，wording 为 `NERONET_ACTION_DISABLED` | qq-bridge 自己用到的动作都默认开放。返回这个结果的动作属于需要手动开启的几组（群管理、群文件管理等），见 NeroNet 部署说明第 8 节；开启后需要重启 NeroNet |
 | 发送返回 `retcode 100`，`NERONET_ACCOUNT_OR_NETWORK_UNAVAILABLE` | 机器人 QQ 未登录、掉线或断网。QQ 恢复后自动可用，这条消息不会补发 |
+| 发送返回 `retcode 100`，`NERONET_SEND_WAIT_TIMEOUT` | 开启了“断线时的发送”：QQ 已恢复在线，但等待时间用完了，这条没有发出。可以重发 |
 | 日志出现「⚠️ DSH 不可用（重启中？），QQ 消息将入队等待」 | DSH 没有运行或无法访问。恢复后自动补发，日志记为「已补投 … 成功 N 条」 |
 | DSH 不可用时还出现「连续多次连上 DSH 事件流后一帧都没收到就断开：多半是 … 协议/版本不匹配」 | 这是上游的通用提示。DSH 只是没有运行时也会出现；先确认 DSH 是否在运行 |
 | 日志出现「DSH 端点自愈：试过 N 个候选地址，没有一个响应」 | 没有找到使用同一个 `DSH_HOME` 的 DSH。检查：DSH 是否已启动；Bridge 的 `DSH_HOME` 是否与 DSH 的数据目录相同；`dsh.authToken` 是否留空 |

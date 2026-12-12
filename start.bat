@@ -8,7 +8,10 @@ if not exist "%~dp0scripts\find-node.cmd" (
   pause
   exit /b 1
 )
-call "%~dp0scripts\find-node.cmd"
+rem Through a variable: call expands its line once more, which a folder name with a percent sign or
+rem a caret does not survive.
+set "NERONET_FIND_NODE=%~dp0scripts\find-node.cmd"
+call "%%NERONET_FIND_NODE%%"
 if errorlevel 1 (
   echo.
   pause

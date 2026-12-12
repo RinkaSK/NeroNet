@@ -1,6 +1,6 @@
 # NeroNet × AstrBot 接入指南
 
-适用版本：NeroNet 2.2.2（Windows 版；Linux 版的说明在 Linux 包里）；AstrBot 4.x（测试使用 AstrBot v4.29.4 和 v4.30.0-alpha.1）。
+适用版本：NeroNet 2.3.0（Windows 版；Linux 版的说明在 Linux 包里）；AstrBot 4.x（测试使用 AstrBot v4.29.4 和 v4.30.0-alpha.1）。
 
 本目录的文件：本指南、`connect-astrbot.bat`（双击运行）、`Connect-AstrBot.ps1`（一步配置脚本）和它调用的 `connect-astrbot.mjs`。
 
@@ -119,7 +119,7 @@ AstrBot 用 Docker 跑在同一台电脑上时，地址写 `ws://127.0.0.1:6199/
 
 2.1 起，NeroNet 实现的动作默认全部开放，AstrBot 和插件不需要额外配置。2.0 及更早版本使用的 `astrbot` 动作档案已经不需要；旧的动作配置文件里写着它也能正常读取，只是不再起作用。
 
-只有下面几组需要手动开启：群管理（`group-admin`：踢人、禁言、设置管理员、改群名片等）、群文件管理（`group-files`：删除、移动、重命名群文件等）、好友和加群申请（`requests`）、群公告（`group-notice`）、Cookie 和凭据（`web-credentials`，拿到的等同于账号的网页登录态，只在确实需要时开启）。插件需要它们时，在管理界面「管理 → 动作权限」中勾选，或写进数据目录的 `config\neronet-actions.json`，然后重启 NeroNet：
+作用于其他人、无法撤销或交出网页登录凭据的几组动作（例如群管理 `group-admin`、读取 Cookie 的 `web-credentials`）需要手动开启，分组见 NeroNet 部署说明第 8 节「接入 OneBot 客户端」中的「动作权限」。插件需要它们时，在管理界面「管理 → 动作权限」中勾选，或写进数据目录的 `config\neronet-actions.json`，然后重启 NeroNet：
 
 ```json
 {"profiles":["group-admin"]}

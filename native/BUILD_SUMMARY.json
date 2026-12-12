@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "product": "NeroNet",
-  "release": "2.2.2",
-  "basedOn": "2.2.1",
+  "release": "2.3.0",
+  "basedOn": "2.2.2",
   "controlAbi": 9,
-  "sourceCommit": "c5868f5732535422c8ad3f0f11f4054946b7d5bc",
-  "sourceIdentity": "abe18dde9246e04fae8401c147e9874a0f9fb67e745b1c54329242c98ca96c4d",
-  "ruleId": "bf028aed0b59389d80d5f8bebd43624b09eaea47d12be756e6d3ffbcd7611b08",
+  "sourceCommit": "dc5cff5f8fa65544dbb57e3c7829a8e7c5de8415",
+  "sourceIdentity": "c38c28446aae469a25fcabab53231ecbaac14b85e0030953237e7f24d4d602f0",
+  "ruleId": "6668b848dfdf7f91f0502cf990635057ae2b3d07eeacc1c197c1229f72797c7d",
   "compiler": "MSVC 14.44.35207 x64",
   "windowsSdk": "10.0.26100.0",
   "compileFlags": [
@@ -26,17 +26,19 @@
     "childLocator": false
   },
   "changes": [
-    "Discovery: the table store and the executor accessor are found by register and control-flow boundaries instead of instruction counts"
+    "Separate output limits for pushes and replies; requests over the size limit refused at the header",
+    "Discovery: interface tables checked by object and value; module snapshot retried; PE errors named",
+    "Command policy without the removed flash upload and album comment commands"
   ],
   "artifacts": [
     {
       "name": "neronet_native_host.exe",
-      "sha256": "55b55dea48f5160ce88c0cef16de0008533a6c4bc5638df63530fe21abbfda25",
+      "sha256": "67809a53555786533255bf27cc3a7caf795ef90677e845acc50021dd6bf58331",
       "sameAsPrevious": false
     },
     {
       "name": "neronet_live_binding.dll",
-      "sha256": "348aa2608467e054dd6bf32f9f8c76350e4ba8678f1f43488fc1d409aa7bcc8f",
+      "sha256": "bb4aa2ba43890ad0e348cc5a7f2edf365c32cd2dd5b0458fda66371c6fde1d37",
       "sameAsPrevious": false
     },
     {
