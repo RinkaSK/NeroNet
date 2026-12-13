@@ -1,6 +1,6 @@
 # NeroNet 部署与更新
 
-适用版本：2.3.0（Windows 版）。示例中的路径和进程号请换成实际值。Linux（x64 / ARM64）和 Docker 的部署说明在各自的包和构建文件里。
+适用版本：2.3.1（Windows 版）。示例中的路径和进程号请换成实际值。Linux（x64 / ARM64）和 Docker 的部署说明在各自的包和构建文件里。
 
 ## 1. 准备
 
@@ -17,7 +17,7 @@
 启动时 NeroNet 依次做这些事：
 
 - 查找正在运行的 QQ，并识别每个 QQ 登录的账号。还没有 QQ、QQ 还没登录完成，或者有多个 QQ 时，NeroNet 照常启动，管理界面可以直接使用，机器人 QQ 登录或选定后自动接入（多个 QQ 见第 3 节）。
-- 在 `data` 目录里写好运行配置 `data\deployment.json`（每次启动都会按当前位置和 QQ 路径刷新）。
+- 在 `data` 目录里写好运行配置 `data\deployment.json`（每次启动都会按当前位置和 QQ 路径刷新；运行中改用另一个位置的 QQ 时也会自动更新，不需要重新启动 NeroNet）。
 - 核对包内文件与 `SHA256SUMS.txt` 一致、Native 组件与 `native\native-manifest.json` 一致。说明文档（`docs\`、`*.md`、`*.txt`、许可证文本）的改动只记录，不影响启动。
 
 启动后窗口里显示：
@@ -32,10 +32,10 @@ NeroNet 已启动。状态：已就绪
 ```
 
 - 状态不是“已就绪”时（例如 QQ 还没登录完），NeroNet 在后台继续等待，窗口可以关掉。
-- “管理界面”一行是管理界面实际监听的地址。端口被其他程序占用时，这一行改为说明端口被占用：在 `data\config\runtime.json` 里把 `webuiPort` 改成其他端口（或启动前设置环境变量 `NERONET_WEBUI_PORT`），再重新启动。
+- “管理界面”一行是管理界面实际监听的地址。第一次启动时 5099 被其他程序占用会改用之后的空闲端口；之后端口被占用时，这一行改为说明端口被占用：在 `data\config\runtime.json` 里把 `webuiPort` 改成其他端口（或启动前设置环境变量 `NERONET_WEBUI_PORT`），再重新启动。
 - `http://127.0.0.1:5100` 返回就绪状态（JSON，可用于脚本检查）：就绪时 HTTP 200，没有就绪时 HTTP 503，并给出 `state`、`reason`；`waitingForLogin` 为 true 表示 QQ 在等登录，`waitingSince` 是开始等待的时间，`wasReadyBefore` 表示这次运行之前接入过。接入过、又等登录好几分钟，通常是 QQ 让账号下线后自动登录失效了，需要有人在 QQ 里重新登录。`/status` 在浏览器里是状态页，请求头带 `Accept: application/json` 或加 `?format=json` 时返回同样的 JSON。
 - 第一次打开管理界面：用初始密码登录，确认使用须知和数据说明，然后按页面要求设置新密码，再用新密码登录。设置后 `webui-initial-password.txt` 会自动删除，启动时也不再提示初始密码；如果文件没能删除，界面会提示手动删除它。以后修改密码在「安全与访问」里。
-- 首次启动会自动建好两个只监听本机的 OneBot 服务：HTTP `127.0.0.1:3000` 和正向 WebSocket `127.0.0.1:3001`，访问令牌在管理界面「OneBot 配置」里查看。
+- 首次启动会自动建好两个只监听本机的 OneBot 服务：HTTP `127.0.0.1:3000` 和正向 WebSocket `127.0.0.1:3001`（端口被其他程序占用时改用之后的空闲端口），端口和访问令牌在管理界面「OneBot 配置」里查看。
 
 停止：双击 `stop.bat`。它请求正常关闭并等待最多 40 秒，不会强行结束进程。NeroNet 停止后，已经加载进 QQ 的组件会留在 QQ 进程里，直到 QQ 退出。
 
@@ -83,7 +83,7 @@ NeroNet 按账号选择机器人 QQ：
 
 ## 4. 数据目录
 
-直接使用时，数据目录是 NeroNet 文件夹里的 `data`。
+直接使用时，数据目录是 NeroNet 文件夹里的 `data`。NeroNet 文件夹不能写入、还没有数据时，数据目录改为 `%LOCALAPPDATA%\NeroNet`，启动时提示；诊断和接入脚本自动找到它。
 
 | 路径 | 内容 |
 |---|---|
@@ -111,7 +111,7 @@ NeroNet 每天检查一次 GitHub 上有没有新的正式版，有新版本时�
 
 **在管理界面更新**：有新版本时，「关于与版本」里会出现“下载”按钮。NeroNet 只从 GitHub 发布页下载本平台的包和 `SHA256SUMS.txt`，先用程序里内置的发布公钥验证签名（`SHA256SUMS.txt.minisig`），再核对包的哈希；都通过后，点“更新到 x.y.z”，再次输入管理密码（开启了两步验证时还要输入验证码），然后自动执行下面的原地升级。管理界面会断开一会儿，之后自动重新连接并显示结果。Docker、不能写入的程序目录不支持这种方式；关闭“每天自动检查”时这个功能也关闭。
 
-从 2.2.x 升级到 2.3（带 Node.js 的包）：2.2.x 的 `upgrade.bat` 和管理界面更新会失败并自动恢复原版本（Windows 不允许替换正在运行的 node.exe）。先用 2.3 包里的 `upgrade.bat` 替换旧文件夹里的同名文件再升级，或者按下面的“手动更新”做。
+从 2.2.x 升级：可以直接用旧文件夹里的 `upgrade.bat`（已测试 2.2.2）。升级失败时会自动恢复原版本，这时用新包里的 `upgrade.bat` 替换旧文件夹里的同名文件，再升级一次。
 
 从 2.1.x 升级到 2.2：2.1.x 的文件夹里还没有 `upgrade.bat`，这一次请用手动更新（停止旧版本，把新版本解压到新文件夹，把旧文件夹的 `data` 整个复制过去，启动新版本，再按提示退出并重新登录机器人 QQ）。之后的版本都可以用 `upgrade.bat` 或在管理界面更新。
 
@@ -279,10 +279,10 @@ QQ 只接受签过名的音乐卡片，NeroNet 自己拼的卡片发不出去。
 | `set_group_new_member_history_visibility` | 新成员能否看到入群前的消息（`visible`） |
 | `set_group_member_permissions` | 普通成员能否上传相册、发起临时会话、创建群聊；只有群主能改 |
 | `set_group_portrait` | 设置群头像：`file` 为允许目录里的图片、http(s) 地址或 base64；需要管理员 |
-
-群设置动作都在 `group-admin` 档案里，需要机器人是群主或管理员。成员权限、新成员看历史修改后会重新读取一次，QQ 没有生效时返回失败。
 | `delete_friend` | 删除好友（`block` 为 true 时同时拉黑），在 `requests` 档案里 |
 | `upload_file_stream`、`download_file_stream`、`download_file_image_stream`、`clean_stream_temp_file` | Stream API：客户端不在这台电脑上时分块上传、下载文件。上传完成后返回本机路径，可以直接用在消息段里；下载只能用 WebSocket，只读取流式目录、下载目录里的文件和收到的图片 |
+
+群设置动作都在 `group-admin` 档案里，需要机器人是群主或管理员。成员权限、新成员看历史修改后会重新读取一次，QQ 没有生效时返回失败。
 
 别名：`get_ptt_text`、`get_record_text`（即 `fetch_ptt_text`），`upload_foward_msg`（即 `upload_forward_msg`），`send_group_sign`（即 `set_group_sign`）。别名的权限跟随原动作。
 
@@ -312,7 +312,7 @@ QQ 只接受签过名的音乐卡片，NeroNet 自己拼的卡片发不出去。
    $node       = 'C:\Tools\node-v24.22.1-win-x64\node.exe'   # 带 Node 的包：(Resolve-Path .\node.exe).Path
    $deployment = 'C:\NeroNet-config\deployment.json'
    .\scripts\Test-NeroNet.ps1 -NodePath $node
-   .\scripts\Install-NeroNet.ps1 -NodePath $node -DeploymentProfile $deployment -Destination 'C:\NeroNet\2.3.0'
+   .\scripts\Install-NeroNet.ps1 -NodePath $node -DeploymentProfile $deployment -Destination 'C:\NeroNet\2.3.1'
    ```
 
    安装脚本把文件复制到一个新目录并再次核对。目标目录已存在时拒绝执行，不会覆盖旧版本。
@@ -320,7 +320,7 @@ QQ 只接受签过名的音乐卡片，NeroNet 自己拼的卡片发不出去。
 3. 启动和停止（不需要先做第 2 步，在新打开的 PowerShell 里也可以直接运行）：
 
    ```powershell
-   Set-Location 'C:\NeroNet\2.3.0'
+   Set-Location 'C:\NeroNet\2.3.1'
    $node       = 'C:\Tools\node-v24.22.1-win-x64\node.exe'   # 带 Node 的包：'.\node.exe'
    $deployment = 'C:\NeroNet-config\deployment.json'
    & $node .\app\index.mjs start -DeploymentProfile $deployment -HomeDirectory 'C:\NeroNet-data\bot'

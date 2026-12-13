@@ -1,6 +1,6 @@
 # 在安卓手机上运行 NeroNet（PRoot）
 
-适用版本：2.2.1 起（2.2.0 不支持 PRoot）。**实验性支持**：只支持 Termux 的 proot-distro 安装的 Ubuntu。
+适用版本：2.3.1。**实验性支持**：只支持 Termux 的 proot-distro 安装的 Ubuntu。
 
 在手机上用 Termux 装一个 Ubuntu，在里面运行 Linux QQ 和 NeroNet。不需要 root，不需要电脑。
 
@@ -9,9 +9,10 @@
 - 机器人号：专给机器人用的 QQ 号，建议用小号。登录时要在另一个装了手机 QQ 的设备上扫码，或者在这部手机的 QQ 里切换到机器人号扫码。
 
 限制：
-- 只在安卓 14 模拟器（4 GB 内存）上完整测试过，没有在真实手机上测试。
+- 只在 ARM64 Linux 上的 PRoot 和安卓 14 模拟器（4 GB 内存）上测试过，没有在真实手机上测试。
 - 部分手机会在后台结束 Termux，内存小的手机可能运行不了 QQ。
-- 其他自带 Ubuntu 的安卓 App 不支持：它们通常读不到 `/proc/stat`、没有 `/dev/shm`，QQ 无法运行。NeroNet 启动时会检查，缺少时显示错误编号和原因。
+- 其他自带 Ubuntu 的安卓 App 没有测试过。
+- 不要把 NeroNet 放在手机存储（`/sdcard`、`/storage`）里，请在 Ubuntu 里 `cd ~` 后解压。
 
 ## 1. 安装 Termux 和 Ubuntu
 
@@ -30,7 +31,7 @@
 
    ```sh
    termux-wake-lock
-   pkg update
+   pkg upgrade -y
    pkg install proot-distro
    proot-distro install ubuntu
    proot-distro login ubuntu
@@ -60,12 +61,12 @@ apt install -y ./linuxqq.deb
 
 ```sh
 cd ~
-wget https://github.com/RinkaSK/NeroNet/releases/download/v2.3.0/NeroNet-2.3.0-linux-arm64-with-node.tar.gz
-tar -xzf NeroNet-2.3.0-linux-arm64-with-node.tar.gz
-cd NeroNet-2.3.0-linux-arm64-with-node
+wget https://github.com/RinkaSK/NeroNet/releases/download/v2.3.1/NeroNet-2.3.1-linux-arm64-with-node.tar.gz
+tar -xzf NeroNet-2.3.1-linux-arm64-with-node.tar.gz
+cd NeroNet-2.3.1-linux-arm64-with-node
 ```
 
-有更新的版本时，把命令里的 `2.3.0` 换成[发布页](https://github.com/RinkaSK/NeroNet/releases/latest)上的版本号。
+有更新的版本时，把命令里的 `2.3.1` 换成[发布页](https://github.com/RinkaSK/NeroNet/releases/latest)上的版本号。
 
 ## 4. 启动和登录
 
@@ -80,9 +81,11 @@ NeroNet 会自动识别 PRoot，启动虚拟显示和 QQ，不需要改配置。
 
    ```sh
    proot-distro login ubuntu
-   cd ~/NeroNet-2.3.0-linux-arm64-with-node
+   cd ~/NeroNet-2.3.1-linux-arm64-with-node
    ./login-qr.sh
    ```
+
+   升级过的 NeroNet 文件夹名不变，仍是第一次解压时的版本号，进入原来的文件夹即可；`~` 里只有一个 NeroNet 文件夹时也可以用 `cd ~/NeroNet-*/`。
 
 3. 终端里会显示二维码（显示不全时把手机横过来）。用另一台设备上机器人号的手机 QQ 扫码；只有这一部手机时，先截图，在 QQ 里切换到机器人号，打开“扫一扫 → 相册”选择截图。
 4. 确认登录时勾选“下次登录无需手机确认”。接入后命令自动结束，以后重启不用再扫码。
@@ -100,8 +103,8 @@ cat data/webui-initial-password.txt
 ## 6. 日常使用
 
 - **不要关闭运行 `./start.sh` 的那个 Termux 会话**，它结束时 NeroNet 和 QQ 也会结束。可以切到后台、锁屏。
-- 停止：在另一个会话里进入 Ubuntu 和 NeroNet 目录，运行 `./stop.sh`。
-- 手机重启后：打开 Termux，依次运行 `termux-wake-lock`、`proot-distro login ubuntu`、`cd ~/NeroNet-2.3.0-linux-arm64-with-node`、`./start.sh`。勾选过自动登录的话不用再扫码。
+- 停止：在另一个会话里进入 Ubuntu 和 NeroNet 目录，运行 `./stop.sh`。它只停止 NeroNet，QQ 和虚拟显示继续运行，下次 `./start.sh` 直接接入。要全部退出，在手机的“设置 → 应用 → Termux”里点“强行停止”。
+- 手机重启后：打开 Termux，依次运行 `termux-wake-lock`、`proot-distro login ubuntu`、`cd ~/NeroNet-2.3.1-linux-arm64-with-node`（升级过的进原来的文件夹，见第 4 节）、`./start.sh`。勾选过自动登录的话不用再扫码。
 - QQ 的登录信息保存在 Ubuntu 里的 `~/.config/QQ`，不跟着 NeroNet 目录走：在同一个 Ubuntu 里再解压一份 NeroNet，QQ 会自动登录同一个机器人号，别处正在运行的这个号会被顶下线。需要分开时，先运行 `./stop.sh` 并退出 QQ，再用 `XDG_CONFIG_HOME="$HOME/.config/neronet-2" ./start.sh` 启动（之后每次启动都要带上）。
 
 ## 7. 更新
@@ -112,16 +115,17 @@ cat data/webui-initial-password.txt
 ./upgrade.sh <新版本的 .tar.gz>
 ```
 
-`data` 里的配置和登录信息保留。从 2.2.0 换到 2.2.1 也用这个命令。
+`data` 里的配置和登录信息保留。
 
 ## 8. 常见问题
 
 | 现象 | 处理 |
 |---|---|
 | 提示“QQ 启动后立即退出了”，QQ 输出里有 `libasound.so.2` | 没装声音库，按第 2 节安装 |
-| `./login-qr.sh` 一直显示“等待 QQ 启动” | 确认是 2.2.1 或更新的版本，并且先在另一个会话里运行了 `./start.sh` |
+| `./login-qr.sh` 一直显示“等待 QQ 启动” | 先在另一个会话里运行 `./start.sh` |
 | 过一会儿 NeroNet 和 QQ 都没了 | 系统在后台结束了 Termux：检查电池优化是否为“不限制”、是否运行了 `termux-wake-lock`；部分手机还要在“后台管理”里允许 Termux 后台运行 |
 | NeroNet 还在，QQ 隔一阵子自己退出 | 安卓结束了 QQ 的子进程：按第 1 节第 3 步关闭子进程限制 |
+| 终端显示 `[Process completed (signal 9)]` | 安卓 12 起的子进程限制结束了进程：按第 1 节第 3 步关闭子进程限制，然后重新进入 Ubuntu 运行 `./start.sh`：上次残留的 NeroNet、QQ（包括主程序已退出后留下的 QQ 子进程）和虚拟显示会自动结束，再重新启动 |
 | 锁屏或切换 Wi-Fi、流量后机器人掉线 | 网络断开时 NeroNet 会等 QQ 重新连上，期间的消息在恢复后补推（需开启：管理界面「OneBot 配置」→「离线消息补推」）。锁屏后断网的手机，在 Wi-Fi 设置里把“休眠时保持 Wi-Fi 连接”设为“始终” |
 | 提示“这是 32 位系统” | 手机装的是 32 位安卓，不能运行，换一部 64 位安卓的手机 |
 | 其他问题 | 运行 `./diagnostics.sh`，反馈时附上结果和 `data/launcher-failure.log`（如果有） |

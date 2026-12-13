@@ -7,9 +7,9 @@ $main={
  . (Join-Path $PSScriptRoot 'Resolve-NeroNetNode.ps1')
  $NodePath=Resolve-NeroNetNode $root $NodePath
  if(!$HomeDirectory){
-  # Before the first successful start there is no data folder yet; the package then holds the
-  # environment and what the start sees of QQ.
-  $HomeDirectory=Join-Path $root 'data'
+  # The data folder start uses (data-folder.mjs). Before the first successful start there is none
+  # yet; <package>\data then holds the environment and what the start sees of QQ.
+  $HomeDirectory=(& $NodePath (Join-Path $root 'app\index.mjs') data-folder | Select-Object -Last 1)
   New-Item -ItemType Directory -Force -Path $HomeDirectory | Out-Null
  }
  if(!(Test-Path -LiteralPath $HomeDirectory -PathType Container)){throw ('没有找到数据目录：'+$HomeDirectory)}

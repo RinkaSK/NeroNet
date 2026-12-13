@@ -8,6 +8,8 @@
 //        [--admin <QQ>]                              AstrBot administrator (the bot owner); only with --astrbot-data
 //        [--dashboard-password-file <file>]          AstrBot management login: user astrbot, this initial password
 //                                                    (AstrBot asks for a new one at the first login); only with --astrbot-data
+//        [--callback-api-base <http://host:port>]   the address NeroNet downloads AstrBot's files from (AstrBot's
+//                                                    callback_api_base; written when AstrBot has none); only with --astrbot-data
 //
 // NeroNet side: adds/updates the reverse WebSocket client "astrbot" in
 // config/onebot_<QQ>.json (the actions AstrBot uses are enabled by default).
@@ -33,7 +35,7 @@ export function parseArgs(argv){
   if(a==='--home')out.home=next();else if(a==='--astrbot-data')out.astrbotData=next();else if(a==='--url')out.url=next();
   else if(a==='--token')out.token=next();else if(a==='--uin')out.uin=next();else if(a==='--check')out.check=true;
   else if(a==='--show-token')out.showToken=true;else if(a==='--admin')out.admin=next();
-  else if(a==='--dashboard-password-file')out.dashboardPasswordFile=next();else throw Error('不认识的参数 '+a);
+  else if(a==='--dashboard-password-file')out.dashboardPasswordFile=next();else if(a==='--callback-api-base')out.callbackApiBase=next();else throw Error('不认识的参数 '+a);
  }
  if(!out.home)throw Error('需要用 --home 指定 NeroNet 的数据目录');
  let u;try{u=new URL(out.url);}catch{throw Error('--url 必须是 ws:// 或 wss:// 地址');}
@@ -41,6 +43,7 @@ export function parseArgs(argv){
  if(out.token!==undefined&&(out.token.length<16||/\s/.test(out.token)))throw Error('--token 至少 16 个字符，不能有空格');
  if(out.uin!==undefined&&!/^\d{5,12}$/.test(out.uin))throw Error('--uin 必须是 QQ 号');
  if(out.admin!==undefined&&!/^[1-9]\d{4,11}$/.test(out.admin))throw Error('--admin 必须是 QQ 号');
+ if(out.callbackApiBase!==undefined&&!/^https?:\/\/[^\s/]+\/?$/.test(out.callbackApiBase))throw Error('--callback-api-base 必须是 http:// 或 https:// 地址');
  return out;
 }
 
@@ -64,7 +67,7 @@ export function dashboardPasswordFields(password){
 }
 
 /** Pure planning: returns the new documents and what changed. */
-export function plan({onebot,astrbot,url,token,admin,dashboardPassword}){
+export function plan({onebot,astrbot,url,token,admin,dashboardPassword,callbackApiBase}){
  const changes=[];
  const u=new URL(url);
  // NeroNet reverse WebSocket client
@@ -94,6 +97,8 @@ export function plan({onebot,astrbot,url,token,admin,dashboardPassword}){
    const admins=Array.isArray(astrbot.admins_id)?astrbot.admins_id.map(String):[];
    if(!admins.includes(admin)){astrbot.admins_id=[...admins,admin];changes.push(`AstrBot：${admin} 设为管理员`);}
   }
+  // AstrBot hands out files (videos, records) as links under this address; an address the owner set is kept.
+  if(callbackApiBase&&!astrbot.callback_api_base){astrbot.callback_api_base=callbackApiBase.replace(/\/$/,'');changes.push(`AstrBot：文件地址（callback_api_base）设为 ${astrbot.callback_api_base}`);}
   if(dashboardPassword!==undefined){
    const d=astrbot.dashboard&&typeof astrbot.dashboard==='object'?astrbot.dashboard:(astrbot.dashboard={});
    Object.assign(d,{username:'astrbot'},dashboardPasswordFields(dashboardPassword));
@@ -110,8 +115,8 @@ export function run(opts){
  if(astrFile&&!fs.existsSync(astrFile))throw Error(opts.astrbotData+' 里没有 cmd_config.json：请先启动一次 AstrBot');
  const before={onebot:fs.readFileSync(onebotFile,'utf8'),astrbot:astrFile?fs.readFileSync(astrFile,'utf8'):null};
  const dashboardPassword=opts.dashboardPasswordFile?fs.readFileSync(opts.dashboardPasswordFile,'utf8').trim():undefined;
- if((opts.admin||dashboardPassword!==undefined)&&!astrFile)throw Error('--admin 和 --dashboard-password-file 需要同时指定 --astrbot-data');
- const result=plan({onebot:readJson(onebotFile),astrbot:astrFile?readJson(astrFile):null,url:opts.url,token:opts.token,admin:opts.admin,dashboardPassword});
+ if((opts.admin||dashboardPassword!==undefined||opts.callbackApiBase)&&!astrFile)throw Error('--admin、--dashboard-password-file 和 --callback-api-base 需要同时指定 --astrbot-data');
+ const result=plan({onebot:readJson(onebotFile),astrbot:astrFile?readJson(astrFile):null,url:opts.url,token:opts.token,admin:opts.admin,dashboardPassword,callbackApiBase:opts.callbackApiBase});
  const writes=[[onebotFile,JSON.stringify(result.onebot,null,2)+'\n',before.onebot]];
  if(astrFile)writes.push([astrFile,JSON.stringify(result.astrbot,null,2),before.astrbot]);
  const written=[];

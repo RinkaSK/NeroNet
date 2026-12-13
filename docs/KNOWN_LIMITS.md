@@ -1,118 +1,110 @@
 # NeroNet 已知限制
 
-适用版本：2.3.0。本文以 Windows 版为主，Linux（x64 / ARM64）和 Docker 的差别集中在第 8 节；Linux 包里另有自己的已知限制。
+适用版本：2.3.1（Windows 版）。Linux（x64 / ARM64）和 Docker 的差别见第 8 节，完整说明在 Linux 包的 `docs/KNOWN_LIMITS.md`。
 
-## 1. QQ 版本
+## 1. 系统和 QQ 版本
 
-- Windows 版支持 Windows x64 版 QQ；Linux 版支持 Linux x64 和 ARM64 版 QQ（见第 8 节）。
-- NeroNet 不再限定 QQ 版本。遇到没见过的 QQ 版本，第一次启动时会先识别（通常几秒，最长几分钟），识别结果保存下来，之后直接使用。
-- 识别成功说明这个版本可以接入，不代表这个版本上的每项功能都单独测试过。
-- Windows 版测试过的是 QQ 9.9.25 及以后的版本。更早的 QQ 内部结构不同，可能识别不了，请先把 QQ 更新到新版本。
-- QQ 以后的版本如果改动了内部结构，可能识别不了。这时 NeroNet 会显示原因和错误编号，不会接入；可以先更新 NeroNet 再试，或者提交 issue，附上启动窗口显示的内容。
-- 识别结果保存在当前 Windows 用户的 `%LOCALAPPDATA%\NeroNet\binding-cache` 里，换电脑或换 Windows 用户后第一次会重新识别。
+- 需要 Windows 10 或 Windows 11（64 位）和 Windows x64 版 QQ。
+- NeroNet 不限定 QQ 版本。遇到没见过的 QQ 版本时，第一次接入前先识别（通常几秒，最长几分钟），结果保存后直接使用。识别成功表示这个版本可以接入，不表示这个版本上的每项功能都单独测试过。
+- 识别规则在 QQ 9.9.25 及以后的版本上核对过。更早的 QQ 可能识别不了，请先更新 QQ。
+- QQ 以后的版本改动内部结构时可能识别不了。这时 NeroNet 显示原因和错误编号，不接入；可以先更新 NeroNet 再试，或提交 issue 并附上启动窗口的内容。
+- 识别结果保存在当前 Windows 用户的 `%LOCALAPPDATA%\NeroNet\binding-cache`，换电脑或换 Windows 用户后会重新识别一次。
 
 ## 2. 测试范围
 
-- **2.2.2**：发行包在 Windows（QQ 9.9.37）、Linux x64（Docker，Linux QQ 3.2.35）和 ARM64（PRoot，Linux QQ 3.2.36-55173，从 2.2.1 用 `upgrade.sh` 升级）上完成登录、接入和动作测试（查询、消息、媒体、2.1/2.2 新增的读取类动作）；Windows QQ 9.9.38（测试版）和 Linux x64 QQ 3.2.36（测试版）测试了接入和查询类动作。识别规则在 Windows QQ 9.9.25～9.9.38、Linux x64 3.2.29～3.2.36、ARM64 3.2.35～3.2.36 上核对过：除新支持的 ARM64 3.2.36 外，识别结果与 2.2.1 相同。
-- **2.2.1**：发行包在 Windows（QQ 9.9.37）、Linux x64（Docker，Linux QQ 3.2.36 测试版和自动更新后的 3.2.36-55173）和 ARM64（PRoot，Linux QQ 3.2.35）上完成测试：全部动作（含群相册）、空闲时的进程和 CPU 占用；Docker 限制 CPU（x86-64 0.1 个核心、ARM64 0.2 个）时的接入和动作。PRoot 没有在真实手机上测试。
-- **2.2.0**：发行包在 Windows（QQ 9.9.37）、Linux x64（Linux QQ 3.2.36 测试版）和 ARM64（Linux QQ 3.2.35）以及 Docker（x86-64 限 0.1 个 CPU 核心、ARM64 限 0.2 个）上在登录状态下完成测试：原有的全部动作、2.2 新增的动作（快速操作、rkey、系统表情、在线设备、Stream API、清理缓存）、收到的群消息和群文件上传通知、从 2.1.2 升级（复制 data）、启动和停止、空闲时的进程和 CPU 占用。临时会话的收发（含图片）、按节点限制动作在 Windows 上测试过；QQ 9.9.31 至 9.9.38（测试版）测试了识别、接入和消息收发；Windows 10 22H2 测试了识别。在线更新、一键安装 ffmpeg 的实际下载、收到商城表情没有在正式发布上测试。
-- **2.1.0**：发行包在 Windows、Linux x64、Linux ARM64 和 Docker（x86-64、ARM64）上分别在登录状态下完成测试：原有的全部动作、新增的 46 个动作、消息片段降级和请求大小上限，以及入站消息和回复、连接中断后自动重新接入、从旧版本更新。识别规则的改动用已知的 QQ 版本核对过，识别结果与 2.0 相同。下面 2.0 及更早版本的测试结果仍然适用于没有改动的部分。
-- **Windows 2.0.0**：发行包通过 OneBot 逐项测试了全部动作，包括 2.0 新增的群管理（群名片设置和清空、头衔、禁言、全员禁言、管理员、群名）、群公告、网页凭据、好友申请的推送和同意、加群申请的推送和审批，以及原有的消息、媒体、文件、转发、互动、QQ 空间、入站消息和回复；还测试了多个 QQ 时用 `-BotPid` 指定机器人、停止后重新接入。自定义动作在 Linux 上做了在线测试，Windows 上只做了自动化测试。AstrBot 和 qq-bridge 的接入在 2.0 上没有重测，沿用 1.6.0 的结果。
-- **Linux 2.0.0（x64 和 ARM64）**：两种架构的发行包分别在 Ubuntu 24.04 和 Linux QQ 3.2.35 上通过 OneBot 逐项测试了全部动作，包括 2.0 新增的群管理（群名片设置和清空、头衔、禁言、全员禁言、管理员、群名）、群公告、网页凭据、好友申请的推送和同意、加群申请的审批；以及入站消息和回复、断网恢复、QQ 退出或被挤下线后自动重新接入、更新换版本、管理界面全部页面、AstrBot 和 qq-bridge 的接入。消息走向在 QQ 的两种内部通道上都测过。x64 还在 Linux QQ 3.2.33、3.2.34 上测试了识别、接入和消息收发。
-- **Docker**：x86-64 和 ARM64 镜像都测试了构建、扫码登录、自动登录、重启、停止和容器内的动作，以及限制为 0.2 个 CPU 核心时的接入。
-- 1.6.0 做了在线测试，内容包括：启动和停止；私聊和群聊的收发；引用、@、图片、合并转发、文件、戳一戳、撤回、历史消息；机器人 QQ 重启后自动接回；断网约一分钟后的恢复；从旧版本更新；标记已读；AstrBot 的指令和对话；qq-bridge（DSH Web）的私聊和群聊对话。全部自动化测试通过。
-- QQ 空间功能用真实账号做了测试：发表文字和 1、3、9 张图片的说说，读取列表和详情，修改查看权限，删除；并用 AstrBot v4.29.4 和未修改的 `astrbot_plugin_qzone_bridge` v2.1.0 插件测试了发表和删除。查看权限测试了 4、16、64、128，并用另一个账号的空间页面核对了可见范围；没有用公开权限（1）发表过测试内容。
-- 表情、语音的收发，以及 qq-bridge 的大图识别和 DSH 桌面客户端，在 1.5.x 上测试过，1.6.0 没有重测。
-- 视频收发和 AstrBot 插件市场的测试是在 1.5.0 之前的版本上做的，之后没有重做。
-- 没有做过长时间连续运行的专门测试。
-- 账号被 QQ 服务器下线（例如登录已失效）后，NeroNet 会重启 QQ 并等待登录，但 QQ 的自动登录这时通常会失效，需要有人在 QQ 里重新登录（扫码）；登录后 NeroNet 自动接回。可以用 `http://127.0.0.1:5100` 的 `waitingForLogin`、`waitingSince`、`wasReadyBefore` 发现这种情况（见部署说明）。
-- 测试在有限的群和账号中进行，不能代表所有群、所有消息类型的表现。
+- 2.3.1 在 Windows（QQ 9.9.37、9.9.38 测试版）、Linux x64 Docker（Ubuntu 24.04、Debian 12、AlmaLinux 8，Linux QQ 3.2.36-55173）和 ARM64 PRoot（Linux QQ 3.2.36-55173）上完成了全部动作和媒体收发测试；Docker 一行安装还在 Rocky Linux 9、AlmaLinux 9 上测试到显示登录二维码。
+- 更新方式测试了 Windows 用 `upgrade.bat` 从 2.2.2 和 2.3.0 原地升级，Linux 用 `upgrade.sh` 从 2.3.0 升级（ARM64 PRoot），以及 Docker 用安装脚本更新。
+- PRoot 只在 ARM64 Linux 上的 PRoot 和安卓 14 模拟器（含从 2.2.1 升级）上测试过，没有在真实手机上测试。
+- 没有做长时间连续运行测试。测试在有限的群和账号中进行，不能代表所有群和所有消息类型。
 
 ## 3. 没有实现的功能
 
-下面这些动作即使写进动作配置的 `extraActions`，也会返回 `retcode 1404`（wording 为 `NERONET_ACTION_NOT_SUPPORTED`）：
-
-- QQ 空间的相册管理。
-
-作用于其他人、无法撤销或交出网页登录凭据的动作（例如群管理、解散群、读取 Cookie）已经实现，但需要手动开启，见第 4 节。
-
-另外：
-
-- 群名片变更事件 `group_card`：QQ 不单独通知名片变更，NeroNet 在这个成员下一次发言时发现并推送（新旧名片都有）；机器人自己用 `set_group_card` 改的名片也一样推送（NeroNet 已经读过这个群的成员列表时）；成员没发言就不会推送；读不到群成员列表时，第一次变更可能不报。
-- 不推送机器人在线状态变化的 `bot_status` 事件；在线状态可以从心跳和 `get_status` 读取。
-- 离线期间的消息默认不补推。在 OneBot 配置里开启“离线消息补推”（`messages.backfill`）后，恢复在线时补推最近 50 个群和 20 个私聊里 NeroNet 存过之后的消息，每个会话补最新的若干条（最多 100 条、最长 1440 分钟）；没有存过消息的会话不补推。补推的事件带 `neronet_backfill: true`（群文件消息的 `group_upload` 通知也带），其中的状态命令不会执行，管理命令既不执行也不推送给客户端。没有补推的消息仍可以用 `get_group_msg_history`、`get_friend_msg_history` 查询。
-- 临时会话（群成员不加好友发起的私聊）：收到的消息上报为 `sub_type` 为 `group` 的私聊消息，`sender.group_id` 是来源群。回复时用 `send_private_msg` 并带上 `group_id`；只能回复最近 7 天内从该群发来过临时消息的成员，可以发文字、表情、图片、语音和视频；文件、合并转发和音乐卡片返回 `retcode 1400`。
-- 收到的商城表情上报为 `mface` 消息段（含表情图片地址），可以原样再发送。`dice`、`rps` 可以发送，点数和手势由 QQ 决定，指定的结果不起作用。`music` 需要设置签名服务（`musicSignUrl`），否则返回 `retcode 1400`；电脑版 QQ 可能把音乐卡片显示为“暂不支持该消息类型”。不支持发送 `markdown` 消息段，以及把 `poke` 作为消息段发送，返回 `retcode 1400`。戳一戳请用 `send_poke`、`group_poke`、`friend_poke`。
+- 没有实现的动作返回 `retcode 1404`（wording 为 `NERONET_ACTION_NOT_SUPPORTED`），写进动作配置的 `extraActions` 也一样。当前可用的动作可以用 `get_supported_actions` 查询。
+- QQ 空间相册的管理、QQ 频道没有对应的动作。
+- 不能作为消息段发送：`markdown`、`poke`、`contact`、`share`、`location`、收到的 `flash_file`，返回 `retcode 1400`（`NERONET_SEGMENT_UNSUPPORTED`）。戳一戳请用 `send_poke`、`group_poke`、`friend_poke`。
 - 不支持对所有账号生效的全局配置文件 `onebot.json`。
 
-## 4. 功能说明
+## 4. 有条件或行为特别的功能
 
-- 2.1 起，NeroNet 实现的动作默认全部开放，作用于其他人、无法撤销或交出网页登录凭据的几组需要手动开启，分组和开启方法见 [DEPLOY.md](DEPLOY.md) 第 8 节「接入 OneBot 客户端」中的「动作权限」。2.3 起解散群不在 `group-admin` 里，升级前开启了群管理的配置不会自动获得解散群。
-- 旧版本的档案 `astrbot`、`qqbridge`、`qqbridge-stickers`、`message-read`、`qzone` 里的动作现在都默认开放。旧的动作配置文件里写着这些档案也能正常读取，只是不再起作用。
-- `web-credentials` 开启后，客户端拿到的 Cookie 等同于机器人账号的网页登录态，只对确实需要、且你信任的客户端开启。
-- 好友申请：同意或拒绝用事件里的 `flag`。申请人附带的验证语，QQ 会作为一条临时会话消息另外送达，接入的机器人框架会把它当作普通私聊消息处理（例如 AstrBot 会回复它）。
-- 加群申请：机器人离线期间收到的申请不会补推事件，可以用 `get_group_system_msg` 查到并用其中的 `flag` 审批。
-- 群名片：`set_group_card` 传空字符串会清空名片。
-- 自定义动作：`data\config\custom-actions\*.mjs` 中的动作可以声明需要的 QQ 内部命令（只限 `OidbSvcTrpcTcp`，最多 64 个），在每次连接的第一个业务请求之前告知组件。
-- 标记已读（`mark_msg_as_read`、`mark_group_msg_as_read`、`mark_private_msg_as_read`）只对消息库里已有的消息所在的会话生效，服务器确认后才返回成功。`_mark_all_as_read` 标记机器人所在的全部群，以及消息库里最近的 500 个私聊；结果里分别列出已标记、本来就已读和失败的会话。
-- QQ 空间的 5 个动作（`send_qzone_msg`、`delete_qzone_msg`、`get_qzone_msg_list`、`get_qzone_msg_detail`、`set_qzone_msg_right`）的用法见 [DEPLOY.md](DEPLOY.md) 第 10 节。
-- `download_file` 只接受 http(s) 地址或 base64 内容，不复制本机文件，也不支持自定义请求头。文件保存在数据目录的 `data\downloads\`，单个最大 100 MiB，超过一天的文件会被自动删除。
-- 单个请求（HTTP 请求体或一条 WebSocket 消息）最大 64 MiB，更大的媒体请用 URL、路径，或先用 `upload_file_stream` 分块上传再发送。超过时返回 `retcode 1400`（`NERONET_REQUEST_TOO_LARGE`），连接保持；超过 128 MiB 的 WebSocket 消息不会被读取，连接会断开。两种情况都会写进日志。
-- 消息里有两种片段处理不了时，不会整条失败：@ 的号码不在群里时按文字发送（不会提醒到人），引用的消息 NeroNet 没有存过时去掉引用、发送其余内容。发送结果的 `degraded` 列出每个改动（片段位置、类型、原因），日志里也有记录。需要整条失败时，在管理界面「OneBot 配置」中开启“严格模式”，或在 `config\onebot_<机器人QQ>.json` 中写 `"messages": {"strictSegments": true}`。@ 的不是 QQ 号这类参数错误仍然整条失败。
-- `get_image` 拿不到图片内容时（超过 8 MiB、地址不在 QQ 图片服务器的范围内、下载失败），返回图片地址，并在 `content_error` 里写明原因；没有可用地址时才返回错误。
-- `send_custom_face` 只能发送机器人账号收藏里已有的表情，按表情 ID 或 MD5 查找。
-- 群荣誉、今日打卡列表和精华消息列表从 QQ 群网页读取，使用 NeroNet 内部的网页登录态，不会把 Cookie 交给客户端。
-- 语音转文字（`fetch_ptt_text`）、单条消息转发（`forward_friend_single_msg`、`forward_group_single_msg`）只能用于 NeroNet 收到或发出过、并且内容存在消息库里的消息。
-- `get_record` 可以转成多种格式：转成 wav 不需要额外程序，转成其他格式需要 ffmpeg，没有时返回 `NERONET_RECORD_CONVERTER_MISSING`。
+权限：
+
+- 作用于其他人、无法撤销或交出网页登录凭据的 7 组动作需要手动开启，见 [DEPLOY.md](DEPLOY.md) 第 8 节「动作权限」；没有开启时返回 `retcode 1404`（`NERONET_ACTION_DISABLED`）。解散群单独在 `group-dismiss` 里，开启 `group-admin` 不包括解散群。
+- `web-credentials` 交出的 Cookie 等同于机器人账号的网页登录态，只对信任的客户端开启。
+- 撤回（`delete_msg`）默认开放：机器人是群管理员时，客户端也能撤回其他成员的消息。
+- 状态命令 `#状态` 默认开启，任何群和私聊里的任何人都能触发，回复里有版本号和平台；可以在「OneBot 配置」中关闭。
+
+发送：
+
+- 单个请求（HTTP 请求体或一条 WebSocket 消息）最大 64 MiB，超过时返回 `retcode 1400`（`NERONET_REQUEST_TOO_LARGE`），连接保持；超过 128 MiB 的 WebSocket 消息不读取并断开连接。更大的媒体请用 URL、路径或 `upload_file_stream`。
+- @ 的号码不在群里时按文字发送（不提醒），引用的消息 NeroNet 没有存过时去掉引用，其余内容照常发送，改动列在结果的 `degraded` 里。需要整条失败时开启“严格模式”（`messages.strictSegments`）。
+- 一条消息里有视频或音乐卡片和其他内容时，按顺序拆成几条发送（每个视频、每张音乐卡片单独一条），返回最后一条的 `message_id`。
+- 临时会话（群成员不加好友发起的私聊）：收到的消息上报为 `sub_type` 为 `group` 的私聊消息，`sender.group_id` 是来源群。用 `send_private_msg` 带 `group_id` 回复，只能回复最近 7 天内从该群发来过临时消息的成员；文件、合并转发和音乐卡片返回 `retcode 1400`。
+- `music` 需要设置签名服务 `musicSignUrl`，否则返回 `retcode 1400`（`NERONET_MUSIC_SIGN_REQUIRED`）。`dice`、`rps` 的点数和手势由 QQ 决定，指定的结果不起作用。收到的商城表情上报为 `mface`，可以原样再发送。
+- 合并转发最多嵌套 3 层。节点里只能有文字、表情、图片、视频、文件、@、JSON 和 XML 卡片、嵌套的合并转发；不能有引用、语音和戳一戳。文件只能放在群聊的合并转发里，会先发到这个群（之后留在群文件里），需要允许 `upload_group_file`。节点里的视频和文件各自拆成同一发送者的单独一条。只上传不发送（`upload_forward_msg` 不给目标）时不能有图片和视频。引用已有消息的节点只能引用 NeroNet 收到或发出过的消息。
+- 表情回应（`set_msg_emoji_like`、`get_msg_emoji_likes` 等）只能用于群消息，用于私聊消息时返回 `retcode 1400`（`NERONET_REACTION_GROUP_ONLY`）。
+- `send_custom_face` 只能发送机器人账号收藏里已有的表情。
+- `send_qzone_msg` 不传 `ugc_right` 时所有人可见。
+- `upload_image_to_qun_album` 上传中断时不自动重传；`del_group_album_media` 只在相册前 50 页里查找。
+
+读取：
+
+- 语音转文字（`fetch_ptt_text`）、单条消息转发（`forward_friend_single_msg`、`forward_group_single_msg`）、标记已读只能用于 NeroNet 消息库里有的消息。`_mark_all_as_read` 标记机器人所在的全部群和消息库里最近的 500 个私聊。
+- `get_group_msg_history` 取锚点之后的消息（`reverse_order` 为 false）时需要同时给 `message_id`，只从 QQ 服务器读取，失败时返回错误。
+- `get_image` 拿不到图片内容时（超过 8 MiB、地址不在 QQ 图片服务器范围内、下载失败）返回图片地址，原因写在 `content_error` 里。
+- `get_record` 转成 wav 以外的格式需要 ffmpeg，没有时返回 `NERONET_RECORD_CONVERTER_MISSING`。
+- `download_file` 只接受 http(s) 地址或 base64 内容，不复制本机文件，不支持自定义请求头；单个文件最大 100 MiB，超过一天自动删除。
+- 按地址下载文件（消息里的媒体、`download_file`）时不访问本机和内网地址；已连接的 OneBot 客户端所在主机的内网地址除外（本机和网关地址仍不访问）。启动前设置 `NERONET_ALLOW_PRIVATE_DOWNLOADS=1` 后不再限制。
 - `get_friend_list` 只返回真实好友，不含“我的设备”。
-- 合并转发最多嵌套 3 层；节点里可以有文字、表情、图片、视频、@、JSON 和 XML 卡片、嵌套的合并转发，不能有引用、语音（QQ 官方客户端也不能转发语音）和戳一戳（返回 `retcode 1400`）；文件只能放在群聊的合并转发里：文件会先发到这个群（之后留在群文件里），需要允许 `upload_group_file`；图片和视频会上传到转发的目标会话，所以只上传不发送（`upload_forward_msg` 不给 `group_id` 或 `user_id`）时不能有图片和视频；电脑版 QQ 只把视频当作单独的一条消息显示，所以一个节点里视频和其他内容并存时，会拆成同一发送者的几条（每个视频一条），顺序不变；引用已有消息的节点只能引用 NeroNet 收到或发出过的消息。
-- 机器人刚发出的转发里的图片，短时间内回读时可能拿不到图片地址；QQ 中显示正常。
-- 部分 QQ 版本会把机器人自己发出的图片显示为空白，对方收到的图片正常。
-- 表情回应（`set_msg_emoji_like`、`get_msg_emoji_likes` 等）只能用于群消息：QQ 的私聊没有表情回应。用于私聊消息时返回 `retcode 1400`（`NERONET_REACTION_GROUP_ONLY`），不会发出请求。
-- `get_group_msg_history` 的 `reverse_order = false`（取锚点之后的消息）需要同时给 `message_id`；只从 QQ 服务器读，读取失败时返回错误。
-- 一条消息里有视频和其他内容（文字、图片等）时，NeroNet 按顺序拆成几条发送：每个视频单独一条，其余内容合为一条，返回最后一条的 `message_id`。原因是电脑版 QQ 只把视频当作单独的一条消息显示，放在一起时文字不显示（手机 QQ 能显示）。
+- `get_online_clients` 返回本次运行中 QQ 最近一次推送的在线设备列表，还没收到推送时为空。
+
+事件：
+
+- 离线期间的消息默认不补推。开启“离线消息补推”（`messages.backfill`）后，恢复在线时补推最近 50 个群和 20 个私聊中 NeroNet 存过之后的消息，每个会话最多 100 条、最长 1440 分钟；补推的事件带 `neronet_backfill: true`，其中的状态命令不执行，管理命令不执行也不推送。
+- `bot_status` 只在连接断开和恢复时推送，第一次连接不推送；当前状态可以用 `get_status` 读取。
+- 群名片变更 `group_card`：QQ 不单独通知名片变更，NeroNet 在成员下一次发言时发现并推送（新旧名片都有）；成员不发言就不推送，本次运行中第一次见到这个成员之前的变更不推送。
+- 好友申请附带的验证语由 QQ 作为一条临时会话消息另外送达，接入的框架会把它当作普通私聊处理。
+- 机器人离线期间收到的加群申请不推送事件，可以用 `get_group_system_msg` 查到并用其中的 `flag` 审批。
 - 多个客户端同时连接时，每个客户端都会收到同一条消息，需要自己避免重复回复。
 
 ## 5. 运行时的表现
 
-- **接入失败时**：NeroNet 不会退出，启动窗口和状态页 `http://127.0.0.1:5100/status` 会显示原因、错误编号和处理办法。QQ 还没准备好时会一直等待；没有在 QQ 里留下影响的失败会隔一段时间自动再试（15 秒、60 秒，之后每次加倍，最长 5 分钟）；处理问题后再运行一次 `start.bat` 会立即再试。
-- **识别失败的记录**：同一个 QQ 程序文件用同一套规则识别失败时，结果会被记住，下次启动直接显示上次的原因，窗口里会写明没有重新扫描。识别超时、文件读取错误等临时原因不会被记住。再运行一次 `start.bat` 会清除记录，重新识别。
-- **接入结果不能确认时**：NeroNet 会暂停使用这个 QQ 进程，直到它退出。这时需要正常退出并重新登录机器人 QQ（只关闭窗口或退出账号不够），不需要删除任何文件。
-- **连接中断后**：NeroNet 会自动重新接入，不限次数，每次之前的等待依次是 2 秒、5 秒、15 秒、60 秒，之后每 5 分钟一次。Windows 版不会重启 QQ。恢复期间管理界面和 OneBot 服务暂时不可用，中断时正在发送的消息不会自动重发。
-- **断网时**：发送会被立即拒绝，网络恢复后自动回到在线，不会补发。曾观察到一次：QQ 刚显示在线时网络其实还没稳定，第一条消息发送失败，随后恢复正常。
-- **停止时**：已经收到、还在等待图片等媒体的消息最多再等 2 秒，未完成的存进消息库、记为未推送，不再推送给客户端；开启“离线消息补推”时，下次启动后补推。NeroNet 停止期间到达的消息同样只在开启补推时补推。
-- **组件卸载**：NeroNet 停止后，加载进 QQ 的组件会留到 QQ 退出为止。更换 NeroNet 版本时需要正常退出并重新登录机器人 QQ。
+- **接入失败**：NeroNet 不退出，启动窗口和状态页 `http://127.0.0.1:5100/status` 显示原因、错误编号和处理办法。QQ 没准备好时一直等待；没有在 QQ 里留下影响的失败自动再试（15 秒、60 秒，之后每次加倍，最长 5 分钟）；再运行一次 `start.bat` 立即再试。
+- **识别失败的记录**：同一个 QQ 程序文件用同一套规则识别失败时结果会被记住，下次启动直接显示原因，不重新扫描；超时、文件读取错误等临时原因不记。再运行一次 `start.bat` 或更换 NeroNet 版本会重新识别。
+- **接入结果不能确认**：NeroNet 停止使用这个 QQ 进程，直到它退出。需要在 QQ 主菜单里“退出”并重新登录机器人 QQ（只关闭窗口或退出账号不够），不需要删除文件。
+- **连接中断**：自动重新接入，不限次数，等待依次为 2 秒、5 秒、15 秒、60 秒，之后每 5 分钟一次。Windows 版不重启 QQ。恢复期间管理界面和 OneBot 服务不可用，中断时正在发送的消息不自动重发。
+- **断网**：发送默认立即返回 `NERONET_ACCOUNT_OR_NETWORK_UNAVAILABLE`；开启“断线时的发送”后先等待恢复（5～300 秒，最多 32 个请求）。网络恢复后自动回到在线，不补发。
+- **账号被 QQ 服务器下线**（例如登录失效）：QQ 的自动登录通常也会失效，需要有人在 QQ 里重新登录，登录后自动接回。可以用 `http://127.0.0.1:5100` 的 `waitingForLogin`、`waitingSince`、`wasReadyBefore` 发现这种情况。
+- **停止**：还在等待图片等媒体的消息最多再等 2 秒，未完成的存进消息库、记为未推送，只在开启“离线消息补推”时于下次启动后补推。
+- **组件**：NeroNet 停止后，加载进 QQ 的组件留到 QQ 退出为止。更换 NeroNet 版本或移动文件夹后，需要退出并重新登录机器人 QQ。
 
 ## 6. 部署
 
-- 同一台电脑上运行多个 QQ 时，NeroNet 按账号接入机器人 QQ；还没有记住机器人账号时，在管理界面「QQ 账号与连接」中选择，见 [DEPLOY.md](DEPLOY.md) 第 3 节。识别不出账号时（QQ 以管理员身份运行、读取被拦截），仍可用 `-BotPid`、`-AdminPid` 指定。
-- 更新：`upgrade.bat` 原地升级，或在管理界面「关于与版本」里下载、校验后更新（见 [DEPLOY.md](DEPLOY.md) 第 5 节）；从 2.1.x 升到 2.2 的第一次需要手动更新。Docker 和程序目录不能写入时不支持界面内更新。
-- 不要把 NeroNet 放在 OneDrive、网盘同步目录或其他会被同步程序锁定文件的目录里：配置文件被占用时管理界面可能暂时无法启动（NeroNet 会自动重试，不会改动这些文件）。
-- 从浏览器下载的 zip 用资源管理器解压后，双击 start.bat 等文件时 Windows 可能提示“无法验证发布者”，点“运行”即可；解压前在 zip 的“属性”里勾选“解除锁定”可以避免这个提示。
-- 部署配置或动作配置改动后，需要重新启动 NeroNet 才生效。
-- 动作配置文件有错误（格式不对、未知的档案或动作名）时，NeroNet 跳过出错的部分并在日志里警告，默认动作和文件里有效的部分照常生效。在管理界面保存时会完整检查。
-- 某个 OneBot 服务的端口被占用时，只有这个服务不可用，管理界面里会显示原因；其他服务和管理界面照常启动。
-- 包内的说明文档（`docs\`、`*.md`、`*.txt`、许可证文本）被修改或删除不影响启动；程序文件必须与 `SHA256SUMS.txt` 一致。
+- 多个 QQ 时按账号接入机器人 QQ；还没有记住机器人账号时，在管理界面「QQ 账号与连接」中选择，设置后不能更改。识别不出账号时（QQ 以管理员身份运行、读取被安全软件拦截）用 `-BotPid`、`-AdminPid` 指定。
+- 更新：`upgrade.bat` 原地升级，或在管理界面「关于与版本」里更新。程序目录不能写入或关闭了“每天自动检查”时不能在管理界面更新。从 2.2.x 升级见 [DEPLOY.md](DEPLOY.md) 第 5 节。
+- 发行包的 `SHA256SUMS.txt` 有发布者签名（`SHA256SUMS.txt.minisig`），`upgrade.bat` 和管理界面更新自动核对；从解压后的文件夹升级或回退时无法核对签名。`scripts\Test-NeroNet.ps1` 只证明文件完整。程序文件没有代码签名，安全软件可能提示。
+- 从浏览器下载的 zip 解压后，运行 `start.bat` 时 Windows 可能提示“无法验证发布者”；解压前在 zip 的“属性”里勾选“解除锁定”可以避免。
+- 不要把 NeroNet 放在 OneDrive、网盘同步目录等会锁定文件的位置：配置文件被占用时管理界面可能暂时无法启动。
+- 部署配置和动作配置只在启动时读取，修改后需要重启 NeroNet。动作配置有错误时跳过出错的部分并在日志里警告。
+- 第一次生成配置时，默认端口（管理界面 5099、OneBot HTTP 3000、WebSocket 3001）被其他程序占用时改用之后的空闲端口；已有的配置不改。之后某个 OneBot 服务的端口被占用时，只有这个服务不可用，NeroNet 定时重试，管理界面显示原因。
+- 不用部署配置、程序文件夹不能写入且还没有数据时，数据目录放在 `%LOCALAPPDATA%\NeroNet`，启动时提示；诊断和接入脚本自动找到它。
+- 包内说明文档（`docs\`、`*.md`、`*.txt`、许可证文本）被修改不影响启动；程序文件必须与 `SHA256SUMS.txt` 一致。
 - 管理界面默认只允许本机访问，登录认证不能关闭。
-- 包内不含 QQ 和 ffmpeg。Node.js 只在带 Node 的下载包里附带。
-- `SHA256SUMS.txt` 只能证明文件完整，不是发布者签名；程序文件没有数字签名，安全软件可能提示。
+- 包内不含 QQ 和 ffmpeg；Node.js 只在带 Node 的下载包里附带。
 - 运行记录 `gateway-metadata.jsonl`、`supervisor-metadata.jsonl` 各自最多保留约 24 MiB。
 
 ## 7. 接入的客户端
 
-- **AstrBot**：动作档案按 AstrBot 核心和热门插件的实际调用确定，不保证插件市场里的每个插件都兼容。需要自己读取 Cookie 的空间类插件（例如自动点赞）不能使用。见 [integrations/astrbot/README.md](../integrations/astrbot/README.md) 第 10 节。
-- **qq-bridge**：第三方项目，作者已停止维护，只能用于非商业用途。NeroNet 只适配 `v0.2.2-rc1`。见 [integrations/qq-bridge/README.md](../integrations/qq-bridge/README.md) 第 1 节。
+- **AstrBot**：不保证插件市场里的每个插件都兼容。自己读取 Cookie 再访问 QQ 空间的插件需要开启 `web-credentials`，没有测试过。见 [integrations/astrbot/README.md](../integrations/astrbot/README.md) 第 10 节。
+- **qq-bridge**：第三方项目，作者已停止维护，只能用于非商业用途。NeroNet 只适配 `v0.2.2-rc1`。见 [integrations/qq-bridge/README.md](../integrations/qq-bridge/README.md)。
 
 ## 8. Linux 和 Docker
 
-Linux 包里的 `docs/KNOWN_LIMITS.md` 有完整说明，这里列出和 Windows 版不同或需要注意的地方：
+与 Windows 版不同或需要注意的地方（详见 Linux 包的 `docs/KNOWN_LIMITS.md`）：
 
-- **系统和架构**：Linux x64 和 ARM64（AArch64），glibc 2.35 或更新。包、QQ 和 Node.js 的架构必须一致：x64 的包配 `amd64` 的 QQ，ARM64 的包配 `arm64` 的 QQ。ARM64 只在 Linux QQ 3.2.35 上测试过。
-- **加载组件**：组件在 QQ 启动时加载，NeroNet 需要自己启动 QQ，或把已在运行的 QQ 正常重启一次（可以在部署配置里关闭）；不能在不重启的情况下接入一个已经运行的 QQ。
-- **显示**：QQ 需要图形显示（桌面或 Xvfb）。没有 `DISPLAY` 时，`start.sh` 会自动启动 Xvfb（需要已安装），这时 QQ 没有可见的窗口，需要事先勾选自动登录。
-- **多个 QQ**：一个 Linux 用户只管理一个机器人 QQ，不提供 `-BotPid`、`-AdminPid` 这样的挑选；多个机器人请用不同的 Linux 用户。
-- **QQ 退出后**：NeroNet 会重新启动 QQ，不限次数（间隔 2 秒到 60 秒）；登录后自动接回。QQ 没有勾选自动登录时，需要在 QQ 窗口里点一下登录。
-- **QQ 还在运行时**：连接中断后不限次数重新接入，不会动 QQ。需要重启仍在运行的 QQ 时（例如组件没有加载），每小时最多 3 次；用完后 NeroNet 保持运行、显示原因，不再重启 QQ，直到 QQ 退出、再次运行 `./start.sh` 或组件恢复就绪。
-- **识别结果**：保存在 `~/.cache/NeroNet/binding-cache`（设置了 `XDG_CACHE_HOME` 时在它下面）；这个目录不能使用时，依次改用数据目录、`$XDG_RUNTIME_DIR` 和临时目录，临时目录里的结果在系统重启后需要重新识别。
-- **Docker**：镜像不直接提供，需要用构建文件自己构建，构建时自备官方 QQ 安装包。第一次通过 VNC 扫码登录，**登录前要先勾选“自动登录”**，否则每次重启容器都要重新扫码。刚扫码登录的新会话，群公告、QQ 空间等需要网页登录态的功能可能要过一会儿才能用。容器里的 OneBot 服务默认只监听容器自己的 `127.0.0.1`。
+- 支持 x64 和 ARM64，需要 glibc 2.35 或更新，不支持 32 位系统。包、QQ 和 Node.js 的架构必须一致。QQ 需要用官方 deb 安装。
+- 组件在 QQ 启动时加载：NeroNet 需要自己启动 QQ，或把已在运行的 QQ 重启一次，不能在不重启的情况下接入。不是 NeroNet 启动的 QQ，没有桌面时自动重启，在桌面会话里默认只提示退出。
+- QQ 需要图形显示（桌面或 Xvfb）。没有桌面时用管理界面「运行总览 → 扫码登录」或 `login-qr` 扫码登录。
+- 一个 Linux 用户只管理一个机器人 QQ，没有 `-BotPid`、`-AdminPid`；多个机器人请用不同的 Linux 用户。用 sudo 运行脚本时自动改以数据目录所属的用户运行（还没有数据时是运行 sudo 的用户）。
+- 不提供现成的 Docker 镜像，安装脚本或构建文件在本机构建，需要官方 Linux QQ 安装包。安装脚本用于已装 Docker 的 Linux，或用 apt、dnf、yum、zypper、apk 安装 Docker；默认端口被占用时改用空闲端口，结束时显示实际地址。Docker 不能在管理界面更新。
 - 同一个机器人账号同一时间只能在一处登录；在 Linux、Docker 和 Windows 之间切换时，另一处会被挤下线。
+- PRoot（安卓 Termux）为实验性支持：纯血鸿蒙（HarmonyOS NEXT / 5）装不了 Termux，不支持；NeroNet 不能放在手机存储（`/sdcard`、`/storage`）里；虚拟显示（Xvfb）被系统结束后自动重新启动。

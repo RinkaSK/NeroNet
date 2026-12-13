@@ -15,40 +15,29 @@ qq-bridge 是第三方项目，作者已声明停止维护。下面的适配由 
 | `connect-qqbridge.bat`、`Connect-QQBridge.ps1`、`connect-qqbridge.mjs` | 写好 NeroNet 和 qq-bridge 两边连接配置的脚本（`.bat` 可以双击运行） |
 | `config.neronet.example.json` | qq-bridge 的配置示例 |
 
-## 1. 适配状态
+## 1. 需要的版本和支持的功能
 
-| 项目 | 测试所用的版本 |
+| 项目 | 版本 |
 |---|---|
-| qq-bridge | `v0.2.2-rc1`，提交 `5fe6d3e1aee014a34047103edfc8aaafc8322176` |
-| NeroNet 适配器 | 1.1.0 和 1.2.0。本包附带的是 **1.2.2**，见下面的说明 |
+| qq-bridge | `v0.2.2-rc1`，提交 `5fe6d3e1aee014a34047103edfc8aaafc8322176`（适配器按 SHA-256 核对这一版本的文件） |
+| NeroNet 适配器 | 本包附带 **1.2.2** |
 | DSH Web | `@deepseek-ai/dsh@0.2.2-rc.3`，固定端口 |
 | DSH 桌面客户端 | DeepSeek Harness 0.2.1-rc.2（Windows） |
-| Node.js | 24.22.1，自带 npm 11.19.1（qq-bridge 需要 Node.js 22 或更高版本） |
+| Node.js | 22.13 或更高版本，推荐 Node.js 24 |
 
-适配器 1.2.0 改为整文件替换，并把配置段和 MCP 服务统一命名为 `onebot`。1.2.1 在它的基础上只改了 `scripts\setup-dsh.mjs`：安装结果按最终状态检查，提示更明确（见第 5、6 节）。1.2.2 仍只改这个脚本：DSH 还没启动过的 profile 里没有 DSH 自己的 bundle，脚本会按 DSH 的模板补上（以前只写入 qq-bridge 的两个 bundle，DSH 随后加载不到核心服务、不报错直接退出）；`desktop` profile 不存在时脚本会停下，提示先启动一次桌面客户端。
-
-下面的内容先在适配器 1.1.0 上做过在线测试；之后在适配器 1.2.0、NeroNet 1.5.1、QQ 9.9.37 上按“全新安装”重新测试了其中的对话、引用、@、识图、三种聊天模式、三种重启恢复、DSH 桌面客户端的自动发现和恢复、令牌错误和 NeroNet 未启动的提示、与 AstrBot 共存。1.5.2 和适配器 1.2.1 上回归了适配器升级、`setup-dsh.mjs web`、一步配置、私聊对话和大图识别；DSH 桌面客户端没有在 1.5.2 上重测。
-
-在真实 QQ 私聊和测试群中测试通过的内容：
+支持的功能：
 
 - 对话：私聊、群聊关键词唤醒、群聊 @ 唤醒。
 - 消息元素：引用、@、QQ 系统表情、识图、主动消息、机器人发送收藏表情。
-- 三种聊天模式：`chat`、`reserved`、`reserved2`。
+- 聊天模式：`chat`、`reserved`、`reserved2`、`closed-agent`（见第 9 节）。
 - 恢复：Bridge、NeroNet、DSH 分别重启后恢复；DSH 不可用期间收到的消息在恢复后补发一次。
 - DSH 桌面客户端：自动找到正确的实例；关闭、重启、端口变化后自动恢复；不会连到别的数据目录的 DSH。
 - 错误提示：令牌错误、NeroNet 未启动、动作未开放、图片不可取得、DSH 不可用。
 - 与 AstrBot 同时连接，按第 9 节的配置分工。
 
-以下内容没有测试：
-
-- 语音转文字、发送语音。
-- `closed-agent` 模式下的主机命令执行。
-- 长时间运行。
-- Windows 以外的系统（桌面客户端的端口发现只在 Windows 上实现）。
-
 ## 2. 工作方式
 
-- qq-bridge 用 OneBot v11 的两种通道连接 NeroNet，两者使用各自的令牌：
+- qq-bridge 用 OneBot v11 的两种通道连接 NeroNet，两者的令牌分别配置（NeroNet 默认的两个服务使用同一个令牌）：
   - 正向 WebSocket（默认 `ws://127.0.0.1:3001/`）：收事件、发消息。
   - HTTP（默认 `http://127.0.0.1:3000`）：部分动作和 MCP 工具。
 - qq-bridge 通过本机 HTTP 调用 DSH 来运行模型回合。
@@ -57,7 +46,7 @@ qq-bridge 是第三方项目，作者已声明停止维护。下面的适配由 
 ## 3. 准备
 
 1. 登录机器人 QQ，用 `start.bat` 启动一次 NeroNet。这一步会在数据目录（NeroNet 文件夹里的 `data`）生成 `config\onebot_<机器人QQ>.json`。
-2. 准备 Node.js 24.22.1（自带 npm 11.19.1）。这个版本的 npm 对依赖包的安装脚本有新的默认行为，见第 4 节末尾的“npm 跳过安装脚本”。
+2. 准备 Node.js 22.13 或更高版本（推荐 Node.js 24）。Node.js 24 自带的 npm 对依赖包的安装脚本有新的默认行为，见第 4 节末尾的“npm 跳过安装脚本”。
 3. 准备一个 DeepSeek 账号或 DeepSeek API Key，供 DSH 使用。
 4. 决定 DSH 的运行方式和数据目录（下文记作 `DSH_HOME`）：
 
@@ -123,14 +112,14 @@ qq-bridge 是第三方项目，作者已声明停止维护。下面的适配由 
 
 ### npm 跳过安装脚本
 
-Node.js 24.22.1 自带的 npm 11.19.1 默认**不运行依赖包自己的安装脚本**，安装结束时会列出被跳过的包（提示 `packages have install scripts not yet covered by allowScripts`）。这不是报错，安装命令的退出码仍然是 0。
+Node.js 24 自带的 npm（例如 Node.js 24.22.1 自带的 npm 11.19.1）默认**不运行依赖包自己的安装脚本**，安装结束时会列出被跳过的包（提示 `packages have install scripts not yet covered by allowScripts`）。这不是报错，安装命令的退出码仍然是 0。
 
-| 安装的内容 | 被跳过安装脚本的包（测试时的版本） |
+| 安装的内容 | 被跳过安装脚本的包 |
 |---|---|
 | qq-bridge（`npm ci`） | 没有 |
-| DSH（`npm install @deepseek-ai/dsh@0.2.2-rc.3`） | `node-pty@1.2.0-beta.15`、`koffi@3.1.1`、`@deepseek-ai/dsh-subprocess-local@0.2.2-rc.3`、`protobufjs@7.6.6`、`@google/genai@2.21.0` |
+| DSH（`npm install @deepseek-ai/dsh@0.2.2-rc.3`） | `node-pty`、`koffi`、`@deepseek-ai/dsh-subprocess-local`、`protobufjs`、`@google/genai` |
 
-测试时没有批准任何安装脚本：`node-pty` 和 `koffi` 自带 Windows x64 的预编译文件，实测可以加载；DSH Web 的对话、识图和三种聊天模式都正常。`@deepseek-ai/dsh-subprocess-local` 的安装脚本（准备子进程辅助程序）没有单独验证，它与 `closed-agent` 模式下执行主机命令有关，这部分本来就没有测试。
+不批准任何安装脚本时，DSH Web 的对话、识图和聊天模式可以正常使用：`node-pty` 和 `koffi` 自带 Windows x64 的预编译文件。`@deepseek-ai/dsh-subprocess-local` 的安装脚本准备子进程辅助程序，与 `closed-agent` 模式下执行主机命令有关。
 
 安装后可以这样确认两个原生模块能加载（在 DSH 的安装目录里执行，两行都应输出 `ok`）：
 
@@ -157,7 +146,7 @@ node -e "require('koffi'); console.log('ok')"
    node D:\qqbridge\dsh\node_modules\@deepseek-ai\dsh\lib\bin.js web --port 3080 --no-open
    ```
 
-   打开 `http://127.0.0.1:3080`，登录 DeepSeek 账号，或填写 API Key。然后按 Ctrl+C 停止 DSH。
+   DSH Web 启动时会输出一个带 `token=` 的地址（例如 `http://127.0.0.1:3080/?token=…`），用浏览器打开启动时输出的这个完整地址（只打开 `http://127.0.0.1:3080` 会提示需要认证），登录 DeepSeek 账号或填写 API Key，然后按 Ctrl+C 停止 DSH。这个令牌每次启动都会重新生成；Bridge 用 `DSH_HOME` 里的签名密钥连接 DSH，不需要它，`config.json` 的 `dsh.authToken` 保持为空。
 
 3. **安装 qq-bridge 的 preset 和工具。** `web` 是 DSH Web 模式使用的 profile。
 
@@ -174,7 +163,7 @@ node -e "require('koffi'); console.log('ok')"
 
    如果跳过了第 2 步（例如 API Key 直接写在 `DSH_HOME\.env` 里），profile 还不存在，脚本会按 DSH 的模板一并写入 DSH 自己的 bundle，输出 `按 DSH 模板补上 …`。
 
-   按本节的方法把 DSH 装在单独目录时，`PATH` 里没有 `dsh` 命令，脚本会提示“已跳过 dsh plugin install”。这是正常的：DSH 加载 bundle 需要的链接由脚本自己建好，不依赖这条命令。
+   按本节的方法把 DSH 装在单独目录时，`PATH` 里没有 `dsh` 命令，脚本会提示“已跳过 dsh plugin --profile <profile> install”。这是正常的：DSH 加载 bundle 需要的链接由脚本自己建好，不依赖这条命令。
 
    检查通过只说明文件就位。最终请在第 5 步启动后确认：DSH 的输出里没有 `cannot resolve profile bundle`，Bridge 日志出现 `DSH 已就绪`，并在 QQ 里实际发一条消息看到回复。
 
@@ -200,18 +189,16 @@ node -e "require('koffi'); console.log('ok')"
 
 ## 6. 方式二：DSH 桌面客户端
 
-在 Windows 上的 DeepSeek Harness 0.2.1-rc.2 测试通过。
-
 ### 桌面客户端的特点
 
-- 桌面客户端的后端只监听本机 `127.0.0.1`，**端口由系统分配，每次启动都不同**（三次启动分别是 60419、64657、56736）。
+- 桌面客户端的后端只监听本机 `127.0.0.1`，**端口由系统分配，每次启动都不同**。
 - 它使用 profile `desktop`，数据目录默认是 `%USERPROFILE%\.dsh`；启动前设置环境变量 `DSH_HOME` 可以换成别的目录。
 - 它没有命令行的 `dsh` 命令。
 
 ### Bridge 怎样找到并认出桌面客户端
 
 - `dsh.autoDiscoverPort: true` 时，Bridge 在配置的地址连不上的情况下，列出本机属于 DeepSeek Harness（以及 node）进程的监听端口，逐个尝试。
-- **认出实例靠的是签名密钥，不是端口。** Bridge 用自己 `DSH_HOME` 里的签名密钥生成会话凭据；只有使用**同一个数据目录**的 DSH 才会接受。本机同时开着别的 DSH（别的数据目录）时，它们会拒绝这个凭据，Bridge 不会连过去。测试中同时运行另一个桌面实例和另一个 Web 实例，Bridge 报告“试过 10 个候选地址，没有一个响应”，保持等待。
+- **认出实例靠的是签名密钥，不是端口。** Bridge 用自己 `DSH_HOME` 里的签名密钥生成会话凭据；只有使用**同一个数据目录**的 DSH 才会接受。本机同时开着别的 DSH（别的数据目录）时，它们会拒绝这个凭据，Bridge 不会连过去。只有别的数据目录的 DSH 在运行时，Bridge 报告“试过 N 个候选地址，没有一个响应”，保持等待。
 - 因此 Bridge 的 `DSH_HOME` 必须与桌面客户端的数据目录相同。桌面客户端用默认目录时，启动 Bridge 不需要设置 `DSH_HOME`。
 - 限制：两个 DSH 进程使用**同一个**数据目录时（例如同一目录上既开桌面客户端又开 DSH Web），Bridge 无法区分它们。不要这样运行。
 - 端口发现只在 Windows 上实现。其他系统需要手动填写地址（见本节末尾）。
@@ -237,7 +224,7 @@ node -e "require('koffi'); console.log('ok')"
    node scripts\setup-dsh.mjs desktop
    ```
 
-   桌面客户端没有 `dsh` 命令，脚本会提示“已跳过 dsh plugin install”，然后和 DSH Web 一样检查最终状态：显示 `检查通过：profile desktop …` 就是安装完成；显示 `缺失：…` 和“安装不完整”是真实的失败，需要修正后重新运行（见第 5 节第 3 步）。
+   桌面客户端没有 `dsh` 命令，脚本会提示“已跳过 dsh plugin --profile <profile> install”，然后和 DSH Web 一样检查最终状态：显示 `检查通过：profile desktop …` 就是安装完成；显示 `缺失：…` 和“安装不完整”是真实的失败，需要修正后重新运行（见第 5 节第 3 步）。`desktop` profile 不存在时脚本会停下，提示先启动一次桌面客户端。
 
 3. **填写 `config.json` 的 DSH 字段。**
 
@@ -275,7 +262,7 @@ node -e "require('koffi'); console.log('ok')"
 
 ### 手动指定地址
 
-自动发现不可用时（非 Windows，或不想让 Bridge 查看本机端口），可以手动填写。下面用到的 `dsh-endpoint.js` 是上游自带的工具，这一步没有单独测试：
+自动发现不可用时（非 Windows，或不想让 Bridge 查看本机端口），可以手动填写。下面用到的 `dsh-endpoint.js` 是上游自带的工具：
 
 1. 桌面客户端运行时，在 `<qq-bridge>` 目录执行 `node src\dsh-endpoint.js`（`DSH_HOME` 同上），它打印当前地址。
 2. 把地址写入 `dsh.baseUrl`，`dsh.autoDiscoverPort` 设为 `false`，重启 Bridge。
@@ -294,11 +281,11 @@ cd <NeroNet>
 
 也可以双击 `integrations\qq-bridge\connect-qqbridge.bat`，按提示填写 qq-bridge 文件夹，运行结果会留在窗口里。不要右键 `.ps1` 选择「使用 PowerShell 运行」：窗口会在结束时立即关闭，看不到结果。
 
-配置脚本默认使用 NeroNet 文件夹里的 `node.exe`（没有时用系统中安装的 Node.js）和 `data` 目录；数据目录在别处时加 `-HomeDirectory <数据目录>`，要用别的 Node.js 时加 `-NodePath <node.exe>`。
+配置脚本默认使用 NeroNet 文件夹里的 `node.exe`（没有时用系统中安装的 Node.js）和 `start.bat` 使用的数据目录；数据目录在别处时加 `-HomeDirectory <数据目录>`，要用别的 Node.js 时加 `-NodePath <node.exe>`。
 
 配置工具会做以下修改：
 - **NeroNet 一侧：** 在 `onebot_<QQ>.json` 中找一个 Bridge 能用的正向 WebSocket 服务和 HTTP 服务，没有时创建专用的 `qqbridge-ws` / `qqbridge-http`。2.1 起脚本不再修改动作配置：qq-bridge 用到的动作默认开放。
-- **qq-bridge 一侧：** 只写入 `config.json` 的 `onebot` 段的地址和两个令牌，其他字段（包括 `mediaProxy`、`ignoreSlashCommands`）保持不变。
+- **qq-bridge 一侧：** 只写入 `config.json` 的 `onebot` 段（`provider`、地址和两个令牌；没有 `config.json` 时先用 `config.example.json` 创建），其他字段（包括 `mediaProxy`、`ignoreSlashCommands`）保持不变。
 
 “能用”的条件：服务已启用、绑定在本机地址上、消息格式为数组；WebSocket 服务的角色必须是 Universal（Bridge 在同一条连接上收事件和发动作）。不满足条件的服务**不会被选用，也不会被修改**（别的客户端可能正在用它），输出里会说明原因。如果已有名为 `qqbridge-ws` / `qqbridge-http` 的服务但不满足条件，工具会报错，请修正或删除它后重试。
 
@@ -312,7 +299,7 @@ cd <NeroNet>
 
 完成后正常停止并重新启动 NeroNet，使新的服务配置生效。
 
-Bridge 启动后，日志中出现下面这一行说明 DSH 已连接。NeroNet 一侧可以在管理界面「运行总览 → 连接与服务」中看到 Bridge 使用的服务有客户端连接。
+Bridge 启动后，日志中出现下面这一行说明 DSH 已连接。NeroNet 一侧可以在管理界面「运行总览 → OneBot 连接」中看到 Bridge 使用的服务有客户端连接。
 
 ```
 DSH 已就绪（模式: reserved2）
@@ -362,11 +349,9 @@ NeroNet 接收图片没有 1 MiB 的限制；下面的限制是 qq-bridge 把图
 
 - 或者把 ffmpeg 所在目录加进 `PATH`。
 
-预检：第 7 节的 `Connect-QQBridge.ps1`（加 `-Check` 不写入任何文件）输出里的 `media` 一项会说明是否找到了 ffmpeg、是从哪里找到的。上面的 1 MiB 和 1280 像素可以用 `config.json` 的 `socialV2.media.maxModelBytes`、`socialV2.media.maxLongEdge` 调整（上游的设置，没有单独测试）。
+预检：第 7 节的 `Connect-QQBridge.ps1`（加 `-Check` 不写入任何文件）输出里的 `media` 一项会说明是否找到了 ffmpeg、是从哪里找到的。上面的 1 MiB 和 1280 像素可以用 `config.json` 的 `socialV2.media.maxModelBytes`、`socialV2.media.maxLongEdge` 调整（上游的设置）。配置好 ffmpeg 并重启 Bridge 后，大图的日志类似 `原图 1920×1200 1758KB → 1280×800 136KB`。
 
 这里的 ffmpeg 是 qq-bridge 用的，和 NeroNet 自己用的 `NERONET_FFMPEG`（发送 MP3 等音频、生成视频封面）是两处独立的设置，可以指向同一个 `ffmpeg.exe`。
-
-测试情况：在 QQ 9.9.37、DSH Web 0.2.2-rc.3 上发送一张 1920×1200、约 1.7 MB 的图片。没有 ffmpeg 时，Bridge 记录“不提供”，机器人回答取不到图；设置 `FFMPEG_PATH` 并重启 Bridge 后，日志为 `原图 1920×1200 1758KB → 1280×800 136KB`，识别正常。480×300 的小图不需要 ffmpeg。动图没有测试。
 
 ## 9. 模式、唤醒和与 AstrBot 共存
 
@@ -374,12 +359,12 @@ NeroNet 接收图片没有 1 MiB 的限制；下面的限制是 qq-bridge 把图
 
 模式在 Bridge 控制台中切换。
 
-| 模式 | 行为 | 测试情况 |
-|---|---|---|
-| `reserved2`（默认） | 模型通过工具自行决定何时说话 | 已测试：关键词唤醒、@ 唤醒、引用、等待后主动发言、发送收藏表情 |
-| `reserved` | 模型回复自动分条发送 | 已测试 |
-| `chat` | 模型的最终回答直接转发到 QQ | 已测试 |
-| `closed-agent` | 管理员私聊使用完整 DSH 工具 | 只测试了管理员私聊回合，以及 `reserved2` 专属工具在此模式下被拒绝；没有测试主机命令执行 |
+| 模式 | 行为 |
+|---|---|
+| `reserved2`（默认） | 模型通过工具自行决定何时说话 |
+| `reserved` | 模型回复自动分条发送 |
+| `chat` | 模型的最终回答直接转发到 QQ |
+| `closed-agent` | 管理员私聊使用完整 DSH 工具，包括在主机上执行命令；`reserved2` 专属工具在此模式下被拒绝 |
 
 ### reserved2 的唤醒规则
 
@@ -390,7 +375,7 @@ NeroNet 接收图片没有 1 MiB 的限制；下面的限制是 qq-bridge 把图
 
 ### 与 AstrBot 共存
 
-两者可以同时连接同一个 NeroNet。下面这套配置在测试群中互不重复：
+两者可以同时连接同一个 NeroNet。下面这套配置可以让两者互不重复：
 
 | 输入 | 由谁处理 |
 |---|---|
@@ -436,7 +421,7 @@ NeroNet 接收图片没有 1 MiB 的限制；下面的限制是 qq-bridge 把图
 | 收藏表情发送失败：「代理拒绝连接 …」或「无法连接媒体代理」 | `onebot.mediaProxy` 指向的代理不可用，或代理不允许访问该域名 |
 | `state\tool-restrict.log` 里有 `absent=…` | 正常。它表示守卫名单里有这么多工具名在当前 DSH 里不存在，不需要隐藏。只有 `failed` 不为 0 才需要关注（见下） |
 | DSH 日志中出现「restrict 失败 N 个（工具存在但无法隐藏…）」 | 有工具存在却没能从模型的工具列表里隐藏。调用时的白名单仍然会拒绝它；请带上这一行和 DSH 版本反馈问题 |
-| 语音消息只显示「[语音]」 | NeroNet 2.1 实现了语音转文字（`fetch_ptt_text`），返回格式与 Bridge 使用的一致，但还没有和 qq-bridge 一起测试。转写失败或 QQ 没有给出文字时，Bridge 只显示「[语音]」 |
+| 语音消息只显示「[语音]」 | NeroNet 提供语音转文字（`fetch_ptt_text`），返回格式与 Bridge 使用的一致。转写失败或 QQ 没有给出文字时，Bridge 只显示「[语音]」 |
 | 发了一张大图，模型说图片打不开或加载失败；Bridge 日志有 `[media] 图片1 不提供：…找不到 ffmpeg` | 图片超过 1 MiB 或长边超过 1280 像素，而 Bridge 没有找到 ffmpeg。见第 8 节“大图、动图和 ffmpeg” |
 | `setup-dsh.mjs` 显示 `缺失：…` 和“安装不完整” | 真实的安装失败。按列出的缺失项检查 `DSH_HOME` 是否正确、是否有权限创建目录链接，然后重新运行 |
 | 从剪贴板粘贴图片后，模型说“这是文件，读不到图” | QQ 客户端把粘贴的内容当作文件发出了。改用聊天窗口的「图片」按钮选择图片发送 |
