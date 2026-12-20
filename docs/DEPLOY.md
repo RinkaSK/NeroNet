@@ -1,6 +1,6 @@
 # NeroNet 部署与更新
 
-适用版本：2.3.1（Windows 版）。示例中的路径和进程号请换成实际值。Linux（x64 / ARM64）和 Docker 的部署说明在各自的包和构建文件里。
+适用版本：2.3.2（Windows 版）。示例中的路径和进程号请换成实际值。Linux（x64 / ARM64）和 Docker 的部署说明在各自的包和构建文件里。
 
 ## 1. 准备
 
@@ -222,8 +222,8 @@ QQ 自身更新后，NeroNet 第一次接入新版本时会先识别（通常几
   - 作用于别人的：处理好友和加群申请；QQ 空间的发表、删除和权限修改，以及点赞、评论（不带 `target_uin` 时）；`_mark_all_as_read`。
   - 交出网页登录凭据的：`get_cookies`、`get_csrf_token`、`get_credentials`。
   - 没给群号、无法确定作用对象的写操作：群待办、`upload_forward_msg`。
-- 群临时会话（`send_private_msg` 带 `group_id`）按 `userIds` 检查收件人，不检查借道的群。合并转发里按消息编号引用的消息，所在的群或私聊也要在名单里。
-- 列表外的动作返回 `retcode 1404`（`NERONET_ACTION_DISABLED`），参数不符合限制返回 `retcode 1400`（`NERONET_ACTION_FORBIDDEN`），动作都不会执行。默认开放的动作、自定义动作和以后新增的动作也必须列出才能用；动作别名按对应的动作处理。
+- 群临时会话按 `userIds` 检查收件人，不检查借道的群。合并转发里按消息编号引用的消息，所在的群或私聊也要在名单里。
+- 列表外的动作返回 `retcode 1404`（`NERONET_ACTION_DISABLED`），参数不符合限制返回 `retcode 1400`（`NERONET_ACTION_FORBIDDEN`），动作都不会执行。默认开放的动作、自定义动作和以后新增的动作也必须列出才能用；动作别名和带 `_async`、`_rate_limited` 后缀的调用按对应的动作处理。`message` 全部是 `node` 段时，还需要列出 `send_group_forward_msg` 或 `send_private_forward_msg`。
 - `allow` 为空、缺少或格式不正确时，这个节点不允许任何动作。在管理界面保存格式不正确的设置会被拒绝，并说明原因。
 - 快速操作（`.handle_quick_operation`、HTTP 上报的回答）的每一步也按这个节点的列表检查：`.handle_quick_operation` 本身写 `{}` 即可（给它写的 `userIds`、`groupIds` 不起作用，启动时在日志里提示一次），各步骤用到的动作（例如 `send_group_msg`、`send_private_msg`、`delete_msg`）再分别列出和限制。
 - 管理界面的 API 调试按管理员身份调用，不受节点限制，也不能被节点借用。
@@ -233,7 +233,14 @@ QQ 自身更新后，NeroNet 第一次接入新版本时会先识别（通常几
 
 ### 音乐卡片
 
-QQ 只接受签过名的音乐卡片，NeroNet 自己拼的卡片发不出去。发送 `music` 段需要在 `config\neronet.json` 里设置 `musicSignUrl`：一个签名服务的地址，NeroNet 向它 POST `{"type":"qq","id":"歌曲 id"}`（自定义卡片为 `{"type":"custom","url","audio","title","singer","image"}`），它返回卡片 JSON。没有设置时 `music` 段返回 `retcode 1400`（`NERONET_MUSIC_SIGN_REQUIRED`）。设置后歌曲信息会发给这个服务，请只用你信任的服务。
+QQ 只接受签过名的音乐卡片，NeroNet 自己拼的卡片发不出去。发送 `music` 段需要在管理界面「系统配置 → 全局配置」填写「音乐签名服务」（`config\neronet.json` 的 `musicSignUrl`，重启后生效）：一个签名服务的地址，NeroNet 向它 POST `{"type":"qq","id":"歌曲 id"}`（自定义卡片为 `{"type":"custom","url","audio","title","singer","image"}`），它返回卡片 JSON。没有设置时 `music` 段返回 `retcode 1400`（`NERONET_MUSIC_SIGN_REQUIRED`）。设置后歌曲信息会发给这个服务，请只用你信任的服务。
+
+### 调用方式
+
+- 动作名加 `_async` 后缀时立即返回（`status` 为 `async`，`retcode` 为 1），动作在后台执行；加 `_rate_limited` 后缀时排队执行，每次间隔 500 毫秒。两者的执行结果都不返回，失败写入日志；同时最多 1000 个，超出时返回 `NERONET_TOO_MANY_BACKGROUND_CALLS`。
+- 布尔参数可以写作 `true`/`false`、`1`/`0`、`yes`/`no`、`on`/`off`，不分大小写。
+- 用表单或 GET 参数调用时，`message`、`messages` 可以是消息段的 JSON 文本；要原样发送这样的文字时加 `auto_escape=true`。POST 地址里的参数同样有效，与正文重复时以正文为准。
+- HTTP 上报的回答是 JSON 时按快速操作执行，不要求 `Content-Type`。
 
 ### 2.1 新增的动作
 
@@ -312,7 +319,7 @@ QQ 只接受签过名的音乐卡片，NeroNet 自己拼的卡片发不出去。
    $node       = 'C:\Tools\node-v24.22.1-win-x64\node.exe'   # 带 Node 的包：(Resolve-Path .\node.exe).Path
    $deployment = 'C:\NeroNet-config\deployment.json'
    .\scripts\Test-NeroNet.ps1 -NodePath $node
-   .\scripts\Install-NeroNet.ps1 -NodePath $node -DeploymentProfile $deployment -Destination 'C:\NeroNet\2.3.1'
+   .\scripts\Install-NeroNet.ps1 -NodePath $node -DeploymentProfile $deployment -Destination 'C:\NeroNet\2.3.2'
    ```
 
    安装脚本把文件复制到一个新目录并再次核对。目标目录已存在时拒绝执行，不会覆盖旧版本。
@@ -320,7 +327,7 @@ QQ 只接受签过名的音乐卡片，NeroNet 自己拼的卡片发不出去。
 3. 启动和停止（不需要先做第 2 步，在新打开的 PowerShell 里也可以直接运行）：
 
    ```powershell
-   Set-Location 'C:\NeroNet\2.3.1'
+   Set-Location 'C:\NeroNet\2.3.2'
    $node       = 'C:\Tools\node-v24.22.1-win-x64\node.exe'   # 带 Node 的包：'.\node.exe'
    $deployment = 'C:\NeroNet-config\deployment.json'
    & $node .\app\index.mjs start -DeploymentProfile $deployment -HomeDirectory 'C:\NeroNet-data\bot'

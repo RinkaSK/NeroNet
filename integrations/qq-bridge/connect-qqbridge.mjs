@@ -18,7 +18,7 @@ import crypto from 'node:crypto';
 import net from 'node:net';
 import {fileURLToPath} from 'node:url';
 
-const readJson=file=>JSON.parse(fs.readFileSync(file,'utf8').replace(/^﻿/,''));
+const readJson=file=>{const text=fs.readFileSync(file,'utf8').replace(/^﻿/,'');try{return JSON.parse(text);}catch{throw Error(`${file} 不是有效的 JSON`);}};
 const stamp=()=>new Date().toISOString().replace(/[-:]/g,'').replace(/\..*/,'');
 
 // The switch that prints the tokens, as the caller knows it (the PowerShell script or this tool).
@@ -34,8 +34,8 @@ export function parseArgs(argv){
   else throw Error('不认识的参数 '+a);
  }
  if(!out.home)throw Error('需要用 --home 指定 NeroNet 的数据目录');
- if(!out.bridge)throw Error('--bridge <qq-bridge directory> is required');
- if(out.uin!==undefined&&!/^\d{5,12}$/.test(out.uin))throw Error('--uin must be a QQ number');
+ if(!out.bridge)throw Error('需要用 --bridge 指定 qq-bridge 的目录');
+ if(out.uin!==undefined&&!/^\d{5,12}$/.test(out.uin))throw Error('--uin 后面需要填写 QQ 号');
  return out;
 }
 
@@ -51,11 +51,11 @@ export function findOneBotConfig(configDir,uin){
 /** The bridge directory must be qq-bridge with the NeroNet adaptation applied. */
 export function checkBridgeDir(dir){
  const pkgFile=path.join(dir,'package.json');
- if(!fs.existsSync(pkgFile))throw Error(`${dir} is not a qq-bridge directory (no package.json)`);
+ if(!fs.existsSync(pkgFile))throw Error(`${dir} 不是 qq-bridge 目录（没有 package.json）`);
  const pkg=readJson(pkgFile);
- if(pkg.name!=='qq-bridge')throw Error(`${dir} is not a qq-bridge directory`);
+ if(pkg.name!=='qq-bridge')throw Error(`${dir} 不是 qq-bridge 目录（package.json 的 name 不是 qq-bridge）`);
  if(!fs.existsSync(path.join(dir,'NERONET_ADAPTATION.json'))||!fs.existsSync(path.join(dir,'src','onebot-config.js')))
-  throw Error(`${dir} has not been adapted: run apply-adapter.mjs on it first (upstream qq-bridge ignores the onebot section)`);
+  throw Error(`${dir} 还没有完成适配：请先对它运行 apply-adapter.mjs（未适配的 qq-bridge 不读取 onebot 段）`);
  return pkg;
 }
 
@@ -77,9 +77,9 @@ export function connectHost(host){
 const pathOf=s=>{const p=String(s?.path??'').trim()||'/';return p.startsWith('/')?p:'/'+p;};
 /** URL of a server as a local client sees it; throws when it cannot be a valid URL. */
 export function serverUrl(scheme,s){
- const host=connectHost(s?.host);if(host===null)throw Error(`server "${s?.name}" is not bound to a loopback address`);
+ const host=connectHost(s?.host);if(host===null)throw Error(`服务 "${s?.name}" 没有绑定在本机地址上`);
  const url=new URL(`${scheme}://${host}:${Number(s.port)}${pathOf(s)}`);
- if(url.search||url.hash)throw Error(`server "${s?.name}" path must not contain a query or fragment`);
+ if(url.search||url.hash)throw Error(`服务 "${s?.name}" 的路径不能包含 ? 或 #`);
  return url;
 }
 const reachable=s=>enabled(s)&&Number.isInteger(Number(s.port))&&Number(s.port)>0&&Number(s.port)<65536&&connectHost(s.host)!==null;
@@ -119,9 +119,9 @@ export function plan({onebot,bridgeConfig}){
  const taken=new Set([...http,...ws,...(nets.httpClients??[]),...(nets.wsClients??[])].map(x=>Number(x?.port)).filter(Boolean));
  const notes=[];
  let h=pickServer('http',http,'qqbridge-http','http-default',notes);
- if(!h){h={name:'qqbridge-http',host:'127.0.0.1',port:freePort(3000,taken),path:'/',enableWebSocket:false,accessToken:crypto.randomBytes(24).toString('base64url'),messageFormat:'array',reportSelfMessage:false};taken.add(h.port);http.push(h);changes.push(`NeroNet: added HTTP server "qqbridge-http" on 127.0.0.1:${h.port}`);}
+ if(!h){h={name:'qqbridge-http',host:'127.0.0.1',port:freePort(3000,taken),path:'/',enableWebSocket:false,accessToken:crypto.randomBytes(24).toString('base64url'),messageFormat:'array',reportSelfMessage:false};taken.add(h.port);http.push(h);changes.push(`NeroNet：添加了 HTTP 服务 "qqbridge-http"（127.0.0.1:${h.port}）`);}
  let w=pickServer('ws',ws,'qqbridge-ws','ws-default',notes);
- if(!w){w={name:'qqbridge-ws',host:'127.0.0.1',port:freePort(3001,taken),path:'/',role:'Universal',accessToken:crypto.randomBytes(24).toString('base64url'),messageFormat:'array',reportSelfMessage:false};taken.add(w.port);ws.push(w);changes.push(`NeroNet: added WebSocket server "qqbridge-ws" on 127.0.0.1:${w.port}`);}
+ if(!w){w={name:'qqbridge-ws',host:'127.0.0.1',port:freePort(3001,taken),path:'/',role:'Universal',accessToken:crypto.randomBytes(24).toString('base64url'),messageFormat:'array',reportSelfMessage:false};taken.add(w.port);ws.push(w);changes.push(`NeroNet：添加了 WebSocket 服务 "qqbridge-ws"（127.0.0.1:${w.port}）`);}
  changes.push(...notes);
  const httpUrl=serverUrl('http',h).toString().replace(/\/$/,'');
  const endpoint={

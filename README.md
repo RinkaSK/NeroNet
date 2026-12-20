@@ -21,7 +21,7 @@
 </p>
 
 <p align="center">
-  <img alt="版本" src="https://img.shields.io/badge/version-2.3.1-a83650">
+  <img alt="版本" src="https://img.shields.io/badge/version-2.3.2-a83650">
   <img alt="平台" src="https://img.shields.io/badge/platform-Windows%20x64%20%7C%20Linux%20x64%20%7C%20Linux%20ARM64-555">
   <img alt="协议" src="https://img.shields.io/badge/OneBot-v11-555">
   <img alt="许可" src="https://img.shields.io/badge/license-NeroNet%20License-555">
@@ -49,13 +49,13 @@ NeroNet 让一个已登录的 QQ 作为 **OneBot v11** 实现端运行：QQ 消�
 
 | 文件 | 大小 | 适合 |
 |---|---|---|
-| `NeroNet-2.3.1-win-x64-with-node.zip` | 约 37 MB | Windows，**推荐**。附带官方 Node.js 24.22.1，解压即可使用 |
-| `NeroNet-2.3.1-win-x64.zip` | 约 4 MB | Windows，已经安装了 Node.js 24（x64）的电脑 |
-| `NeroNet-2.3.1-linux-x64-with-node.tar.gz` | 约 48 MB | Linux x64，**推荐**。附带 Node.js 24.22.1 |
-| `NeroNet-2.3.1-linux-x64.tar.gz` | 约 5 MB | Linux x64，已经安装了 Node.js 24 的机器 |
-| `NeroNet-2.3.1-linux-arm64-with-node.tar.gz` | 约 47 MB | Linux ARM64，**推荐**。附带 Node.js 24.22.1 |
-| `NeroNet-2.3.1-linux-arm64.tar.gz` | 约 5 MB | Linux ARM64，已经安装了 Node.js 24 的机器 |
-| `NeroNet-2.3.1-docker.zip` | 很小 | Docker 构建文件（x86-64 和 ARM64 通用），不含镜像 |
+| `NeroNet-2.3.2-win-x64-with-node.zip` | 约 37 MB | Windows，**推荐**。附带官方 Node.js 24.22.1，解压即可使用 |
+| `NeroNet-2.3.2-win-x64.zip` | 约 4 MB | Windows，已经安装了 Node.js 24（x64）的电脑 |
+| `NeroNet-2.3.2-linux-x64-with-node.tar.gz` | 约 48 MB | Linux x64，**推荐**。附带 Node.js 24.22.1 |
+| `NeroNet-2.3.2-linux-x64.tar.gz` | 约 5 MB | Linux x64，已经安装了 Node.js 24 的机器 |
+| `NeroNet-2.3.2-linux-arm64-with-node.tar.gz` | 约 47 MB | Linux ARM64，**推荐**。附带 Node.js 24.22.1 |
+| `NeroNet-2.3.2-linux-arm64.tar.gz` | 约 5 MB | Linux ARM64，已经安装了 Node.js 24 的机器 |
+| `NeroNet-2.3.2-docker.zip` | 很小 | Docker 构建文件（x86-64 和 ARM64 通用），不含镜像 |
 | `install-docker.sh` | 很小 | Linux 服务器一行安装（Docker），见 [手机部署](docs/PHONE.md) |
 
 同一平台的两个包只差一个 Node.js。Releases 页面列出了每个压缩包的 SHA-256；解压后包内每个文件的 SHA-256 在 `SHA256SUMS.txt` 里，启动时会自动核对。
@@ -71,7 +71,7 @@ NeroNet 让一个已登录的 QQ 作为 **OneBot v11** 实现端运行：QQ 消�
 
 ## 快速开始
 
-1. 下载 `NeroNet-2.3.1-win-x64-with-node.zip`，解压到自己的用户目录下的一个文件夹，例如 `C:\Users\<用户名>\NeroNet`（多人使用的电脑上，不要放在 `D:\` 这类所有账户都能修改的位置；NeroNet 第一次启动时会把 data 文件夹设为只有当前用户可以访问）。解压前可以在 zip 的“属性”里勾选“解除锁定”；否则第一次双击 start.bat 时 Windows 可能提示“无法验证发布者”，点“运行”即可。
+1. 下载 `NeroNet-2.3.2-win-x64-with-node.zip`，解压到自己的用户目录下的一个文件夹，例如 `C:\Users\<用户名>\NeroNet`（多人使用的电脑上，不要放在 `D:\` 这类所有账户都能修改的位置；NeroNet 第一次启动时会把 data 文件夹设为只有当前用户可以访问）。解压前可以在 zip 的“属性”里勾选“解除锁定”；否则第一次双击 start.bat 时 Windows 可能提示“无法验证发布者”，点“运行”即可。
 2. 登录机器人 QQ。也可以先启动 NeroNet 再登录，NeroNet 会在 QQ 登录后自动接入。
 3. 双击 `start.bat`。窗口里会显示接入的 QQ 进程、当前状态和管理界面地址：
 
@@ -123,7 +123,7 @@ Linux 版与 Windows 版是同一个应用：OneBot 服务、动作、管理界�
 - 组件在 QQ 启动时加载，所以接入一个已在运行的 QQ 需要把它重启一次：没有桌面时 NeroNet 自动重启，在桌面会话里默认提示退出（部署配置的 `restartRunningQQ` 可以改变）。
 - 识别 QQ 的结果保存在 `~/.cache/NeroNet/binding-cache`。
 
-Docker 镜像不直接提供，需要用 `NeroNet-2.3.1-docker.zip` 里的构建文件自己构建，用法见其中的 README。`install-docker.sh` 用于已装 Docker 的 Linux，或用 apt、dnf、yum、zypper、apk 安装 Docker，自动完成构建、扫码登录和 AstrBot 接入，只有手机时见 [手机部署](docs/PHONE.md)。
+Docker 镜像不直接提供，需要用 `NeroNet-2.3.2-docker.zip` 里的构建文件自己构建，用法见其中的 README。`install-docker.sh` 用于已装 Docker 的 Linux，或用 apt、dnf、yum、zypper、apk 安装 Docker，自动完成构建、扫码登录和 AstrBot 接入，只有手机时见 [手机部署](docs/PHONE.md)。
 
 ## 接入机器人框架
 
@@ -138,8 +138,8 @@ AstrBot 和 qq-bridge 都是独立的第三方项目，与 NeroNet 没有关联�
 ## 测试情况
 
 - **QQ 版本**：NeroNet 不限定 QQ 版本，遇到新版本会先识别再接入。识别规则在 QQ 9.9.25 及以后的版本上核对过，更早的版本请先更新 QQ。QQ 以后的版本如果改动了内部结构，可能识别不了，这时会显示原因，不会带着问题运行；可以先把 NeroNet 更新到最新版本再试，或者[提交 issue](../../issues)。
-- **2.3.x**：2.3.1 在 Windows（QQ 9.9.37、9.9.38 测试版）、Linux x64 Docker（Ubuntu 24.04、Debian 12、AlmaLinux 8，Linux QQ 3.2.36-55173）和 ARM64 PRoot（Linux QQ 3.2.36-55173）上完成了全部动作和媒体收发测试；Docker 一行安装还在 Rocky Linux 9、AlmaLinux 9 上测试到显示登录二维码。
-- **更新**：测试了 Windows 用 `upgrade.bat` 从 2.2.2 和 2.3.0 原地升级，Linux 用 `upgrade.sh` 从 2.3.0 升级（ARM64 PRoot），以及 Docker 用安装脚本更新。
+- **2.3.x**：2.3.2 在 Windows（QQ 9.9.37、9.9.38）、Linux x64 Docker（Ubuntu 24.04，Linux QQ 3.2.36-55173）和 ARM64 PRoot（Linux QQ 3.2.36-55173）上完成了全部动作和媒体收发测试；Docker 一行安装还在 Debian 12 上测试了更新、卸载后重装和已有其他 AstrBot 的情况。2.3.1 还在 Debian 12 和 AlmaLinux 8 的 Docker 上完成了同样的测试，并在 Rocky Linux 9、AlmaLinux 9 上安装到显示登录二维码。
+- **更新**：测试了 Windows 用 `upgrade.bat` 从 2.2.2 和 2.3.1 原地升级，Linux 用 `upgrade.sh` 从 2.3.1 升级（ARM64 PRoot），以及 Docker 用安装脚本更新。
 - **PRoot**：只在 ARM64 Linux 上的 PRoot 和安卓 14 模拟器（含从 2.2.1 升级）上测试过，没有在真实手机上测试。
 - **稳定性**：没有做长时间连续运行测试。测试在有限的群和账号中进行，不能代表所有群和所有消息类型。
 - 不支持的消息类型、未测试的场景等细节见 [已知限制](docs/KNOWN_LIMITS.md)。
@@ -182,7 +182,7 @@ AstrBot 和 qq-bridge 都是独立的第三方项目，与 NeroNet 没有关联�
 | [AstrBot 接入](integrations/astrbot/README.md) | 同机、跨机器、Docker，测试过的插件 |
 | [qq-bridge 接入](integrations/qq-bridge/README.md) | 适配器、DSH Web 和桌面客户端、与 AstrBot 共存 |
 | [使用须知](EULA.md)、[数据说明](PRIVACY.md) | 首次登录管理界面时需要确认 |
-| Linux 包内的 `README.md`、`docs/`；`NeroNet-2.3.1-docker.zip` 内的 `README.md` | Linux（x64 / ARM64）和 Docker 的安装、运行、部署和已知限制 |
+| Linux 包内的 `README.md`、`docs/`；`NeroNet-2.3.2-docker.zip` 内的 `README.md` | Linux（x64 / ARM64）和 Docker 的安装、运行、部署和已知限制 |
 
 ## 目录
 

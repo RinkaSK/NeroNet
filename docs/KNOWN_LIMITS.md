@@ -1,6 +1,6 @@
 # NeroNet 已知限制
 
-适用版本：2.3.1（Windows 版）。Linux（x64 / ARM64）和 Docker 的差别见第 8 节，完整说明在 Linux 包的 `docs/KNOWN_LIMITS.md`。
+适用版本：2.3.2（Windows 版）。Linux（x64 / ARM64）和 Docker 的差别见第 8 节，完整说明在 Linux 包的 `docs/KNOWN_LIMITS.md`。
 
 ## 1. 系统和 QQ 版本
 
@@ -12,8 +12,8 @@
 
 ## 2. 测试范围
 
-- 2.3.1 在 Windows（QQ 9.9.37、9.9.38 测试版）、Linux x64 Docker（Ubuntu 24.04、Debian 12、AlmaLinux 8，Linux QQ 3.2.36-55173）和 ARM64 PRoot（Linux QQ 3.2.36-55173）上完成了全部动作和媒体收发测试；Docker 一行安装还在 Rocky Linux 9、AlmaLinux 9 上测试到显示登录二维码。
-- 更新方式测试了 Windows 用 `upgrade.bat` 从 2.2.2 和 2.3.0 原地升级，Linux 用 `upgrade.sh` 从 2.3.0 升级（ARM64 PRoot），以及 Docker 用安装脚本更新。
+- 2.3.2 在 Windows（QQ 9.9.37、9.9.38）、Linux x64 Docker（Ubuntu 24.04，Linux QQ 3.2.36-55173）和 ARM64 PRoot（Linux QQ 3.2.36-55173）上完成了全部动作和媒体收发测试；Docker 一行安装还在 Debian 12 上测试了更新、卸载后重装和已有其他 AstrBot 的情况。2.3.1 还在 Debian 12 和 AlmaLinux 8 的 Docker 上完成了同样的测试，并在 Rocky Linux 9、AlmaLinux 9 上安装到显示登录二维码。
+- 更新方式测试了 Windows 用 `upgrade.bat` 从 2.2.2 和 2.3.1 原地升级，Linux 用 `upgrade.sh` 从 2.3.1 升级（ARM64 PRoot），以及 Docker 用安装脚本更新。
 - PRoot 只在 ARM64 Linux 上的 PRoot 和安卓 14 模拟器（含从 2.2.1 升级）上测试过，没有在真实手机上测试。
 - 没有做长时间连续运行测试。测试在有限的群和账号中进行，不能代表所有群和所有消息类型。
 
@@ -38,7 +38,7 @@
 - 单个请求（HTTP 请求体或一条 WebSocket 消息）最大 64 MiB，超过时返回 `retcode 1400`（`NERONET_REQUEST_TOO_LARGE`），连接保持；超过 128 MiB 的 WebSocket 消息不读取并断开连接。更大的媒体请用 URL、路径或 `upload_file_stream`。
 - @ 的号码不在群里时按文字发送（不提醒），引用的消息 NeroNet 没有存过时去掉引用，其余内容照常发送，改动列在结果的 `degraded` 里。需要整条失败时开启“严格模式”（`messages.strictSegments`）。
 - 一条消息里有视频或音乐卡片和其他内容时，按顺序拆成几条发送（每个视频、每张音乐卡片单独一条），返回最后一条的 `message_id`。
-- 临时会话（群成员不加好友发起的私聊）：收到的消息上报为 `sub_type` 为 `group` 的私聊消息，`sender.group_id` 是来源群。用 `send_private_msg` 带 `group_id` 回复，只能回复最近 7 天内从该群发来过临时消息的成员；文件、合并转发和音乐卡片返回 `retcode 1400`。
+- 临时会话（群成员不加好友发起的私聊）：收到的消息上报为 `sub_type` 为 `group` 的私聊消息，`sender.group_id` 是来源群。只能回复最近 7 天内发来过临时消息的成员：用 `send_private_msg` 带 `group_id` 指定来源群，不带时使用对方最近一次的临时会话。对方是好友时一律按好友私聊发送。临时会话不能发送文件、合并转发和音乐卡片。
 - `music` 需要设置签名服务 `musicSignUrl`，否则返回 `retcode 1400`（`NERONET_MUSIC_SIGN_REQUIRED`）。`dice`、`rps` 的点数和手势由 QQ 决定，指定的结果不起作用。收到的商城表情上报为 `mface`，可以原样再发送。
 - 合并转发最多嵌套 3 层。节点里只能有文字、表情、图片、视频、文件、@、JSON 和 XML 卡片、嵌套的合并转发；不能有引用、语音和戳一戳。文件只能放在群聊的合并转发里，会先发到这个群（之后留在群文件里），需要允许 `upload_group_file`。节点里的视频和文件各自拆成同一发送者的单独一条。只上传不发送（`upload_forward_msg` 不给目标）时不能有图片和视频。引用已有消息的节点只能引用 NeroNet 收到或发出过的消息。
 - 表情回应（`set_msg_emoji_like`、`get_msg_emoji_likes` 等）只能用于群消息，用于私聊消息时返回 `retcode 1400`（`NERONET_REACTION_GROUP_ONLY`）。
@@ -46,10 +46,14 @@
 - `send_qzone_msg` 不传 `ugc_right` 时所有人可见。
 - `upload_image_to_qun_album` 上传中断时不自动重传；`del_group_album_media` 只在相册前 50 页里查找。
 
+- 用 `file_id` 把文件发到另一个会话时，先下载再重新上传；取不到下载地址时返回 `NERONET_FILE_COPY_FAILED`。
+- 发送群文件返回的 `message_id` 取自 QQ 推回的消息；3 秒内没有收到时返回的编号不能用于撤回和引用。
+
 读取：
 
-- 语音转文字（`fetch_ptt_text`）、单条消息转发（`forward_friend_single_msg`、`forward_group_single_msg`）、标记已读只能用于 NeroNet 消息库里有的消息。`_mark_all_as_read` 标记机器人所在的全部群和消息库里最近的 500 个私聊。
-- `get_group_msg_history` 取锚点之后的消息（`reverse_order` 为 false）时需要同时给 `message_id`，只从 QQ 服务器读取，失败时返回错误。
+- 语音转文字（`fetch_ptt_text`）、单条消息转发（`forward_friend_single_msg`、`forward_group_single_msg`）、按 `message_id` 标记已读只能用于 NeroNet 消息库里有的消息。`_mark_all_as_read` 标记机器人所在的全部群和消息库里最近的 500 个私聊。
+- `get_group_msg_history`、`get_friend_msg_history` 用 `message_id` 或 `message_seq`（QQ 消息序号，取自消息里的 `message_seq`）指定起点，两者都给时以 `message_id` 为准，`message_seq` 不是有效序号时返回错误；结果包含起点那条，一次最多 200 条。`reverse_order` 也可写作 `reverseOrder`。
+- `get_group_msg_history` 取起点之后的消息（`reverse_order` 为 false）时需要同时给起点，只从 QQ 服务器读取，失败时返回错误。
 - `get_image` 拿不到图片内容时（超过 8 MiB、地址不在 QQ 图片服务器范围内、下载失败）返回图片地址，原因写在 `content_error` 里。
 - `get_record` 转成 wav 以外的格式需要 ffmpeg，没有时返回 `NERONET_RECORD_CONVERTER_MISSING`。
 - `download_file` 只接受 http(s) 地址或 base64 内容，不复制本机文件，不支持自定义请求头；单个文件最大 100 MiB，超过一天自动删除。
@@ -57,8 +61,11 @@
 - `get_friend_list` 只返回真实好友，不含“我的设备”。
 - `get_online_clients` 返回本次运行中 QQ 最近一次推送的在线设备列表，还没收到推送时为空。
 
+- `get_group_msg_history` 不带起点时从 QQ 报告的最新消息开始；读不到时从消息库里最新的一条开始。
+
 事件：
 
+- 群消息里的 `sender.role`、`title` 取自群成员列表。每个群在每次启动后的第一条消息最多等待 1.5 秒读取列表，之后不再等待；列表里没有发送者时 `role` 为 `member`。
 - 离线期间的消息默认不补推。开启“离线消息补推”（`messages.backfill`）后，恢复在线时补推最近 50 个群和 20 个私聊中 NeroNet 存过之后的消息，每个会话最多 100 条、最长 1440 分钟；补推的事件带 `neronet_backfill: true`，其中的状态命令不执行，管理命令不执行也不推送。
 - `bot_status` 只在连接断开和恢复时推送，第一次连接不推送；当前状态可以用 `get_status` 读取。
 - 群名片变更 `group_card`：QQ 不单独通知名片变更，NeroNet 在成员下一次发言时发现并推送（新旧名片都有）；成员不发言就不推送，本次运行中第一次见到这个成员之前的变更不推送。

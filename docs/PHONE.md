@@ -1,6 +1,6 @@
 # 只用手机部署 NeroNet
 
-适用版本：NeroNet 2.3.1。只需要一部手机（安卓或 iPhone）和一台 Linux 云服务器。部署后机器人 QQ 在服务器上常驻，通过 AstrBot 用 AI 聊天，日常管理在 QQ 里完成。
+适用版本：NeroNet 2.3.2。只需要一部手机（安卓或 iPhone）和一台 Linux 云服务器。部署后机器人 QQ 在服务器上常驻，通过 AstrBot 用 AI 聊天，日常管理在 QQ 里完成。
 
 准备：
 - **机器人号**：专给机器人用的 QQ 号，建议用小号。
@@ -89,6 +89,8 @@ AstrBot 管理界面是普通 HTTP，请用强密码。安装时选了不开放�
 |---|---|
 | 机器人不回复 | 发 `#状态`。没回复说明掉线，在网页终端再运行一次安装命令，按显示的二维码重新扫码。常见原因是机器人号在别的电脑上登录了 |
 | AI 回复英文报错 | Key 无效或余额不足：充值，或用 `#大模型` 换 Key |
+| 忘记 AstrBot 管理密码 | 在网页终端运行 `sudo docker exec -it astrbot astrbot password --username astrbot`，输入两次新密码（至少 8 位，含大小写字母和数字，输入时不显示），再运行 `sudo docker restart astrbot` |
+| 服务器上已有自己安装的 AstrBot（容器名 `astrbot`） | 安装脚本不改动它，按安装结束时显示的步骤接入；大模型在它的管理界面设置 |
 | 无法从 GitHub 下载 | 稍后重试；或从 Release 页面下载提示列出的文件，上传到服务器同一目录，运行 `sudo bash install-docker.sh --from <目录>` |
 | QQ 安装包下载失败 | 按提示粘贴 im.qq.com/linuxqq 上与服务器架构一致的 deb 链接 |
 | 无法从 Docker Hub 下载 | 国内服务器常见，按提示填写云服务商的镜像加速地址（如腾讯云 `mirror.ccs.tencentyun.com/library/ubuntu:24.04`） |
@@ -108,4 +110,4 @@ QQ 命令已覆盖日常管理。需要 OneBot 连接、动作权限、日志、
 
 - API Key、Bark 链接、SendKey 只私聊发给机器人。
 - 服务器、两个管理界面都使用强密码，管理界面开启两步验证。
-- 想先核对安装脚本本身的签名再运行：见 Docker 包（`NeroNet-2.3.1-docker.zip`）里 README 的「一键安装」。
+- 想先核对安装脚本本身的签名再运行：见 Docker 包（`NeroNet-2.3.2-docker.zip`）里 README 的「一键安装」。

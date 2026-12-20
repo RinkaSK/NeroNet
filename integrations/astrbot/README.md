@@ -1,6 +1,6 @@
 # NeroNet × AstrBot 接入指南
 
-适用版本：NeroNet 2.3.1（Windows 版；Linux 版的说明在 Linux 包里）；AstrBot 4.x。
+适用版本：NeroNet 2.3.2（Windows 版；Linux 版的说明在 Linux 包里）；AstrBot 4.x。
 
 本目录的文件：本指南、`connect-astrbot.bat`（双击运行）、`Connect-AstrBot.ps1`（一步配置脚本）和它调用的 `connect-astrbot.mjs`。
 
@@ -66,7 +66,10 @@ $astrData = 'C:\AstrBot\data'            # AstrBot 的 data 目录
    - 在 NeroNet 中添加名为 `astrbot` 的 WebSocket 客户端（`ws://127.0.0.1:6199/ws`，Universal，array 格式）。
    - 在 AstrBot 的 `cmd_config.json` 中添加 `aiocqhttp` 平台 `neronet`，只监听 `127.0.0.1:6199`。
    - 两边使用同一个随机令牌。已有令牌时沿用；令牌不会显示在屏幕上。
+   - AstrBot 里已有使用同一端口并启用的 `aiocqhttp` 平台时，沿用这个平台和它的令牌，不再添加。NeroNet 里已有连接同一地址的 WebSocket 客户端时也沿用。
    - 修改前，每个文件都备份为 `*.bak-astrbot-<时间>`。
+
+   再次运行时只更新令牌、消息格式和用 `-Url` 指定的地址，其他设置保持不变；已停用的连接会重新启用。
 
 4. 正常重启 NeroNet（服务配置只在启动时读取）：先运行 `stop.bat`，再运行 `start.bat`。
 
