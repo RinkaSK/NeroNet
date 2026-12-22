@@ -1,6 +1,6 @@
 # NeroNet 部署与更新
 
-适用版本：2.3.2（Windows 版）。示例中的路径和进程号请换成实际值。Linux（x64 / ARM64）和 Docker 的部署说明在各自的包和构建文件里。
+适用版本：2.3.3（Windows 版）。示例中的路径和进程号请换成实际值。Linux（x64 / ARM64）和 Docker 的部署说明在各自的包和构建文件里。
 
 ## 1. 准备
 
@@ -41,6 +41,7 @@ NeroNet 已启动。状态：已就绪
 
 其他说明：
 
+- 每次启动时，NeroNet 会把自己的程序文件夹和 `data` 文件夹设为只有当前用户、系统和管理员可以访问。程序直接放在盘符根目录或桌面、下载、文档等文件夹本身时，不改这些位置的权限，只限制其中的 `data` 文件夹。
 - 启动需要有权限访问 QQ 进程。QQ 以管理员身份运行时，请右键 `start.bat` 选择“以管理员身份运行”。不需要关闭系统的安全防护。
 - 机器人 QQ 退出后重新登录，NeroNet 会自动重新接入，不需要重启 NeroNet。NeroNet 在接入前识别 QQ 登录的账号：登录的不是 `data` 目录记住的机器人账号时，不接入这个 QQ，也不会向它加载任何组件，继续等待机器人账号登录。
 - QQ 还没登录完成时识别不出账号。这时如果只有这一个 QQ，NeroNet 会先接入它，登录后再核对账号；账号不符时放开它，已加载的组件会留在那个 QQ 进程里，直到它退出。
@@ -58,7 +59,7 @@ NeroNet 已启动。状态：已就绪
 
 接入 QQ 失败时：
 
-- 启动窗口会显示这次失败的原因、QQ 的版本、组件返回的原始结果和处理建议。组件没有给出具体原因时，窗口会如实写“原因尚未确认”。
+- 启动窗口会显示这次失败的原因、错误编号、QQ 的版本和处理建议；会自动再试的失败还会显示多久后再试。组件没有给出具体原因时，窗口会如实写“原因尚未确认”。再试后仍是同样的失败时，窗口只补充有变化的内容，例如下次再试的时间。
 - 没有在 QQ 里留下影响的失败会自动再试，间隔依次是 15 秒、60 秒，之后每次加倍，最长 5 分钟。处理问题后再运行一次 `start.bat`，会立即再试一次。
 - 同一个 QQ 程序文件用同一套规则识别失败时（例如 QQ 的内部结构变了），结果会被记住，之后的启动直接显示这个原因，不再花时间重新扫描，窗口里会写明。超时、文件读取错误这类临时原因不会被记住。再运行一次 `start.bat` 会清除记录，下次重新识别；换 NeroNet 版本后也会重新识别。
 - 一次接入的结果不能确认时（例如组件没有确认已经清理完成），NeroNet 会对这个 QQ 进程启用保护，在它退出之前不再接入。保护记录是 `data` 目录里的 `native-startup-unresolved.json`，其中也保存了当时的原因。
@@ -88,14 +89,14 @@ NeroNet 按账号选择机器人 QQ：
 | 路径 | 内容 |
 |---|---|
 | `deployment.json` | 运行配置（自动生成） |
-| `webui-initial-password.txt` | 管理界面的初始密码。只在还没有修改密码时存在，修改密码后自动删除 |
+| `webui-initial-password.txt` | 管理界面的初始密码。修改之前重启不会改变。只在还没有修改密码时存在，修改密码后自动删除 |
 | `config\runtime.json` | 管理界面的监听地址、端口和日志保留设置 |
 | `config\local-token` | 默认的 OneBot 访问令牌（首次启动时生成，默认的两个服务使用它） |
 | `config\onebot_<机器人QQ>.json` | OneBot 服务配置（含访问令牌） |
 | `config\neronet-actions.json` | 动作配置（开放哪些动作） |
 | `config\neronet.json` | 全局设置，改后重启生效：`localFileRoots`（允许发送本地文件的额外文件夹，绝对路径列表；默认只允许临时目录和 NeroNet 自己的媒体目录。映射网络盘上的文件夹写盘符路径，例如 `Z:\bot`；写成网络路径 `\\server\share` 的会被忽略，启动时在日志里警告）、`musicSignUrl`（音乐卡片的签名服务地址，见第 8 节）、`owners`（可以用 QQ 管理命令的管理员 QQ 号） |
 | `config\webui.json` | 管理界面的密码哈希 |
-| `data\upper\messages.sqlite` | 消息库 |
+| `data\upper\messages.sqlite` | 消息库。文件损坏时自动重建并保留能读出的消息，原文件改名为 `messages.sqlite.damaged-<时间>` |
 | `data\neronet-images\` | 图片缓存 |
 | `data\downloads\` | `download_file` 保存的文件，超过一天自动删除 |
 | `logs\neronet-<日期>.log` | 日志 |
@@ -167,8 +168,8 @@ QQ 自身更新后，NeroNet 第一次接入新版本时会先识别（通常几
 | `group-admin`（群管理） | `set_group_kick`、`set_group_kick_members`、`set_group_ban`、`set_group_whole_ban`、`set_group_admin`、`set_group_card`、`set_group_name`、`set_group_special_title`、`set_group_leave`（退群）；群设置 `set_group_add_option`、`set_group_search`、`set_group_new_member_history_visibility`、`set_group_member_permissions`、群头像 `set_group_portrait` | 作用于真实成员，踢人和退群无法撤销；群头像和群设置可以改回。不含解散群 |
 | `group-dismiss`（解散群，2.3） | `set_group_leave` 带 `is_dismiss: true`：机器人是群主时解散群；同时允许退群 | 群被删除，无法恢复。只开启 `group-admin` 时带 `is_dismiss` 返回 `retcode 1404` |
 | `group-files`（群文件管理） | `create_group_file_folder`、`delete_group_file`、`delete_group_file_folder`、`delete_group_folder`、`rename_group_file`、`rename_group_file_folder`、`move_group_file`、`trans_group_file`、群相册删除 `del_group_album_media`（2.3） | 包括其他成员上传的文件，删除后无法恢复 |
-| `requests`（好友与申请） | `set_friend_add_request`、`set_group_add_request`、`get_group_system_msg`、`delete_friend` | 申请事件总是推送，只有处理申请和删除好友需要开启 |
-| `group-notice`（群公告与待办） | `_get_group_notice`、`_send_group_notice`、`_del_group_notice`、`set_group_todo`、`complete_group_todo`、`cancel_group_todo` | |
+| `requests`（好友与申请） | `set_friend_add_request`、`set_group_add_request`、`get_group_system_msg`、`get_group_ignore_add_request`、`get_doubt_friends_add_request`、`set_doubt_friends_add_request`、`delete_friend` | 申请事件总是推送；读取申请列表、处理申请和删除好友需要开启 |
+| `group-notice`（群公告与待办） | `_send_group_notice`、`_del_group_notice`、`set_group_todo`、`complete_group_todo`、`cancel_group_todo` | 读取群公告（`_get_group_notice`）和群待办列表默认开放 |
 | `web-credentials`（网页登录凭据） | `get_cookies`、`get_csrf_token`、`get_credentials` | 拿到的凭据等同于机器人账号的网页登录态，只对信任的客户端开启 |
 | `qzone-admin`（QQ 空间管理，2.3） | `set_qzone_ban` | 空间黑名单作用于其他人。删除本账号的说说（`delete_qzone_msg`）默认开放 |
 
@@ -319,7 +320,7 @@ QQ 只接受签过名的音乐卡片，NeroNet 自己拼的卡片发不出去。
    $node       = 'C:\Tools\node-v24.22.1-win-x64\node.exe'   # 带 Node 的包：(Resolve-Path .\node.exe).Path
    $deployment = 'C:\NeroNet-config\deployment.json'
    .\scripts\Test-NeroNet.ps1 -NodePath $node
-   .\scripts\Install-NeroNet.ps1 -NodePath $node -DeploymentProfile $deployment -Destination 'C:\NeroNet\2.3.2'
+   .\scripts\Install-NeroNet.ps1 -NodePath $node -DeploymentProfile $deployment -Destination 'C:\NeroNet\2.3.3'
    ```
 
    安装脚本把文件复制到一个新目录并再次核对。目标目录已存在时拒绝执行，不会覆盖旧版本。
@@ -327,7 +328,7 @@ QQ 只接受签过名的音乐卡片，NeroNet 自己拼的卡片发不出去。
 3. 启动和停止（不需要先做第 2 步，在新打开的 PowerShell 里也可以直接运行）：
 
    ```powershell
-   Set-Location 'C:\NeroNet\2.3.2'
+   Set-Location 'C:\NeroNet\2.3.3'
    $node       = 'C:\Tools\node-v24.22.1-win-x64\node.exe'   # 带 Node 的包：'.\node.exe'
    $deployment = 'C:\NeroNet-config\deployment.json'
    & $node .\app\index.mjs start -DeploymentProfile $deployment -HomeDirectory 'C:\NeroNet-data\bot'

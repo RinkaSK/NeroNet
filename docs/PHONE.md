@@ -1,6 +1,6 @@
 # 只用手机部署 NeroNet
 
-适用版本：NeroNet 2.3.2。只需要一部手机（安卓或 iPhone）和一台 Linux 云服务器。部署后机器人 QQ 在服务器上常驻，通过 AstrBot 用 AI 聊天，日常管理在 QQ 里完成。
+适用版本：NeroNet 2.3.3。只需要一部手机（安卓或 iPhone）和一台 Linux 云服务器。部署后机器人 QQ 在服务器上常驻，通过 AstrBot 用 AI 聊天，日常管理在 QQ 里完成。
 
 准备：
 - **机器人号**：专给机器人用的 QQ 号，建议用小号。
@@ -110,4 +110,4 @@ QQ 命令已覆盖日常管理。需要 OneBot 连接、动作权限、日志、
 
 - API Key、Bark 链接、SendKey 只私聊发给机器人。
 - 服务器、两个管理界面都使用强密码，管理界面开启两步验证。
-- 想先核对安装脚本本身的签名再运行：见 Docker 包（`NeroNet-2.3.2-docker.zip`）里 README 的「一键安装」。
+- 想先核对安装脚本本身的签名再运行：见 Docker 包（`NeroNet-2.3.3-docker.zip`）里 README 的「一键安装」。

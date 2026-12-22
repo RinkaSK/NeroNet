@@ -49,7 +49,7 @@ var init_product = __esm({
     "product.json"() {
         product_default = {
             name: "NeroNet",
-            version: "2.3.2",
+            version: "2.3.3",
             slug: "neronet",
             copyrightHolder: "NeroNet 项目组",
             ownershipStatement: "Copyright 2026 NeroNet 项目组 · NeroNet 许可协议"
@@ -156,10 +156,10 @@ function resolved(value) {
     }
     return path2.join(fs.realpathSync(p2), ...tail);
 }
-function assertWithin(value, parent, { equal = false, field: field2 } = {}) {
+function assertWithin(value, parent, { equal = false, field: field3 } = {}) {
     const p2 = resolved(value), base = resolved(parent), relative = path2.relative(base, p2);
     if (!relative && !equal || relative === ".." || relative.startsWith(".." + path2.sep) || path2.isAbsolute(relative))
-        throw Object.assign(Error("NERONET_DEPLOYMENT_PATH_OUTSIDE_ROOT"), { field: field2, path: p2, root: base });
+        throw Object.assign(Error("NERONET_DEPLOYMENT_PATH_OUTSIDE_ROOT"), { field: field3, path: p2, root: base });
     return p2;
 }
 function validateDeploymentPaths(profile, { home: home4, artifacts: artifacts3, packageRoot: packageRoot2 = packageRoot } = {}) {
@@ -449,7 +449,7 @@ var init_metadata_log = __esm({
 var ADVICE, ROWS, NATIVE_ERRORS, NATIVE_ERRORS_BY_CODE;
 var init_native_error_catalog = __esm({
     "native-error-catalog.mjs"() {
-        ADVICE = { "maintainer": "记录失败阶段与详细状态，交由维护者排查；是否可重试取决于明确的调用及清理证据", "binding-check": "检查绑定文件完整性、格式和实际映像身份；不要绕过校验；导出此项诊断给维护者", "locator-rule": "当前模块不满足此项结构规则；保留模块版本、摘要及该项诊断交维护者核验，不强行选择地址。", "first-cause": "保留首因、阶段和系统错误；按该具体原因检查，不能仅凭错误码决定重试。", "qq-starting": "等待 QQ 完成登录和初始化；仅在完整结果证明未进入 QQ 调用、无需排空或已排空后重新尝试。不要删除保护文件强行重试。", "executor-callback": "检查 callback、Runtime 和清理结果；未确认释放前保留未知状态保护。不要自动补发业务消息。", "target-memory": "查看 systemError 和具体阶段，核查目标是否退出或访问被拒；确认未执行控制调用后才重新尝试。", "other-build-loaded": "正常退出目标 QQ 进程，再使用同一套构建重新启动；不能热换驻留 DLL", "pipe-owner": "核查本账号是否已有应用实例及管道所有者；不要为了重试关闭其他实例或强卸载驻留 DLL。", "request": "这一次请求没有交给 QQ，连接保持；可以稍后重试这个请求。", "request-fix": "这一次请求没有交给 QQ。这是调用方的问题，重试不会改变结果；请检查发出请求的模块。", "wait": "NeroNet 会自动再试。长时间停在这里时，请确认机器人账号已登录并进入主界面、QQ 的网络正常。", "restart": "NeroNet 会自动重启 QQ，反复出现时重启的间隔逐步拉长（最长 1 小时）；一直出现时请提交 issue，并附上这段内容。", "updated": "QQ 可能已经更新。NeroNet 会重新识别 QQ 并自动重启它；一直出现时请先把 NeroNet 更新到最新版本。", "structure": "重新启动 QQ 不会改变这个结果，NeroNet 已停止。请先把 NeroNet 更新到最新版本；仍然出现时请提交 issue，并附上这段内容和诊断记录。", "descriptor": "组件收到的识别结果无法使用。请运行 ./scripts/test-neronet.sh 检查 native 目录是否完整，再重新运行 ./start.sh；仍然出现时请提交 issue，并附上这段内容。", "internal": "组件内部的一致性检查没有通过，正常使用不会出现。重新启动 QQ 不会改变这个结果，NeroNet 已停止。请提交 issue，并附上这段内容和诊断记录。" };
+        ADVICE = { "maintainer": "请导出诊断包提交 issue，并附上这段内容。", "binding-check": "识别 QQ 的结果或 native 文件夹里的文件不完整或不一致。请重新解压完整的 NeroNet 包后再启动；仍然出现时请导出诊断包提交 issue，并附上这段内容。", "locator-rule": "NeroNet 识别不了这个 QQ 版本。请先把 NeroNet 更新到最新版本；已经是最新版本时，可以换成说明文档里列出的已测试 QQ 版本，并导出诊断包提交 issue。", "first-cause": "请先确认 QQ 已经登录并进入主界面。一直出现时，请查看安全软件的拦截记录，并导出诊断包提交 issue，附上这段内容。", "qq-starting": "QQ 还没有完成登录或启动。请等机器人账号登录并进入主界面；一直出现时请重新启动 QQ。", "executor-callback": "请完全退出 QQ（包括托盘图标），重新登录机器人账号。中断时正在发送的消息不会自动重发。仍然出现时请导出诊断包提交 issue，并附上这段内容。", "target-memory": "QQ 可能在接入途中退出了，或者安全软件拦截了访问。请确认 QQ 正在运行，并查看安全软件的拦截记录。", "access": "如果 QQ 是以管理员身份运行的，NeroNet 也要以管理员身份启动（docs\\DEPLOY.md）。安全软件也可能拦截了对 QQ 进程的访问，可以查看它的拦截记录。", "security-software": "安全软件可能拦截了这一步。请查看它的拦截记录，把 NeroNet 文件夹加入信任；仍然出现时请导出诊断包提交 issue，并附上这段内容。", "other-build-loaded": "这个 QQ 里还留着另一个版本或另一个文件夹里的 NeroNet 组件。请完全退出 QQ（包括托盘图标），再重新登录机器人账号。", "pipe-owner": "可能有另一个 NeroNet 正在使用这个机器人账号。请只保留一个；没有其他 NeroNet 时，请重新启动 QQ。", "request": "这一次请求没有交给 QQ，连接保持；可以稍后重试这个请求。", "request-fix": "这一次请求没有交给 QQ。这是调用方的问题，重试不会改变结果；请检查发出请求的模块。", "wait": "NeroNet 会自动再试。长时间停在这里时，请确认机器人账号已登录并进入主界面、QQ 的网络正常。", "restart": "NeroNet 会自动重启 QQ，反复出现时重启的间隔逐步拉长（最长 1 小时）；一直出现时请提交 issue，并附上这段内容。", "updated": "QQ 可能已经更新。NeroNet 会重新识别 QQ 并自动重启它；一直出现时请先把 NeroNet 更新到最新版本。", "structure": "重新启动 QQ 不会改变这个结果，NeroNet 已停止。请先把 NeroNet 更新到最新版本；仍然出现时请提交 issue，并附上这段内容和诊断记录。", "descriptor": "组件收到的识别结果无法使用。请运行 ./scripts/test-neronet.sh 检查 native 目录是否完整，再重新运行 ./start.sh；仍然出现时请提交 issue，并附上这段内容。", "internal": "组件内部的一致性检查没有通过，正常使用不会出现。重新启动 QQ 不会改变这个结果，NeroNet 已停止。请提交 issue，并附上这段内容和诊断记录。" };
         ROWS = [
             ["NERONET_BINDING_DESCRIPTOR_BINDING_IMAGE_FILE_UNAVAILABLE", 10001, "无法读取 QQ 映像文件", "@binding-check", null],
             ["NERONET_BINDING_DESCRIPTOR_BINDING_DIGEST_INIT_FAILED", 10002, "无法初始化 QQ 映像摘要计算", "@binding-check", null],
@@ -492,7 +492,7 @@ var init_native_error_catalog = __esm({
             ["NERONET_BINDING_DESCRIPTOR_CONFLICTING_ROUTE_SELECTOR", 10040, "同一映像的服务路由选择配置冲突", "@binding-check", null],
             ["NERONET_BINDING_DESCRIPTOR_AMBIGUOUS_ACTIVE_SERVICE_BINDING", 10041, "当前服务匹配到多条绑定，已拒绝选择", "@binding-check", null],
             ["NERONET_QQ_IMAGE_NOT_ADMITTED", 10042, "当前 QQ 映像未收录在此包的绑定目录中", "识别结果中没有当前 QQ 程序文件的条目。重新运行 start.bat 会重新识别。", null],
-            ["NERONET_SERVICE_FAMILY_NOT_ADMITTED", 10043, "此包没有当前 QQ 实际服务族的绑定", "核实当前实际服务族；需补齐并验证此服务族绑定，不得强制修改 QQ 路由", null],
+            ["NERONET_SERVICE_FAMILY_NOT_ADMITTED", 10043, "此包没有当前 QQ 实际服务族的绑定", "这个版本的 NeroNet 识别不了当前 QQ 正在使用的后端。请更新 NeroNet；已经是最新版时，请导出诊断包并提交 issue", null],
             ["NERONET_BINDING_DESCRIPTOR_BINDING_MODULE_ABSENT", 10044, "QQ 模块基址不可用", "@binding-check", null],
             ["NERONET_BINDING_DESCRIPTOR_BINDING_MODULE_PATH_UNAVAILABLE", 10046, "无法取得 Native 或 QQ 模块路径", "@binding-check", null],
             ["NERONET_BINDING_DESCRIPTOR_QQ_SERVICE_ROUTE_READ_FAILED", 10047, "读取 QQ 服务路由状态失败", "@binding-check", null],
@@ -540,7 +540,7 @@ var init_native_error_catalog = __esm({
             ["NERONET_NATIVE_PUSH_SUBSCRIPTION_PUSH_COMMAND_ALLOCATION_FAILED", 10114, "分配接收订阅命令容器失败", "@maintainer", null],
             ["NERONET_NERONET_NATIVE_HOST_SYSTEM_EXPORT_UNAVAILABLE", 10123, "无法取得系统远程调用入口", "@maintainer", null],
             ["NERONET_NERONET_NATIVE_HOST_REMOTE_SYSTEM_MODULE_UNAVAILABLE", 10124, "目标进程缺少对应的系统模块", "@maintainer", null],
-            ["NERONET_NERONET_NATIVE_HOST_CREATEREMOTETHREAD_FAILED", 10125, "无法在所选 QQ 进程创建执行线程", "@maintainer", null],
+            ["NERONET_NERONET_NATIVE_HOST_CREATEREMOTETHREAD_FAILED", 10125, "无法在所选 QQ 进程创建执行线程", "@security-software", null],
             ["NERONET_NERONET_NATIVE_HOST_THREAD_DID_NOT_FINISH_LEAVE_REMOTE_ALLOCATION_MODULE_INTACT", 10126, "等待 QQ 内执行线程超时或失败，执行结果未确认", "@maintainer", null],
             ["NERONET_NERONET_NATIVE_HOST_THREAD_RESULT_UNAVAILABLE", 10127, "无法取得 QQ 内执行线程的返回值", "@maintainer", null],
             ["NERONET_NATIVE_HOST_USAGE_INVALID", 10128, "Native 启动器参数数量不正确", "@maintainer", null],
@@ -549,14 +549,14 @@ var init_native_error_catalog = __esm({
             ["NERONET_NERONET_NATIVE_HOST_RUNNER_PATH_UNAVAILABLE", 10133, "无法取得 Native 启动器自身路径", "@maintainer", null],
             ["NERONET_NERONET_NATIVE_HOST_NATIVE_INSTALLATION_MISMATCH", 10134, "Native 启动器与 DLL 的安装目录或文件名不匹配", "@maintainer", null],
             ["NERONET_NERONET_NATIVE_HOST_INVALID_PID", 10135, "指定的 QQ 进程编号无效", "@maintainer", null],
-            ["NERONET_TARGET_ACCESS_FAILED", 10136, "无法取得 QQ 进程访问权限", "如果 QQ 是以管理员身份运行的，NeroNet 也要以管理员身份启动（docs\\DEPLOY.md）。安全软件也可能拦截了对 QQ 进程的访问，可以查看它的拦截记录。", null],
+            ["NERONET_TARGET_ACCESS_FAILED", 10136, "无法取得 QQ 进程访问权限", "@access", null],
             ["NERONET_NERONET_NATIVE_HOST_UNKNOWN_ACTION", 10139, "Native 启动器操作参数不受支持", "@maintainer", null],
             ["NERONET_NERONET_NATIVE_HOST_LOADED_DLL_DIFFERS_FROM_REQUESTED_BUILD_NO_CROSS_BUILD_RVA_CALLS", 10143, "QQ 中驻留的是另一目录的 Native 组件", "@other-build-loaded", null],
             ["NERONET_NERONET_NATIVE_HOST_RUNTIME_NOT_LOADED", 10144, "QQ 进程尚未加载 NeroNet Native 组件", "@maintainer", null],
             ["NERONET_NERONET_NATIVE_HOST_PROBE_EXPORT_INSPECTION_FAILED", 10145, "无法检查 Native DLL 的导出入口", "@maintainer", null],
             ["NERONET_NATIVE_BUILD_MISMATCH_RESTART_QQ", 10146, "QQ 中驻留的 Native 构建与当前文件不一致", "@other-build-loaded", null],
             ["NERONET_NERONET_NATIVE_HOST_PROBE_EXPORT_MISSING", 10147, "Native DLL 缺少所请求的导出入口", "@maintainer", null],
-            ["NERONET_NERONET_NATIVE_HOST_TEST_DLL_DID_NOT_LOAD", 10153, "请求加载后未找到 Native DLL", "@maintainer", null],
+            ["NERONET_NERONET_NATIVE_HOST_TEST_DLL_DID_NOT_LOAD", 10153, "请求加载后未找到 Native DLL", "@security-software", null],
             ["NERONET_NERONET_NATIVE_HOST_NATIVE_BUILD_INSPECTION_FAILED", 10154, "无法检查 Native 构建信息", "@maintainer", null],
             ["NERONET_FOREIGN_PROVIDER_PROVIDER_REQUIRES_GETTER_REAL_LIFETIME_PIN_AND_CLASSIFIER", 10162, "Provider 缺少取得接口、模块持有或身份检查器", "@maintainer", null],
             ["NERONET_FOREIGN_PROVIDER_PROVIDER_GETTER_RETURNED_ANOTHER_RESULT_RECORD", 10163, "QQ 服务取得接口返回了意外的结果记录", "@maintainer", null],
@@ -590,7 +590,7 @@ var init_native_error_catalog = __esm({
             ["NERONET_BINDING_IMAGE_CHANGED_DURING_SCAN", 20020, "定位过程中 QQ 模块文件发生变化", "@first-cause", null],
             ["NERONET_EXECUTOR_ACTION_FAILED", 20022, "QQ 执行器中的操作失败，未提供更具体异常", "@first-cause", null],
             ["NERONET_REMOTE_WAIT_FAILED", 20023, "等待远程执行线程时系统调用失败", "@first-cause", null],
-            ["NERONET_BINDING_CACHE_UNAVAILABLE", 20024, "无法准备绑定缓存目录", "识别结果保存在当前用户的 %LOCALAPPDATA%\\NeroNet\\binding-cache 里，不可用时改存到数据目录的 binding-cache；这两处现在都无法创建或写入。记录里的 systemError 是系统给出的原因代码（例如 5 表示没有权限，3 表示路径不存在或太长）。请检查这两个目录的权限、磁盘空间和路径长度。", null],
+            ["NERONET_BINDING_CACHE_UNAVAILABLE", 20024, "无法准备绑定缓存目录", "识别结果保存在当前用户的 %LOCALAPPDATA%\\NeroNet\\binding-cache 里，不可用时改存到数据目录的 binding-cache；这两处现在都无法创建或写入。系统码是 Windows 给出的原因（例如 5 表示没有权限，3 表示路径不存在或太长）。请检查这两个目录的权限、磁盘空间和路径长度。", null],
             ["NERONET_BINDING_CATALOG_PATH_INVALID", 20025, "显式绑定目录路径无效", "@first-cause", null],
             ["NERONET_QQ_ROUTE_NOT_INITIALIZED", 20027, "QQ 尚未初始化服务路由", "QQ 还没有完成启动或登录。请确认机器人账号已经登录并进入主界面；NeroNet 会自己再试。", "wait"],
             ["NERONET_QQ_ROUTE_INITIALIZING", 20028, "QQ 正在初始化服务路由", "@qq-starting", "wait"],
@@ -612,15 +612,15 @@ var init_native_error_catalog = __esm({
             ["NERONET_QQ_EXECUTABLE_SETTING_MISSING", 20044, "未设置 NERONET_QQ_EXECUTABLE", "@first-cause", null],
             ["NERONET_NATIVE_ROOT_SETTING_MISSING", 20045, "未设置 NERONET_NATIVE_ROOT", "@first-cause", null],
             ["NERONET_DEPLOYMENT_SETTING_TOO_LONG", 20046, "Native 部署配置路径超过长度限制", "@first-cause", null],
-            ["NERONET_TARGET_ACCESS_DENIED", 20047, "打开所选 QQ 进程时权限被拒绝", "@first-cause", null],
-            ["NERONET_REMOTE_PATH_ALLOCATION_FAILED", 20048, "无法在目标进程中分配 DLL 路径内存", "@target-memory", null],
+            ["NERONET_TARGET_ACCESS_DENIED", 20047, "打开所选 QQ 进程时权限被拒绝", "@access", null],
+            ["NERONET_REMOTE_PATH_ALLOCATION_FAILED", 20048, "无法在目标进程中分配 DLL 路径内存", "@security-software", null],
             ["NERONET_REMOTE_PATH_WRITE_FAILED", 20049, "无法向目标进程完整写入 DLL 路径", "@target-memory", null],
             ["NERONET_REMOTE_CONTROL_ALLOCATION_FAILED", 20050, "无法在目标进程中分配控制记录内存", "@target-memory", null],
             ["NERONET_REMOTE_CONTROL_WRITE_FAILED", 20051, "无法向目标进程完整写入控制记录", "@target-memory", null],
             ["NERONET_REMOTE_CONTROL_READ_FAILED", 20052, "无法从目标进程完整读取控制结果", "@executor-callback", null],
-            ["NERONET_BINDING_CACHE_LOCK_CREATE_FAILED", 20053, "无法创建绑定缓存协调锁", "查看 systemError，检查当前 Windows 用户及命名对象权限。", null],
+            ["NERONET_BINDING_CACHE_LOCK_CREATE_FAILED", 20053, "无法创建绑定缓存协调锁", "请重新运行 start.bat；仍然出现时请重启电脑，或导出诊断包提交 issue，并附上这段内容。", null],
             ["NERONET_BINDING_CACHE_LOCK_TIMEOUT", 20054, "等待其他绑定识别任务释放缓存锁超时", "另一个 NeroNet 正在识别同一个 QQ 版本，等待它完成超时了。请稍后重新运行 start.bat。", null],
-            ["NERONET_BINDING_CACHE_LOCK_WAIT_FAILED", 20055, "等待绑定缓存协调锁时系统调用失败", "保留 systemError，核查当前进程的协调锁和系统状态。", null],
+            ["NERONET_BINDING_CACHE_LOCK_WAIT_FAILED", 20055, "等待绑定缓存协调锁时系统调用失败", "请重新运行 start.bat；仍然出现时请重启电脑，或导出诊断包提交 issue，并附上这段内容。", null],
             ["NERONET_BINDING_CACHE_NOT_PRIVATE", 20056, "绑定缓存目录不能设为只有当前用户可写", "识别结果会决定 QQ 进程里调用的地址，只能保存在只有当前用户（以及 SYSTEM、管理员）可以写入的目录里。NeroNet 会把 %LOCALAPPDATA%\\NeroNet\\binding-cache（或数据目录的 binding-cache）设为只有当前用户可写，这次没有成功。请删除这个目录后重新启动；仍然出现时检查它的权限。", null],
             ["NERONET_BINDING_NNPE___INIT___CHECK_01", 30001, "无法解析 PE 映像", "@locator-rule", null],
             ["NERONET_BINDING_NNPE___INIT___CHECK_02", 30002, "仅支持 PE32+ AMD64 映像", "@locator-rule", null],
@@ -806,7 +806,7 @@ var init_native_error_catalog = __esm({
             ["NERONET_RETIREMENT_DOMAIN_REQUIRED", null, "组件缺少释放 QQ 对象所需的上下文", "@internal", null],
             ["NERONET_RETIREMENT_FAILED", null, "QQ 的主线程没有完成对象的释放", "@restart", "restart-qq"],
             ["NERONET_RETIREMENT_TIMEOUT", null, "上一次连接的任务在 30 秒内没有全部结束", "@restart", "restart-qq"],
-            ["NERONET_REVIEWED_REQUEST_REQUIRED", null, "请求格式不符合要求（必须等待回复，正文 1 到 8192 字节）", "@request-fix", null],
+            ["NERONET_REVIEWED_REQUEST_REQUIRED", null, "请求格式不符合要求（必须等待回复，正文 1 字节到 1 MiB）", "@request-fix", null],
             ["NERONET_SELF_READ_FAILED", null, "组件读取 QQ 进程内存时遇到不可读的地址", "@structure", null],
             ["NERONET_SERVICE_ROUTE_INVALID", null, "QQ 的内部服务路由值不受支持", "@structure", null],
             ["NERONET_SERVICE_ROUTE_NOT_SELECTED", null, "QQ 还没有选定内部服务路由", "@wait", "wait"],
@@ -817,6 +817,7 @@ var init_native_error_catalog = __esm({
             ["NERONET_SESSION_EXHAUSTED", null, "这个 QQ 进程里的组件不能再建立新的连接（上一次连接没有完全结束，或者已经用过一次）", "@restart", "restart-qq"],
             ["NERONET_SESSION_NOT_OBSERVED_ALIVE", null, "QQ 的登录会话还没有进入可用状态", "@wait", "wait"],
             ["NERONET_SESSION_PUSH_REOPEN_FAILED", null, "QQ 里原来的消息接收无法重新开启", "@restart", "restart-qq"],
+            ["NERONET_SESSION_STATE_UNREADABLE", null, "QQ 的会话状态正在变化，这次请求没有交给 QQ，可以重试", "@request", "wait"],
             ["NERONET_TOO_MANY_LOAD_SEGMENTS", null, "QQ 模块的加载段过多", "@structure", null],
             ["NERONET_TYPEINFO_OUTSIDE_MODULE", null, "QQ 里的类型信息不在 QQ 模块内", "@structure", null],
             ["NERONET_UNSUPPORTED_OPERATION", null, "组件不支持这种帧", "@request-fix", null],
@@ -1669,7 +1670,7 @@ async function readListing({ run = runQQList } = {}) {
         throw Error("NERONET_QQ_PROCESS_LIST_FAILED: " + answer2.error + (Number.isSafeInteger(answer2.systemError) ? " " + answer2.systemError : ""));
     if (answer2?.qqProcesses !== true || answer2.schema !== 1 || !["ok", "no-data-folder", "failed"].includes(answer2.accounts) || !validIntegrity(answer2.integrity) || !Array.isArray(answer2.processes) || !answer2.processes.every(validRow2))
         throw invalid2();
-    return { integrity: answer2.integrity ?? null, rows: answer2.processes.map(({ pid: pid2, parent, started, path: path67, wrapper, elevated, integrity, pathError, moduleError, account }) => ({ pid: pid2, parent, started, path: path67, wrapper, elevated: runsElevated({ path: path67, wrapper, elevated, moduleError }), integrity: integrity ?? null, pathError, moduleError, account })) };
+    return { integrity: answer2.integrity ?? null, rows: answer2.processes.map(({ pid: pid2, parent, started, path: path68, wrapper, elevated, integrity, pathError, moduleError, account }) => ({ pid: pid2, parent, started, path: path68, wrapper, elevated: runsElevated({ path: path68, wrapper, elevated, moduleError }), integrity: integrity ?? null, pathError, moduleError, account })) };
 }
 async function listQQ(options) {
     return (await readListing(options)).rows;
@@ -1677,7 +1678,7 @@ async function listQQ(options) {
 async function discoverQQ2(qqExecutable, { run } = {}) {
     if (onLinux() && !run)
         return discoverQQ(qqExecutable);
-    return (await listQQ(run ? { run } : {})).filter((p2) => p2.wrapper === true && p2.started && p2.path && ofInstallation(p2, qqExecutable)).map(({ pid: pid2, started, account, path: path67 }) => ({ pid: pid2, started, account, path: path67 }));
+    return (await listQQ(run ? { run } : {})).filter((p2) => p2.wrapper === true && p2.started && p2.path && ofInstallation(p2, qqExecutable)).map(({ pid: pid2, started, account, path: path68 }) => ({ pid: pid2, started, account, path: path68 }));
 }
 async function listQQGenerations({ run } = {}) {
     const { integrity, rows } = await readListing(run ? { run } : {}), hidden = mainHidden(integrity, rows);
@@ -1813,7 +1814,7 @@ var init_qq_processes = __esm({
         MEDIUM_INTEGRITY = 8192;
         restricted = (p2, integrity) => p2.path === null || p2.wrapper === null && p2.elevated === true || integrity !== null && p2.integrity !== null && p2.integrity > integrity;
         mainHidden = (integrity, rows) => integrity !== null && integrity < MEDIUM_INTEGRITY && rows.length > 0 && !rows.some((p2) => p2.wrapper === true);
-        runsElevated = ({ path: path67, wrapper, elevated, moduleError }) => elevated ?? (path67 !== null && wrapper === null && moduleError === 5 ? true : null);
+        runsElevated = ({ path: path68, wrapper, elevated, moduleError }) => elevated ?? (path68 !== null && wrapper === null && moduleError === 5 ? true : null);
         ofInstallation = (p2, qqExecutable) => qqExecutable === null || p2.path.toLowerCase() === qqExecutable.toLowerCase();
         QQ_ELSEWHERE_TEXT = "正在运行的 QQ 不是部署配置里 qqExecutable 指定的那一个，NeroNet 只使用配置里的 QQ。要改用正在运行的 QQ，请修改部署配置里的 qqExecutable。";
         QQ_HIDDEN_TEXT = "NeroNet 的权限级别低于 QQ，看不到 QQ 主进程（常见于由 AI 工具、沙盒或受限终端启动 NeroNet）。请关闭 NeroNet，在资源管理器里双击 start.bat 重新启动。";
@@ -1828,6 +1829,19 @@ import crypto from "node:crypto";
 function removeTree(dir) {
     fs6.rmSync(dir, { recursive: true, force: true, maxRetries: RETRIES, retryDelay: PAUSE_MS });
 }
+function renameFile(from, to, rename = fs6.renameSync) {
+    for (let i = 0;; i++) {
+        try {
+            rename(from, to);
+            return;
+        }
+        catch (e) {
+            if (i >= RETRIES || !BUSY.has(e?.code))
+                throw e;
+            pause(PAUSE_MS);
+        }
+    }
+}
 function writeFileAtomic(file, data, { mode, rename = fs6.renameSync } = {}) {
     fs6.mkdirSync(path6.dirname(file), { recursive: true });
     const temporary = `${file}.${process.pid}.${crypto.randomBytes(4).toString("hex")}.tmp`;
@@ -1840,17 +1854,7 @@ function writeFileAtomic(file, data, { mode, rename = fs6.renameSync } = {}) {
         fd = null;
         if (mode !== void 0 && process.platform !== "win32")
             fs6.chmodSync(temporary, mode);
-        for (let i = 0;; i++) {
-            try {
-                rename(temporary, file);
-                break;
-            }
-            catch (e) {
-                if (i >= RETRIES || !BUSY.has(e?.code))
-                    throw e;
-                pause(PAUSE_MS);
-            }
-        }
+        renameFile(temporary, file, rename);
     }
     catch (e) {
         if (fd !== null) {
@@ -1938,6 +1942,12 @@ function versionHint(qqBuild2) {
     return CONFIRMED_QQ_VERSIONS.includes(version) ? "当前 QQ 是 " + qqBuild2 + "，版本号在已确认适配的版本（" + list + "）里。" : "当前 QQ 是 " + qqBuild2 + "，还没有在这个版本上确认过（已确认：" + list + "）。NeroNet 不限定 QQ 版本；如果其他原因都排除了，可以先换成已确认的版本试试，并提交 issue 附上这段内容。";
 }
 function describeCause(input, { qqBuild: qqBuild2 = null } = {}) {
+    const told = causeText(input, qqBuild2);
+    if (qqBuild2 && !told.details.some((line) => line.includes(qqBuild2)))
+        told.details.push("当前 QQ 是 " + qqBuild2 + "。");
+    return told;
+}
+function causeText(input, qqBuild2) {
     const cause2 = cleanCause(input), details = [], advice = [];
     if (!cause2)
         return { headline: "接入 QQ 失败，原因没有记录。", details, advice, cleanStart: false };
@@ -1969,9 +1979,6 @@ function describeCause(input, { qqBuild: qqBuild2 = null } = {}) {
         const f = cause2.failure, entry = f.errorId ? NATIVE_ERRORS.get(f.errorId) : null;
         details.push("错误：" + (f.errorId ?? "未登记的内部异常") + "（编号 " + f.detailCode + (f.stage ? "，阶段 " + f.stage : "") + (f.systemError !== null ? "，系统码 " + f.systemError : "") + "）");
         const cleanStart = cause2.classification === "rejected" || cause2.classification === "preparation-failed";
-        const about = f.stage === "binding-discovery" || f.stage === "binding-selection" || /^NERONET_BINDING_/.test(f.errorId ?? "");
-        if (about && qqBuild2)
-            details.push("当前 QQ 是 " + qqBuild2 + "。");
         if (cause2.rules.length)
             details.push("没有通过的结构规则：" + cause2.rules.map((r) => r.rule).join("、"));
         if (cause2.remembered)
@@ -1983,8 +1990,6 @@ function describeCause(input, { qqBuild: qqBuild2 = null } = {}) {
     }
     if (cause2.classification === "preparation-failed") {
         const told = PREPARATION_TEXTS.get(cause2.reason) ?? "识别当前 QQ 没有成功";
-        if (qqBuild2)
-            details.push("当前 QQ 是 " + qqBuild2 + "。");
         details.push("记录的原因：" + (cause2.reason ?? "unknown"));
         return { headline: told + "。", details, advice: ["这一步只读取了 QQ 的程序文件，没有接触 QQ 进程，不需要重启 QQ。可以重新运行 start.bat 再试一次；仍然失败时，" + feedback], cleanStart: true };
     }
@@ -2096,7 +2101,7 @@ function startupReport(home4, runId3, { onChange = () => {
         }
     };
 }
-var exec2, CONFIRMED_QQ_VERSIONS, GUARD_FILE, REPORT_FILE, short, whole2, DRIVER_ADVICE, PREPARATION_TEXTS, GUARD_REASONS, exitAdvice, guardNote, STATE_TEXTS, WAITING_STATES, FAILED_STATES, RETRY_FILE;
+var exec2, CONFIRMED_QQ_VERSIONS, GUARD_FILE, REPORT_FILE, short, whole2, DRIVER_ADVICE, PREPARATION_TEXTS, GUARD_REASONS, exitAdvice, guardNote, STATE_TEXTS, FAILED_STATES, RETRY_FILE;
 var init_startup_failure = __esm({
     "startup-failure.mjs"() {
         init_native_driver_texts();
@@ -2144,7 +2149,6 @@ var init_startup_failure = __esm({
             ["attached", "已接入 QQ。"],
             ["stopped", "NeroNet 已停止。"]
         ]);
-        WAITING_STATES = Object.freeze(["preparing-binding", "starting", "qq-initializing", "login-wait", "waiting-for-bot", "recovering"]);
         FAILED_STATES = Object.freeze(["attach-failed", "guarded"]);
         RETRY_FILE = "RETRY";
     }
@@ -2319,6 +2323,7 @@ var init_standby_server = __esm({
     }
 });
 import fs9 from "node:fs";
+import path9 from "node:path";
 function readConfigFile(file, { readFile = (f) => fs9.readFileSync(f, "utf8"), retries = RETRIES2 } = {}) {
     let text4 = null, error2 = null;
     for (let i = 0; i <= retries && text4 === null; i++) {
@@ -2346,12 +2351,24 @@ function readConfigFile(file, { readFile = (f) => fs9.readFileSync(f, "utf8"), r
 function unreadableError(file, r) {
     return Object.assign(new Error(`NERONET_CONFIG_UNREADABLE: ${file} could not be read (${r.error}); it was left unchanged`), { code: "NERONET_CONFIG_UNREADABLE" });
 }
-var RETRIES2, PAUSE_MS2, pause2;
+function keepDamaged(file) {
+    if (readConfigFile(file).state === "damaged")
+        fs9.renameSync(file, `${file}.damaged-${Date.now()}`);
+}
+function configProblem(file) {
+    const r = readConfigFile(file), name = path9.basename(file);
+    if (r.state !== "damaged")
+        return void 0;
+    const [, line, column] = /line (\d+) column (\d+)/.exec(r.error) ?? [];
+    return `${name} 的格式有错误${line ? `（第 ${line} 行第 ${column} 列附近）` : ""}，其中的设置没有生效，本页显示的是默认值。修正文件后重新打开本页；直接在本页保存时，原文件会先改名保留为 ${name}.damaged-<时间>。`;
+}
+var RETRIES2, PAUSE_MS2, pause2, busyMessage;
 var init_read_config = __esm({
     "upper/management/read-config.mjs"() {
         RETRIES2 = 5;
         PAUSE_MS2 = 100;
         pause2 = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+        busyMessage = (file) => `${path9.basename(file)} 暂时无法读取（可能被安全软件或同步软件占用），没有保存。请稍后重试。`;
     }
 });
 import net2 from "node:net";
@@ -2372,7 +2389,7 @@ var init_free_port = __esm({
     }
 });
 import fs10 from "node:fs";
-import path9 from "node:path";
+import path10 from "node:path";
 function bool(v, fallback) {
     if (typeof v === "boolean")
         return v;
@@ -2387,7 +2404,7 @@ function bool(v, fallback) {
     }
     return fallback;
 }
-function strictBool(v, fallback, field2) {
+function strictBool(v, fallback, field3) {
     if (v === void 0)
         return fallback;
     if (typeof v === "boolean")
@@ -2401,7 +2418,7 @@ function strictBool(v, fallback, field2) {
         if (falsy.has(s))
             return false;
     }
-    throw new TypeError(`${LABELS[field2] ?? `${field2} `}的值无效（应为 true 或 false）。`);
+    throw new TypeError(`${LABELS[field3] ?? `${field3} `}的值无效（应为 true 或 false）。`);
 }
 function port(v, fallback) {
     const n2 = typeof v === "string" && v.trim() ? Number(v) : v;
@@ -2410,13 +2427,13 @@ function port(v, fallback) {
     const p2 = Math.trunc(n2);
     return p2 > 0 && p2 <= 65535 ? p2 : fallback;
 }
-function int(v, fallback, min, field2) {
+function int(v, fallback, min, field3) {
     if (v === void 0)
         return fallback;
     const n2 = typeof v === "string" && v.trim() ? Number(v.trim()) : v;
     if (typeof n2 === "number" && Number.isSafeInteger(n2) && n2 >= min)
         return n2;
-    throw new RangeError(`${LABELS[field2] ?? `${field2} `}必须是不小于 ${min} 的整数。`);
+    throw new RangeError(`${LABELS[field3] ?? `${field3} `}必须是不小于 ${min} 的整数。`);
 }
 function normalizeRuntime(raw) {
     const o = isObj(raw) ? raw : {};
@@ -2478,7 +2495,7 @@ var init_runtime_config = __esm({
         isObj = (v) => !!v && typeof v === "object" && !Array.isArray(v);
         RuntimeConfig = class {
             constructor(configDir, env = process.env) {
-                this.file = path9.join(configDir, "runtime.json");
+                this.file = path10.join(configDir, "runtime.json");
                 this.env = env;
             }
             readRaw() {
@@ -2491,7 +2508,10 @@ var init_runtime_config = __esm({
                     throw unreadableError("runtime.json", r);
                 return normalizeRuntime(r.state === "ok" ? r.value : {});
             }
-            effective({ warn = () => {
+            effective() {
+                return { ...normalizeRuntime(this.readRaw() ?? {}), ...runtimeEnvOverrides(this.env) };
+            }
+            prepare({ warn = () => {
             } } = {}) {
                 const r = readConfigFile(this.file);
                 const raw = r.state === "ok" ? r.value : null, n2 = normalizeRuntime(raw ?? {});
@@ -2514,6 +2534,22 @@ var init_runtime_config = __esm({
                 }
                 return { ...n2, ...runtimeEnvOverrides(this.env) };
             }
+            problem() {
+                const now2 = configProblem(this.file);
+                if (now2)
+                    return now2;
+                const prefix = `${path10.basename(this.file)}.bak.`;
+                let names = [];
+                try {
+                    names = fs10.readdirSync(path10.dirname(this.file));
+                }
+                catch {
+                }
+                const at = Math.max(...names.filter((n2) => n2.startsWith(prefix) && /^\d+$/.test(n2.slice(prefix.length))).map((n2) => Number(n2.slice(prefix.length))));
+                if (at < 0 || (fs10.statSync(this.file, { throwIfNoEntry: false })?.mtimeMs ?? at) > at + 5e3)
+                    return void 0;
+                return `runtime.json 的格式有错误，启动时已改名保留为 ${prefix}${at}，现在使用的是默认设置。需要原来的设置时，修正后把它改回 runtime.json 并重启；在本页保存后不再提示。`;
+            }
             async createIfMissing({ free } = {}) {
                 if (readConfigFile(this.file).state !== "missing")
                     return null;
@@ -2531,6 +2567,7 @@ var init_runtime_config = __esm({
                 return next;
             }
             write(value) {
+                keepDamaged(this.file);
                 writeFileAtomic(this.file, JSON.stringify(value, null, 2), { mode: 384 });
             }
         };
@@ -2562,7 +2599,7 @@ var init_http_drain = __esm({
     }
 });
 import fs11 from "node:fs";
-import path10 from "node:path";
+import path11 from "node:path";
 function compile(pattern) {
     if (pattern === "*")
         return { re: /^.*$/, names: [] };
@@ -2644,7 +2681,7 @@ var init_http = __esm({
             ".map": "application/json; charset=utf-8",
             ".wasm": "application/wasm"
         };
-        mimeOf = (file) => MIME[path10.extname(file).toLowerCase()] ?? "application/octet-stream";
+        mimeOf = (file) => MIME[path11.extname(file).toLowerCase()] ?? "application/octet-stream";
         Context = class {
             constructor(req, res, url) {
                 this.req = req;
@@ -2814,9 +2851,9 @@ var init_http = __esm({
                 }
             }
             file(root, rel, headers2 = {}) {
-                const base = path10.resolve(root);
-                const full = path10.resolve(base, "." + path10.posix.normalize("/" + rel));
-                if (full !== base && !full.startsWith(base + path10.sep))
+                const base = path11.resolve(root);
+                const full = path11.resolve(base, "." + path11.posix.normalize("/" + rel));
+                if (full !== base && !full.startsWith(base + path11.sep))
                     return false;
                 let st;
                 try {
@@ -3060,7 +3097,7 @@ var init_totp = __esm({
     }
 });
 import fs12 from "node:fs";
-import path11 from "node:path";
+import path12 from "node:path";
 import crypto3 from "node:crypto";
 function checkCredentialState(v) {
     if (!v || typeof v !== "object" || Array.isArray(v))
@@ -3087,7 +3124,7 @@ function fresh(password, mustChange) {
     return { passwordHash: hash(password, salt).toString("hex"), passwordSalt: salt.toString("hex"), mustChangePassword: mustChange, generatedAt: t, updatedAt: t };
 }
 function storedPasswordMatches(configDir, password) {
-    const read3 = readConfigFile(path11.join(configDir, "webui.json"));
+    const read3 = readConfigFile(path12.join(configDir, "webui.json"));
     if (read3.state === "unreadable")
         return "unreadable";
     if (read3.state !== "ok")
@@ -3135,8 +3172,8 @@ var init_credentials = __esm({
                 this.log = log;
             }
             static load(configDir, { env = process.env, log = () => {
-            } } = {}) {
-                const file = path11.join(configDir, "webui.json");
+            }, initialPasswordKept = false } = {}) {
+                const file = path12.join(configDir, "webui.json");
                 fs12.mkdirSync(configDir, { recursive: true });
                 const write = (s2) => _Credentials.write(file, s2);
                 const read3 = readConfigFile(file);
@@ -3161,10 +3198,10 @@ var init_credentials = __esm({
                             broken = true;
                         }
                     }
-                    if (parsed && parsed.mustChangePassword) {
+                    if (parsed?.mustChangePassword && !initialPasswordKept) {
                         const pw2 = crypto3.randomBytes(8).toString("hex"), s2 = fresh(pw2, true);
                         write(s2);
-                        log("warn", "previous bootstrap password was never rotated; regenerated a new one");
+                        log("warn", "the first-start password was never changed and its file is gone or holds another one; generated a new password");
                         return new _Credentials(file, s2, pw2, log);
                     }
                     if (parsed)
@@ -3257,7 +3294,7 @@ var init_credentials = __esm({
     }
 });
 import fs13 from "node:fs";
-import path12 from "node:path";
+import path13 from "node:path";
 import crypto4 from "node:crypto";
 function envAccept(env, name) {
     const raw = env[`NERONET_${name}`];
@@ -3278,12 +3315,12 @@ var init_agreements = __esm({
         FILES = [{ id: "eula", file: "EULA.md" }, { id: "privacy", file: "PRIVACY.md" }];
         Agreements = class {
             constructor({ noticesDir, configDir, env = process.env }) {
-                this.consentFile = path12.join(configDir, "consent.json");
+                this.consentFile = path13.join(configDir, "consent.json");
                 this.env = env;
                 const docs = FILES.map(({ id, file }) => {
                     let text4 = "";
                     try {
-                        text4 = fs13.readFileSync(path12.join(noticesDir, file), "utf8").replaceAll("\r\n", "\n");
+                        text4 = fs13.readFileSync(path13.join(noticesDir, file), "utf8").replaceAll("\r\n", "\n");
                     }
                     catch {
                     }
@@ -3336,7 +3373,7 @@ var init_agreements = __esm({
     }
 });
 import fs14 from "node:fs";
-import path13 from "node:path";
+import path14 from "node:path";
 function listLogFiles(root) {
     const out = [];
     const scan = (dir) => {
@@ -3348,7 +3385,7 @@ function listLogFiles(root) {
             return;
         }
         for (const e of entries) {
-            const full = path13.join(dir, e.name);
+            const full = path14.join(dir, e.name);
             if (e.isFile() && FILE_RE.test(e.name)) {
                 try {
                     const st = fs14.statSync(full);
@@ -3386,8 +3423,8 @@ var init_file_transport = __esm({
                     this.date = date;
                     this.index = 0;
                     for (const f of listLogFiles(this.dir))
-                        if (path13.dirname(f.path) === this.dir && f.date === date) {
-                            const n2 = Number(FILE_RE.exec(path13.basename(f.path))[2] ?? 0);
+                        if (path14.dirname(f.path) === this.dir && f.date === date) {
+                            const n2 = Number(FILE_RE.exec(path14.basename(f.path))[2] ?? 0);
                             if (n2 >= this.index)
                                 this.index = n2;
                         }
@@ -3401,7 +3438,7 @@ var init_file_transport = __esm({
             }
             open() {
                 fs14.mkdirSync(this.dir, { recursive: true });
-                this.path = path13.join(this.dir, `neronet-${this.date}${this.index ? `.${this.index}` : ""}.log`);
+                this.path = path14.join(this.dir, `neronet-${this.date}${this.index ? `.${this.index}` : ""}.log`);
                 try {
                     this.size = fs14.statSync(this.path).size;
                 }
@@ -3418,7 +3455,7 @@ var init_file_transport = __esm({
         };
         FileTransport = class {
             constructor({ directory, maxFileMb = 50, maxTotalMb = 1024, retainDays = 7, perUinEnabled = false, enabled = true, now: now2 = () => new Date() } = {}) {
-                this.dir = path13.resolve(directory);
+                this.dir = path14.resolve(directory);
                 this.maxFileBytes = maxFileMb * MiB2;
                 this.now = now2;
                 this.enabled = enabled;
@@ -3474,7 +3511,7 @@ var init_file_transport = __esm({
                     if (this.perUinEnabled && uin !== void 0) {
                         let w = this.perUin.get(uin);
                         if (!w) {
-                            w = new Writer(path13.join(this.dir, String(uin)), this.maxFileBytes);
+                            w = new Writer(path14.join(this.dir, String(uin)), this.maxFileBytes);
                             this.perUin.set(uin, w);
                         }
                         w.write(line, date);
@@ -3541,7 +3578,7 @@ var init_file_transport = __esm({
                         freedBytes += f.size;
                     }
                     catch (e) {
-                        failures.push({ path: path13.relative(this.dir, f.path), message: String(e?.code ?? e?.message ?? e) });
+                        failures.push({ path: path14.relative(this.dir, f.path), message: String(e?.code ?? e?.message ?? e) });
                     }
                 }
                 return { deletedFiles, freedBytes, failures };
@@ -3965,8 +4002,8 @@ var init_lib = __esm({
                 throw b;
             }, ea = import.meta.url, v = "", fa, w;
             if (t) {
-                var fs68 = require2("fs"), ha = require2("path");
-                ea.startsWith("file:") && (v = ha.dirname(require2("url").fileURLToPath(ea)) + "/"), w = (a) => (a = y(a) ? new URL(a) : a, fs68.readFileSync(a)), fa = async (a) => (a = y(a) ? new URL(a) : a, fs68.readFileSync(a, void 0)), process.argv.slice(2), u = (a, b) => {
+                var fs67 = require2("fs"), ha = require2("path");
+                ea.startsWith("file:") && (v = ha.dirname(require2("url").fileURLToPath(ea)) + "/"), w = (a) => (a = y(a) ? new URL(a) : a, fs67.readFileSync(a)), fa = async (a) => (a = y(a) ? new URL(a) : a, fs67.readFileSync(a, void 0)), process.argv.slice(2), u = (a, b) => {
                     throw process.exitCode = a, b;
                 };
             }
@@ -4596,7 +4633,7 @@ return ret;
 });
 import fs15 from "node:fs";
 import os2 from "node:os";
-import path14 from "node:path";
+import path15 from "node:path";
 import { spawn } from "node:child_process";
 function setInstalledFfmpeg(file) {
     installedFfmpeg = file;
@@ -4619,11 +4656,11 @@ function findFfmpeg(env = process.env) {
 }
 function onPath(name, env = process.env) {
     const exts = process.platform === "win32" ? [".exe", ".cmd", ".bat"] : [""];
-    for (const dir of String(env.PATH ?? env.Path ?? "").split(path14.delimiter)) {
-        if (!dir || !path14.isAbsolute(dir))
+    for (const dir of String(env.PATH ?? env.Path ?? "").split(path15.delimiter)) {
+        if (!dir || !path15.isAbsolute(dir))
             continue;
         for (const ext of exts) {
-            const file = path14.join(dir, name + ext);
+            const file = path15.join(dir, name + ext);
             try {
                 if (fs15.statSync(file).isFile())
                     return file;
@@ -4795,8 +4832,8 @@ function s16ToWav(pcm, rate) {
     return Buffer.concat([h, data]);
 }
 async function withTempFile(bytes, use) {
-    const dir = await fs15.promises.mkdtemp(path14.join(os2.tmpdir(), "neronet-voice-"));
-    const file = path14.join(dir, "in");
+    const dir = await fs15.promises.mkdtemp(path15.join(os2.tmpdir(), "neronet-voice-"));
+    const file = path15.join(dir, "in");
     try {
         await fs15.promises.writeFile(file, bytes);
         return await use(file);
@@ -5126,7 +5163,7 @@ var init_action_docs = __esm({
             D("get_group_ignore_add_request", "请求", "被过滤的加群申请（需启用 requests）；用 set_group_add_request 处理", [], { readOnly: true, returns: "[{ request_id, group_id, group_name, requester_uin, requester_nick, message, flag, filtered }]" }),
             D("get_doubt_friends_add_request", "请求", "被过滤的好友申请（需启用 requests）", [p("count", "number", false, { default: 50, desc: "1 到 100" })], { readOnly: true, returns: "[{ flag, user_id, nick, age, sex, msg, source, reason, group_id, time, common_friends }]" }),
             D("set_doubt_friends_add_request", "请求", "处理被过滤的好友申请（需启用 requests）", [p("flag", "string", true, { desc: "get_doubt_friends_add_request 的 flag" }), p("approve", "boolean", false, { default: true })]),
-            D("_get_group_notice", "群公告", "群公告列表（需启用 group-notice）", [gid(), p("count", "number", false, { default: 20, desc: "1 到 50" })], { readOnly: true }),
+            D("_get_group_notice", "群公告", "群公告列表", [gid(), p("count", "number", false, { default: 20, desc: "1 到 50" })], { readOnly: true }),
             D("_send_group_notice", "群公告", "发布群公告，需管理员，可带一张图片（需启用 group-notice）", [gid(), p("content", "string", true, { desc: "正文" }), p("image", "string", false, { desc: "图片：允许目录里的文件、http(s) 地址或 base64://" }), p("pinned", "number", false, { values: [0, 1], default: 0 }), p("send_to_new_members", "boolean", false, { default: false }), p("is_show_edit_card", "number", false, { values: [0, 1], default: 1 }), p("tip_window_type", "number", false, { values: [0, 1], default: 1 }), p("confirm_required", "number", false, { values: [0, 1], default: 1 })], { returns: "{ notice_id }" }),
             D("_del_group_notice", "群公告", "删除群公告，需管理员（需启用 group-notice）", [gid(), p("notice_id", "string", true)]),
             D("get_flash_file_url", "文件", "收到的闪传文件的下载地址（带时效）；fileset_id 取自收到的 flash_file 段", [p("fileset_id", "string", true), p("file_index", "number", false)], { returns: "{ url, file_name, file_size }" }),
@@ -5183,7 +5220,7 @@ function strictFlag(v) {
         return v;
     return typeof v === "string" || typeof v === "number" ? FLAG_TEXT.get(String(v).trim().toLowerCase()) : void 0;
 }
-var RETCODE, MAX_UIN, ActionError, bad, FLAG_TEXT, truthy2;
+var RETCODE, MAX_UIN, ActionError, bad, orDefault, FLAG_TEXT, truthy2;
 var init_params = __esm({
     "upper/onebot/params.mjs"() {
         RETCODE = Object.freeze({ OK: 0, FAILED: 100, INTERNAL: 1200, BAD_REQUEST: 1400, NOT_SUPPORTED: 1404 });
@@ -5196,6 +5233,7 @@ var init_params = __esm({
             }
         };
         bad = (w) => new ActionError(RETCODE.BAD_REQUEST, w);
+        orDefault = (value, fallback) => value === void 0 || value === null || value === "" ? fallback : value;
         FLAG_TEXT = new Map([["true", true], ["1", true], ["yes", true], ["on", true], ["false", false], ["0", false], ["no", false], ["off", false]]);
         truthy2 = (v) => strictFlag(v) === true;
     }
@@ -5536,7 +5574,7 @@ var require_protobuf = __commonJS({
                         "use strict";
                         module2.exports = fetch2;
                         var asPromise = require2(1), inquire2 = require2(7);
-                        var fs68 = inquire2("fs");
+                        var fs67 = inquire2("fs");
                         function fetch2(filename, options, callback) {
                             if (typeof options === "function") {
                                 callback = options;
@@ -5546,8 +5584,8 @@ var require_protobuf = __commonJS({
                                 options = {};
                             if (!callback)
                                 return asPromise(fetch2, this, filename, options);
-                            if (!options.xhr && fs68 && fs68.readFile)
-                                return fs68.readFile(filename, function fetchReadFileCallback(err2, contents) {
+                            if (!options.xhr && fs67 && fs67.readFile)
+                                return fs67.readFile(filename, function fetchReadFileCallback(err2, contents) {
                                     return err2 && typeof XMLHttpRequest !== "undefined" ? fetch2.xhr(filename, options, callback) : err2 ? callback(err2) : callback(null, options.binary ? contents : contents.toString("utf8"));
                                 });
                             return fetch2.xhr(filename, options, callback);
@@ -5778,13 +5816,13 @@ var require_protobuf = __commonJS({
                         }
                     }, {}], 8: [function (require2, module2, exports2) {
                         "use strict";
-                        var path67 = exports2;
-                        var isAbsolute = (path67.isAbsolute = function isAbsolute2(path68) {
-                            return /^(?:\/|\w+:)/.test(path68);
+                        var path68 = exports2;
+                        var isAbsolute = (path68.isAbsolute = function isAbsolute2(path69) {
+                            return /^(?:\/|\w+:)/.test(path69);
                         });
-                        var normalize = (path67.normalize = function normalize2(path68) {
-                            path68 = path68.replace(/\\/g, "/").replace(/\/{2,}/g, "/");
-                            var parts2 = path68.split("/"), absolute = isAbsolute(path68), prefix = "";
+                        var normalize = (path68.normalize = function normalize2(path69) {
+                            path69 = path69.replace(/\\/g, "/").replace(/\/{2,}/g, "/");
+                            var parts2 = path69.split("/"), absolute = isAbsolute(path69), prefix = "";
                             if (absolute)
                                 prefix = parts2.shift() + "/";
                             for (var i = 0; i < parts2.length;) {
@@ -5803,7 +5841,7 @@ var require_protobuf = __commonJS({
                             }
                             return prefix + parts2.join("/");
                         });
-                        path67.resolve = function resolve2(originPath, includePath, alreadyNormalized) {
+                        path68.resolve = function resolve2(originPath, includePath, alreadyNormalized) {
                             if (!alreadyNormalized)
                                 includePath = normalize(includePath);
                             if (isAbsolute(includePath))
@@ -6115,15 +6153,15 @@ var require_protobuf = __commonJS({
                         "use strict";
                         var converter = exports2;
                         var Enum = require2(15), util = require2(37);
-                        function genValuePartial_fromObject(gen, field2, fieldIndex, prop) {
+                        function genValuePartial_fromObject(gen, field3, fieldIndex, prop) {
                             var defaultAlreadyEmitted = false;
-                            if (field2.resolvedType) {
-                                if (field2.resolvedType instanceof Enum) {
+                            if (field3.resolvedType) {
+                                if (field3.resolvedType instanceof Enum) {
                                     gen("switch(d%s){", prop);
-                                    for (var values2 = field2.resolvedType.values, keys = Object.keys(values2), i = 0; i < keys.length; ++i) {
-                                        if (values2[keys[i]] === field2.typeDefault && !defaultAlreadyEmitted) {
+                                    for (var values2 = field3.resolvedType.values, keys = Object.keys(values2), i = 0; i < keys.length; ++i) {
+                                        if (values2[keys[i]] === field3.typeDefault && !defaultAlreadyEmitted) {
                                             gen("default:")('if(typeof(d%s)==="number"){m%s=d%s;break}', prop, prop, prop);
-                                            if (!field2.repeated)
+                                            if (!field3.repeated)
                                                 gen("break");
                                             defaultAlreadyEmitted = true;
                                         }
@@ -6132,11 +6170,11 @@ var require_protobuf = __commonJS({
                                     gen("}");
                                 }
                                 else
-                                    gen('if(typeof d%s!=="object")', prop)("throw TypeError(%j)", field2.fullName + ": object expected")("m%s=types[%i].fromObject(d%s)", prop, fieldIndex, prop);
+                                    gen('if(typeof d%s!=="object")', prop)("throw TypeError(%j)", field3.fullName + ": object expected")("m%s=types[%i].fromObject(d%s)", prop, fieldIndex, prop);
                             }
                             else {
                                 var isUnsigned = false;
-                                switch (field2.type) {
+                                switch (field3.type) {
                                     case "double":
                                     case "float":
                                         gen("m%s=Number(d%s)", prop, prop);
@@ -6178,35 +6216,35 @@ var require_protobuf = __commonJS({
                                 return gen("return new this.ctor");
                             gen("var m=new this.ctor");
                             for (var i = 0; i < fields2.length; ++i) {
-                                var field2 = fields2[i].resolve(), prop = util.safeProp(field2.name);
-                                if (field2.map) {
-                                    gen("if(d%s){", prop)('if(typeof d%s!=="object")', prop)("throw TypeError(%j)", field2.fullName + ": object expected")("m%s={}", prop)("for(var ks=Object.keys(d%s),i=0;i<ks.length;++i){", prop);
-                                    genValuePartial_fromObject(gen, field2, i, prop + "[ks[i]]")("}")("}");
+                                var field3 = fields2[i].resolve(), prop = util.safeProp(field3.name);
+                                if (field3.map) {
+                                    gen("if(d%s){", prop)('if(typeof d%s!=="object")', prop)("throw TypeError(%j)", field3.fullName + ": object expected")("m%s={}", prop)("for(var ks=Object.keys(d%s),i=0;i<ks.length;++i){", prop);
+                                    genValuePartial_fromObject(gen, field3, i, prop + "[ks[i]]")("}")("}");
                                 }
-                                else if (field2.repeated) {
-                                    gen("if(d%s){", prop)("if(!Array.isArray(d%s))", prop)("throw TypeError(%j)", field2.fullName + ": array expected")("m%s=[]", prop)("for(var i=0;i<d%s.length;++i){", prop);
-                                    genValuePartial_fromObject(gen, field2, i, prop + "[i]")("}")("}");
+                                else if (field3.repeated) {
+                                    gen("if(d%s){", prop)("if(!Array.isArray(d%s))", prop)("throw TypeError(%j)", field3.fullName + ": array expected")("m%s=[]", prop)("for(var i=0;i<d%s.length;++i){", prop);
+                                    genValuePartial_fromObject(gen, field3, i, prop + "[i]")("}")("}");
                                 }
                                 else {
-                                    if (!(field2.resolvedType instanceof Enum))
+                                    if (!(field3.resolvedType instanceof Enum))
                                         gen("if(d%s!=null){", prop);
-                                    genValuePartial_fromObject(gen, field2, i, prop);
-                                    if (!(field2.resolvedType instanceof Enum))
+                                    genValuePartial_fromObject(gen, field3, i, prop);
+                                    if (!(field3.resolvedType instanceof Enum))
                                         gen("}");
                                 }
                             }
                             return gen("return m");
                         };
-                        function genValuePartial_toObject(gen, field2, fieldIndex, prop) {
-                            if (field2.resolvedType) {
-                                if (field2.resolvedType instanceof Enum)
+                        function genValuePartial_toObject(gen, field3, fieldIndex, prop) {
+                            if (field3.resolvedType) {
+                                if (field3.resolvedType instanceof Enum)
                                     gen("d%s=o.enums===String?(types[%i].values[m%s]===undefined?m%s:types[%i].values[m%s]):m%s", prop, fieldIndex, prop, prop, fieldIndex, prop, prop);
                                 else
                                     gen("d%s=types[%i].toObject(m%s,o)", prop, fieldIndex, prop);
                             }
                             else {
                                 var isUnsigned = false;
-                                switch (field2.type) {
+                                switch (field3.type) {
                                     case "double":
                                     case "float":
                                         gen("d%s=o.json&&!isFinite(m%s)?String(m%s):m%s", prop, prop, prop, prop);
@@ -6253,40 +6291,40 @@ var require_protobuf = __commonJS({
                             if (normalFields.length) {
                                 gen("if(o.defaults){");
                                 for (i = 0; i < normalFields.length; ++i) {
-                                    var field2 = normalFields[i], prop = util.safeProp(field2.name);
-                                    if (field2.resolvedType instanceof Enum)
-                                        gen("d%s=o.enums===String?%j:%j", prop, field2.resolvedType.valuesById[field2.typeDefault], field2.typeDefault);
-                                    else if (field2.long)
-                                        gen("if(util.Long){")("var n=new util.Long(%i,%i,%j)", field2.typeDefault.low, field2.typeDefault.high, field2.typeDefault.unsigned)("d%s=o.longs===String?n.toString():o.longs===Number?n.toNumber():n", prop)("}else")("d%s=o.longs===String?%j:%i", prop, field2.typeDefault.toString(), field2.typeDefault.toNumber());
-                                    else if (field2.bytes) {
-                                        var arrayDefault = "[" + Array.prototype.slice.call(field2.typeDefault).join(",") + "]";
-                                        gen("if(o.bytes===String)d%s=%j", prop, String.fromCharCode.apply(String, field2.typeDefault))("else{")("d%s=%s", prop, arrayDefault)("if(o.bytes!==Array)d%s=util.newBuffer(d%s)", prop, prop)("}");
+                                    var field3 = normalFields[i], prop = util.safeProp(field3.name);
+                                    if (field3.resolvedType instanceof Enum)
+                                        gen("d%s=o.enums===String?%j:%j", prop, field3.resolvedType.valuesById[field3.typeDefault], field3.typeDefault);
+                                    else if (field3.long)
+                                        gen("if(util.Long){")("var n=new util.Long(%i,%i,%j)", field3.typeDefault.low, field3.typeDefault.high, field3.typeDefault.unsigned)("d%s=o.longs===String?n.toString():o.longs===Number?n.toNumber():n", prop)("}else")("d%s=o.longs===String?%j:%i", prop, field3.typeDefault.toString(), field3.typeDefault.toNumber());
+                                    else if (field3.bytes) {
+                                        var arrayDefault = "[" + Array.prototype.slice.call(field3.typeDefault).join(",") + "]";
+                                        gen("if(o.bytes===String)d%s=%j", prop, String.fromCharCode.apply(String, field3.typeDefault))("else{")("d%s=%s", prop, arrayDefault)("if(o.bytes!==Array)d%s=util.newBuffer(d%s)", prop, prop)("}");
                                     }
                                     else
-                                        gen("d%s=%j", prop, field2.typeDefault);
+                                        gen("d%s=%j", prop, field3.typeDefault);
                                 }
                                 gen("}");
                             }
                             var hasKs2 = false;
                             for (i = 0; i < fields2.length; ++i) {
-                                var field2 = fields2[i], index = mtype._fieldsArray.indexOf(field2), prop = util.safeProp(field2.name);
-                                if (field2.map) {
+                                var field3 = fields2[i], index = mtype._fieldsArray.indexOf(field3), prop = util.safeProp(field3.name);
+                                if (field3.map) {
                                     if (!hasKs2) {
                                         hasKs2 = true;
                                         gen("var ks2");
                                     }
                                     gen("if(m%s&&(ks2=Object.keys(m%s)).length){", prop, prop)("d%s={}", prop)("for(var j=0;j<ks2.length;++j){");
-                                    genValuePartial_toObject(gen, field2, index, prop + "[ks2[j]]")("}");
+                                    genValuePartial_toObject(gen, field3, index, prop + "[ks2[j]]")("}");
                                 }
-                                else if (field2.repeated) {
+                                else if (field3.repeated) {
                                     gen("if(m%s&&m%s.length){", prop, prop)("d%s=[]", prop)("for(var j=0;j<m%s.length;++j){", prop);
-                                    genValuePartial_toObject(gen, field2, index, prop + "[j]")("}");
+                                    genValuePartial_toObject(gen, field3, index, prop + "[j]")("}");
                                 }
                                 else {
-                                    gen("if(m%s!=null&&m.hasOwnProperty(%j)){", prop, field2.name);
-                                    genValuePartial_toObject(gen, field2, index, prop);
-                                    if (field2.partOf)
-                                        gen("if(o.oneofs)")("d%s=%j", util.safeProp(field2.partOf.name), field2.name);
+                                    gen("if(m%s!=null&&m.hasOwnProperty(%j)){", prop, field3.name);
+                                    genValuePartial_toObject(gen, field3, index, prop);
+                                    if (field3.partOf)
+                                        gen("if(o.oneofs)")("d%s=%j", util.safeProp(field3.partOf.name), field3.name);
                                 }
                                 gen("}");
                             }
@@ -6296,12 +6334,12 @@ var require_protobuf = __commonJS({
                         "use strict";
                         module2.exports = decoder;
                         var Enum = require2(15), types = require2(36), util = require2(37);
-                        function missing(field2) {
-                            return "missing required '" + field2.name + "'";
+                        function missing(field3) {
+                            return "missing required '" + field3.name + "'";
                         }
                         function decoder(mtype) {
-                            var gen = util.codegen(["r", "l"], mtype.name + "$decode")("if(!(r instanceof Reader))")("r=Reader.create(r)")("var c=l===undefined?r.len:r.pos+l,m=new this.ctor" + (mtype.fieldsArray.filter(function (field3) {
-                                return field3.map;
+                            var gen = util.codegen(["r", "l"], mtype.name + "$decode")("if(!(r instanceof Reader))")("r=Reader.create(r)")("var c=l===undefined?r.len:r.pos+l,m=new this.ctor" + (mtype.fieldsArray.filter(function (field4) {
+                                return field4.map;
                             }).length ? ",k,value" : ""))("while(r.pos<c){")("var t=r.uint32()");
                             if (mtype.group)
                                 gen("if((t&7)===4)")("break");
@@ -6309,40 +6347,40 @@ var require_protobuf = __commonJS({
                             var i = 0;
                             for (; i <
                                 mtype.fieldsArray.length; ++i) {
-                                var field2 = mtype._fieldsArray[i].resolve(), type = field2.resolvedType instanceof Enum ? "int32" : field2.type, ref = "m" + util.safeProp(field2.name);
-                                gen("case %i: {", field2.id);
-                                if (field2.map) {
+                                var field3 = mtype._fieldsArray[i].resolve(), type = field3.resolvedType instanceof Enum ? "int32" : field3.type, ref = "m" + util.safeProp(field3.name);
+                                gen("case %i: {", field3.id);
+                                if (field3.map) {
                                     gen("if(%s===util.emptyObject)", ref)("%s={}", ref)("var c2 = r.uint32()+r.pos");
-                                    if (types.defaults[field2.keyType] !== undefined)
-                                        gen("k=%j", types.defaults[field2.keyType]);
+                                    if (types.defaults[field3.keyType] !== undefined)
+                                        gen("k=%j", types.defaults[field3.keyType]);
                                     else
                                         gen("k=null");
                                     if (types.defaults[type] !== undefined)
                                         gen("value=%j", types.defaults[type]);
                                     else
                                         gen("value=null");
-                                    gen("while(r.pos<c2){")("var tag2=r.uint32()")("switch(tag2>>>3){")("case 1: k=r.%s(); break", field2.keyType)("case 2:");
+                                    gen("while(r.pos<c2){")("var tag2=r.uint32()")("switch(tag2>>>3){")("case 1: k=r.%s(); break", field3.keyType)("case 2:");
                                     if (types.basic[type] === undefined)
                                         gen("value=types[%i].decode(r,r.uint32())", i);
                                     else
                                         gen("value=r.%s()", type);
                                     gen("break")("default:")("r.skipType(tag2&7)")("break")("}")("}");
-                                    if (types.long[field2.keyType] !== undefined)
+                                    if (types.long[field3.keyType] !== undefined)
                                         gen('%s[typeof k==="object"?util.longToHash(k):k]=value', ref);
                                     else
                                         gen("%s[k]=value", ref);
                                 }
-                                else if (field2.repeated) {
+                                else if (field3.repeated) {
                                     gen("if(!(%s&&%s.length))", ref, ref)("%s=[]", ref);
                                     if (types.packed[type] !== undefined)
                                         gen("if((t&7)===2){")("var c2=r.uint32()+r.pos")("while(r.pos<c2)")("%s.push(r.%s())", ref, type)("}else");
                                     if (types.basic[type] === undefined)
-                                        gen(field2.resolvedType.group ? "%s.push(types[%i].decode(r))" : "%s.push(types[%i].decode(r,r.uint32()))", ref, i);
+                                        gen(field3.resolvedType.group ? "%s.push(types[%i].decode(r))" : "%s.push(types[%i].decode(r,r.uint32()))", ref, i);
                                     else
                                         gen("%s.push(r.%s())", ref, type);
                                 }
                                 else if (types.basic[type] === undefined)
-                                    gen(field2.resolvedType.group ? "%s=types[%i].decode(r)" : "%s=types[%i].decode(r,r.uint32())", ref, i);
+                                    gen(field3.resolvedType.group ? "%s=types[%i].decode(r)" : "%s=types[%i].decode(r,r.uint32())", ref, i);
                                 else
                                     gen("%s=r.%s()", ref, type);
                                 gen("break")("}");
@@ -6359,45 +6397,45 @@ var require_protobuf = __commonJS({
                         "use strict";
                         module2.exports = encoder;
                         var Enum = require2(15), types = require2(36), util = require2(37);
-                        function genTypePartial(gen, field2, fieldIndex, ref) {
-                            return field2.resolvedType.group ? gen("types[%i].encode(%s,w.uint32(%i)).uint32(%i)", fieldIndex, ref, (field2.id << 3 | 3) >>> 0, (field2.id << 3 | 4) >>> 0) : gen("types[%i].encode(%s,w.uint32(%i).fork()).ldelim()", fieldIndex, ref, (field2.id << 3 | 2) >>> 0);
+                        function genTypePartial(gen, field3, fieldIndex, ref) {
+                            return field3.resolvedType.group ? gen("types[%i].encode(%s,w.uint32(%i)).uint32(%i)", fieldIndex, ref, (field3.id << 3 | 3) >>> 0, (field3.id << 3 | 4) >>> 0) : gen("types[%i].encode(%s,w.uint32(%i).fork()).ldelim()", fieldIndex, ref, (field3.id << 3 | 2) >>> 0);
                         }
                         function encoder(mtype) {
                             var gen = util.codegen(["m", "w"], mtype.name + "$encode")("if(!w)")("w=Writer.create()");
                             var i, ref;
                             var fields2 = (mtype.fieldsArray.slice().sort(util.compareFieldsById));
                             for (var i = 0; i < fields2.length; ++i) {
-                                var field2 = fields2[i].resolve(), index = mtype._fieldsArray.indexOf(field2), type = field2.resolvedType instanceof Enum ? "int32" : field2.type, wireType2 = types.basic[type];
-                                ref = "m" + util.safeProp(field2.name);
-                                if (field2.map) {
-                                    gen("if(%s!=null&&Object.hasOwnProperty.call(m,%j)){", ref, field2.name)("for(var ks=Object.keys(%s),i=0;i<ks.length;++i){", ref)("w.uint32(%i).fork().uint32(%i).%s(ks[i])", (field2.id << 3 | 2) >>> 0, 8 | types.mapKey[field2.keyType], field2.keyType);
+                                var field3 = fields2[i].resolve(), index = mtype._fieldsArray.indexOf(field3), type = field3.resolvedType instanceof Enum ? "int32" : field3.type, wireType2 = types.basic[type];
+                                ref = "m" + util.safeProp(field3.name);
+                                if (field3.map) {
+                                    gen("if(%s!=null&&Object.hasOwnProperty.call(m,%j)){", ref, field3.name)("for(var ks=Object.keys(%s),i=0;i<ks.length;++i){", ref)("w.uint32(%i).fork().uint32(%i).%s(ks[i])", (field3.id << 3 | 2) >>> 0, 8 | types.mapKey[field3.keyType], field3.keyType);
                                     if (wireType2 === undefined)
                                         gen("types[%i].encode(%s[ks[i]],w.uint32(18).fork()).ldelim().ldelim()", index, ref);
                                     else
                                         gen(".uint32(%i).%s(%s[ks[i]]).ldelim()", 16 | wireType2, type, ref);
                                     gen("}")("}");
                                 }
-                                else if (field2.repeated) {
+                                else if (field3.repeated) {
                                     gen("if(%s!=null&&%s.length){", ref, ref);
-                                    if (field2.packed && types.packed[type] !== undefined) {
-                                        gen("w.uint32(%i).fork()", (field2.id << 3 | 2) >>> 0)("for(var i=0;i<%s.length;++i)", ref)("w.%s(%s[i])", type, ref)("w.ldelim()");
+                                    if (field3.packed && types.packed[type] !== undefined) {
+                                        gen("w.uint32(%i).fork()", (field3.id << 3 | 2) >>> 0)("for(var i=0;i<%s.length;++i)", ref)("w.%s(%s[i])", type, ref)("w.ldelim()");
                                     }
                                     else {
                                         gen("for(var i=0;i<%s.length;++i)", ref);
                                         if (wireType2 === undefined)
-                                            genTypePartial(gen, field2, index, ref + "[i]");
+                                            genTypePartial(gen, field3, index, ref + "[i]");
                                         else
-                                            gen("w.uint32(%i).%s(%s[i])", (field2.id << 3 | wireType2) >>> 0, type, ref);
+                                            gen("w.uint32(%i).%s(%s[i])", (field3.id << 3 | wireType2) >>> 0, type, ref);
                                     }
                                     gen("}");
                                 }
                                 else {
-                                    if (field2.optional)
-                                        gen("if(%s!=null&&Object.hasOwnProperty.call(m,%j))", ref, field2.name);
+                                    if (field3.optional)
+                                        gen("if(%s!=null&&Object.hasOwnProperty.call(m,%j))", ref, field3.name);
                                     if (wireType2 === undefined)
-                                        genTypePartial(gen, field2, index, ref);
+                                        genTypePartial(gen, field3, index, ref);
                                     else
-                                        gen("w.uint32(%i).%s(%s)", (field2.id << 3 | wireType2) >>> 0, type, ref);
+                                        gen("w.uint32(%i).%s(%s)", (field3.id << 3 | wireType2) >>> 0, type, ref);
                                 }
                             }
                             return gen("return w");
@@ -6962,16 +7000,16 @@ var require_protobuf = __commonJS({
                             object2.onRemove(this);
                             return clearCache(this);
                         };
-                        Namespace.prototype.define = function define2(path67, json2) {
-                            if (util.isString(path67))
-                                path67 = path67.split(".");
-                            else if (!Array.isArray(path67))
+                        Namespace.prototype.define = function define2(path68, json2) {
+                            if (util.isString(path68))
+                                path68 = path68.split(".");
+                            else if (!Array.isArray(path68))
                                 throw TypeError("illegal path");
-                            if (path67 && path67.length && path67[0] === "")
+                            if (path68 && path68.length && path68[0] === "")
                                 throw Error("path must be relative");
                             var ptr = this;
-                            while (path67.length > 0) {
-                                var part = path67.shift();
+                            while (path68.length > 0) {
+                                var part = path68.shift();
                                 if (ptr.nested && ptr.nested[part]) {
                                     ptr = ptr.nested[part];
                                     if (!(ptr instanceof Namespace))
@@ -6993,61 +7031,61 @@ var require_protobuf = __commonJS({
                                     nested[i++].resolve();
                             return this.resolve();
                         };
-                        Namespace.prototype.lookup = function lookup(path67, filterTypes, parentAlreadyChecked) {
+                        Namespace.prototype.lookup = function lookup(path68, filterTypes, parentAlreadyChecked) {
                             if (typeof filterTypes === "boolean") {
                                 parentAlreadyChecked = filterTypes;
                                 filterTypes = undefined;
                             }
                             else if (filterTypes && !Array.isArray(filterTypes))
                                 filterTypes = [filterTypes];
-                            if (util.isString(path67) && path67.length) {
-                                if (path67 === ".")
+                            if (util.isString(path68) && path68.length) {
+                                if (path68 === ".")
                                     return this.root;
-                                path67 = path67.split(".");
+                                path68 = path68.split(".");
                             }
-                            else if (!path67.length)
+                            else if (!path68.length)
                                 return this;
-                            if (path67[0] === "")
-                                return this.root.lookup(path67.slice(1), filterTypes);
-                            var found = this.get(path67[0]);
+                            if (path68[0] === "")
+                                return this.root.lookup(path68.slice(1), filterTypes);
+                            var found = this.get(path68[0]);
                             if (found) {
-                                if (path67.length === 1) {
+                                if (path68.length === 1) {
                                     if (!filterTypes || filterTypes.indexOf(found.constructor) > -1)
                                         return found;
                                 }
-                                else if (found instanceof Namespace && (found = found.lookup(path67.slice(1), filterTypes, true)))
+                                else if (found instanceof Namespace && (found = found.lookup(path68.slice(1), filterTypes, true)))
                                     return found;
                             }
                             else
                                 for (var i = 0; i < this.nestedArray.length; ++i)
-                                    if (this._nestedArray[i] instanceof Namespace && (found = this._nestedArray[i].lookup(path67, filterTypes, true)))
+                                    if (this._nestedArray[i] instanceof Namespace && (found = this._nestedArray[i].lookup(path68, filterTypes, true)))
                                         return found;
                             if (this.parent === null || parentAlreadyChecked)
                                 return null;
-                            return this.parent.lookup(path67, filterTypes);
+                            return this.parent.lookup(path68, filterTypes);
                         };
-                        Namespace.prototype.lookupType = function lookupType(path67) {
-                            var found = this.lookup(path67, [Type]);
+                        Namespace.prototype.lookupType = function lookupType(path68) {
+                            var found = this.lookup(path68, [Type]);
                             if (!found)
-                                throw Error("no such type: " + path67);
+                                throw Error("no such type: " + path68);
                             return found;
                         };
-                        Namespace.prototype.lookupEnum = function lookupEnum(path67) {
-                            var found = this.lookup(path67, [Enum]);
+                        Namespace.prototype.lookupEnum = function lookupEnum(path68) {
+                            var found = this.lookup(path68, [Enum]);
                             if (!found)
-                                throw Error("no such Enum '" + path67 + "' in " + this);
+                                throw Error("no such Enum '" + path68 + "' in " + this);
                             return found;
                         };
-                        Namespace.prototype.lookupTypeOrEnum = function lookupTypeOrEnum(path67) {
-                            var found = this.lookup(path67, [Type, Enum]);
+                        Namespace.prototype.lookupTypeOrEnum = function lookupTypeOrEnum(path68) {
+                            var found = this.lookup(path68, [Type, Enum]);
                             if (!found)
-                                throw Error("no such Type or Enum '" + path67 + "' in " + this);
+                                throw Error("no such Type or Enum '" + path68 + "' in " + this);
                             return found;
                         };
-                        Namespace.prototype.lookupService = function lookupService(path67) {
-                            var found = this.lookup(path67, [Service]);
+                        Namespace.prototype.lookupService = function lookupService(path68) {
+                            var found = this.lookup(path68, [Service]);
                             if (!found)
-                                throw Error("no such Service '" + path67 + "' in " + this);
+                                throw Error("no such Service '" + path68 + "' in " + this);
                             return found;
                         };
                         Namespace._configure = function (Type_, Service_, Enum_) {
@@ -7085,12 +7123,12 @@ var require_protobuf = __commonJS({
                             },
                             fullName: {
                                 get: function () {
-                                    var path67 = [this.name], ptr = this.parent;
+                                    var path68 = [this.name], ptr = this.parent;
                                     while (ptr) {
-                                        path67.unshift(ptr.name);
+                                        path68.unshift(ptr.name);
                                         ptr = ptr.parent;
                                     }
-                                    return path67.join(".");
+                                    return path68.join(".");
                                 }
                             }
                         });
@@ -7211,46 +7249,46 @@ var require_protobuf = __commonJS({
                                         oneof.parent.add(oneof.fieldsArray[i]);
                             }
                         }
-                        OneOf.prototype.add = function add(field2) {
-                            if (!(field2 instanceof Field))
+                        OneOf.prototype.add = function add(field3) {
+                            if (!(field3 instanceof Field))
                                 throw TypeError("field must be a Field");
-                            if (field2.parent && field2.parent !== this.parent)
-                                field2.parent.remove(field2);
-                            this.oneof.push(field2.name);
-                            this.fieldsArray.push(field2);
-                            field2.partOf = this;
+                            if (field3.parent && field3.parent !== this.parent)
+                                field3.parent.remove(field3);
+                            this.oneof.push(field3.name);
+                            this.fieldsArray.push(field3);
+                            field3.partOf = this;
                             addFieldsToParent(this);
                             return this;
                         };
-                        OneOf.prototype.remove = function remove(field2) {
-                            if (!(field2 instanceof Field))
+                        OneOf.prototype.remove = function remove(field3) {
+                            if (!(field3 instanceof Field))
                                 throw TypeError("field must be a Field");
-                            var index = this.fieldsArray.indexOf(field2);
+                            var index = this.fieldsArray.indexOf(field3);
                             if (index < 0)
-                                throw Error(field2 + " is not a member of " + this);
+                                throw Error(field3 + " is not a member of " + this);
                             this.fieldsArray.splice(index, 1);
-                            index = this.oneof.indexOf(field2.name);
+                            index = this.oneof.indexOf(field3.name);
                             if (index > -1)
                                 this.oneof.splice(index, 1);
-                            field2.partOf = null;
+                            field3.partOf = null;
                             return this;
                         };
                         OneOf.prototype.onAdd = function onAdd(parent) {
                             ReflectionObject.prototype.onAdd.call(this, parent);
                             var self2 = this;
                             for (var i = 0; i < this.oneof.length; ++i) {
-                                var field2 = parent.get(this.oneof[i]);
-                                if (field2 && !field2.partOf) {
-                                    field2.partOf = self2;
-                                    self2.fieldsArray.push(field2);
+                                var field3 = parent.get(this.oneof[i]);
+                                if (field3 && !field3.partOf) {
+                                    field3.partOf = self2;
+                                    self2.fieldsArray.push(field3);
                                 }
                             }
                             addFieldsToParent(this);
                         };
                         OneOf.prototype.onRemove = function onRemove(parent) {
-                            for (var i = 0, field2; i < this.fieldsArray.length; ++i)
-                                if ((field2 = this.fieldsArray[i]).parent)
-                                    field2.parent.remove(field2);
+                            for (var i = 0, field3; i < this.fieldsArray.length; ++i)
+                                if ((field3 = this.fieldsArray[i]).parent)
+                                    field3.parent.remove(field3);
                             ReflectionObject.prototype.onRemove.call(this, parent);
                         };
                         OneOf.d = function decorateOneOf() {
@@ -7267,18 +7305,18 @@ var require_protobuf = __commonJS({
                         };
                     }, { "16": 16, "24": 24, "37": 37 }], 26: [function (require2, module2, exports2) {
                         "use strict";
-                        module2.exports = parse;
-                        parse.filename = null;
-                        parse.defaults = { keepCase: false };
+                        module2.exports = parse2;
+                        parse2.filename = null;
+                        parse2.defaults = { keepCase: false };
                         var tokenize = require2(34), Root = require2(29), Type = require2(35), Field = require2(16), MapField = require2(20), OneOf = require2(25), Enum = require2(15), Service = require2(33), Method = require2(22), types = require2(36), util = require2(37);
                         var base10Re = /^[1-9][0-9]*$/, base10NegRe = /^-?[1-9][0-9]*$/, base16Re = /^0[x][0-9a-fA-F]+$/, base16NegRe = /^-?0[x][0-9a-fA-F]+$/, base8Re = /^0[0-7]+$/, base8NegRe = /^-?0[0-7]+$/, numberRe = /^(?![eE])[0-9]*(?:\.[0-9]*)?(?:[eE][+-]?[0-9]+)?$/, nameRe = /^[a-zA-Z_][a-zA-Z_0-9]*$/, typeRefRe = /^(?:\.?[a-zA-Z_][a-zA-Z_0-9]*)(?:\.[a-zA-Z_][a-zA-Z_0-9]*)*$/, fqTypeRefRe = /^(?:\.[a-zA-Z_][a-zA-Z_0-9]*)+$/;
-                        function parse(source, root, options) {
+                        function parse2(source, root, options) {
                             if (!(root instanceof Root)) {
                                 options = root;
                                 root = new Root();
                             }
                             if (!options)
-                                options = parse.defaults;
+                                options = parse2.defaults;
                             var preferTrailingComment = options.preferTrailingComment || false;
                             var tn = tokenize(source, options.alternateCommentMode || false), next = tn.next, push = tn.push, peek = tn.peek, skip = tn.skip, cmnt = tn.cmnt;
                             var head2 = true, pkg, imports, weakImports, syntax, isProto3 = false;
@@ -7287,9 +7325,9 @@ var require_protobuf = __commonJS({
                                 return name;
                             } : util.camelCase;
                             function illegal(token2, name, insideTryCatch) {
-                                var filename = parse.filename;
+                                var filename = parse2.filename;
                                 if (!insideTryCatch)
-                                    parse.filename = null;
+                                    parse2.filename = null;
                                 return Error("illegal " + (name || "token") + " '" + token2 + "' (" + (filename ? filename + ", " : "") + "line " + tn.line + ")");
                             }
                             function readString() {
@@ -7462,7 +7500,7 @@ var require_protobuf = __commonJS({
                                     if (typeof obj2.comment !== "string") {
                                         obj2.comment = cmnt();
                                     }
-                                    obj2.filename = parse.filename;
+                                    obj2.filename = parse2.filename;
                                 }
                                 if (skip("{", true)) {
                                     var token2;
@@ -7536,28 +7574,28 @@ var require_protobuf = __commonJS({
                                     throw illegal(name, "name");
                                 name = applyCase(name);
                                 skip("=");
-                                var field2 = new Field(name, parseId(next()), type, rule, extend);
-                                ifBlock(field2, function parseField_block(token2) {
+                                var field3 = new Field(name, parseId(next()), type, rule, extend);
+                                ifBlock(field3, function parseField_block(token2) {
                                     if (token2 === "option") {
-                                        parseOption(field2, token2);
+                                        parseOption(field3, token2);
                                         skip(";");
                                     }
                                     else
                                         throw illegal(token2);
                                 }, function parseField_line() {
-                                    parseInlineOptions(field2);
+                                    parseInlineOptions(field3);
                                 });
                                 if (rule === "proto3_optional") {
                                     var oneof = new OneOf("_" + name);
-                                    field2.setOption("proto3_optional", true);
-                                    oneof.add(field2);
+                                    field3.setOption("proto3_optional", true);
+                                    oneof.add(field3);
                                     parent.add(oneof);
                                 }
                                 else {
-                                    parent.add(field2);
+                                    parent.add(field3);
                                 }
-                                if (!isProto3 && field2.repeated && (types.packed[type] !== undefined || types.basic[type] === undefined))
-                                    field2.setOption("packed", false, true);
+                                if (!isProto3 && field3.repeated && (types.packed[type] !== undefined || types.basic[type] === undefined))
+                                    field3.setOption("packed", false, true);
                             }
                             function parseGroup(parent, rule) {
                                 var name = next();
@@ -7570,8 +7608,8 @@ var require_protobuf = __commonJS({
                                 var id = parseId(next());
                                 var type = new Type(name);
                                 type.group = true;
-                                var field2 = new Field(fieldName, id, name, rule);
-                                field2.filename = parse.filename;
+                                var field3 = new Field(fieldName, id, name, rule);
+                                field3.filename = parse2.filename;
                                 ifBlock(type, function parseGroup_block(token2) {
                                     switch (token2) {
                                         case "option":
@@ -7600,7 +7638,7 @@ var require_protobuf = __commonJS({
                                             throw illegal(token2);
                                     }
                                 });
-                                parent.add(type).add(field2);
+                                parent.add(type).add(field3);
                             }
                             function parseMapField(parent) {
                                 skip("<");
@@ -7616,18 +7654,18 @@ var require_protobuf = __commonJS({
                                 if (!nameRe.test(name))
                                     throw illegal(name, "name");
                                 skip("=");
-                                var field2 = new MapField(applyCase(name), parseId(next()), keyType, valueType);
-                                ifBlock(field2, function parseMapField_block(token2) {
+                                var field3 = new MapField(applyCase(name), parseId(next()), keyType, valueType);
+                                ifBlock(field3, function parseMapField_block(token2) {
                                     if (token2 === "option") {
-                                        parseOption(field2, token2);
+                                        parseOption(field3, token2);
                                         skip(";");
                                     }
                                     else
                                         throw illegal(token2);
                                 }, function parseMapField_line() {
-                                    parseInlineOptions(field2);
+                                    parseInlineOptions(field3);
                                 });
-                                parent.add(field2);
+                                parent.add(field3);
                             }
                             function parseOneOf(parent, token2) {
                                 if (!nameRe.test(token2 = next()))
@@ -7877,7 +7915,7 @@ var require_protobuf = __commonJS({
                                         throw illegal(token);
                                 }
                             }
-                            parse.filename = null;
+                            parse2.filename = null;
                             return {
                                 "package": pkg,
                                 "imports": imports,
@@ -8132,7 +8170,7 @@ var require_protobuf = __commonJS({
                         var Namespace = require2(23);
                         ((Root.prototype = Object.create(Namespace.prototype)).constructor = Root).className = "Root";
                         var Field = require2(16), Enum = require2(15), OneOf = require2(25), util = require2(37);
-                        var Type, parse, common;
+                        var Type, parse2, common;
                         function Root(options) {
                             Namespace.call(this, "", options);
                             this.deferred = [];
@@ -8183,8 +8221,8 @@ var require_protobuf = __commonJS({
                                     if (!util.isString(source))
                                         self2.setOptions(source.options).addJSON(source.nested);
                                     else {
-                                        parse.filename = filename2;
-                                        var parsed = parse(source, self2, options), resolved3, i2 = 0;
+                                        parse2.filename = filename2;
+                                        var parsed = parse2(source, self2, options), resolved3, i2 = 0;
                                         if (parsed.imports) {
                                             for (; i2 < parsed.imports.length; ++i2)
                                                 if (resolved3 = getBundledFileName(parsed.imports[i2]) || self2.resolvePath(filename2, parsed.imports[i2]))
@@ -8268,21 +8306,21 @@ var require_protobuf = __commonJS({
                         };
                         Root.prototype.resolveAll = function resolveAll() {
                             if (this.deferred.length)
-                                throw Error("unresolvable extensions: " + this.deferred.map(function (field2) {
-                                    return "'extend " + field2.extend + "' in " + field2.parent.fullName;
+                                throw Error("unresolvable extensions: " + this.deferred.map(function (field3) {
+                                    return "'extend " + field3.extend + "' in " + field3.parent.fullName;
                                 }).join(", "));
                             return Namespace.prototype.resolveAll.call(this);
                         };
                         var exposeRe = /^[A-Z]/;
-                        function tryHandleExtension(root, field2) {
-                            var extendedType = field2.parent.lookup(field2.extend);
+                        function tryHandleExtension(root, field3) {
+                            var extendedType = field3.parent.lookup(field3.extend);
                             if (extendedType) {
-                                var sisterField = new Field(field2.fullName, field2.id, field2.type, field2.rule, undefined, field2.options);
+                                var sisterField = new Field(field3.fullName, field3.id, field3.type, field3.rule, undefined, field3.options);
                                 if (extendedType.get(sisterField.name)) {
                                     return true;
                                 }
-                                sisterField.declaringField = field2;
-                                field2.extensionField = sisterField;
+                                sisterField.declaringField = field3;
+                                field3.extensionField = sisterField;
                                 extendedType.add(sisterField);
                                 return true;
                             }
@@ -8342,7 +8380,7 @@ var require_protobuf = __commonJS({
                         };
                         Root._configure = function (Type_, parse_, common_) {
                             Type = Type_;
-                            parse = parse_;
+                            parse2 = parse_;
                             common = common_;
                         };
                     }, { "15": 15, "16": 16, "23": 23, "25": 25, "37": 37 }], 30: [function (require2, module2, exports2) {
@@ -8702,13 +8740,13 @@ var require_protobuf = __commonJS({
                                 }
                                 return stack[0];
                             }
-                            function skip(expected, optional) {
+                            function skip(expected, optional2) {
                                 var actual = peek(), equals = actual === expected;
                                 if (equals) {
                                     next();
                                     return true;
                                 }
-                                if (!optional)
+                                if (!optional2)
                                     throw illegal("token '" + actual + "', '" + expected + "' expected");
                                 return false;
                             }
@@ -8771,10 +8809,10 @@ var require_protobuf = __commonJS({
                                         return this._fieldsById;
                                     this._fieldsById = {};
                                     for (var names = Object.keys(this.fields), i = 0; i < names.length; ++i) {
-                                        var field2 = this.fields[names[i]], id = field2.id;
+                                        var field3 = this.fields[names[i]], id = field3.id;
                                         if (this._fieldsById[id])
                                             throw Error("duplicate id " + id + " in " + this);
-                                        this._fieldsById[id] = field2;
+                                        this._fieldsById[id] = field3;
                                     }
                                     return this._fieldsById;
                                 }
@@ -8820,11 +8858,11 @@ var require_protobuf = __commonJS({
                         });
                         Type.generateConstructor = function generateConstructor(mtype) {
                             var gen = util.codegen(["p"], mtype.name);
-                            for (var i = 0, field2; i < mtype.fieldsArray.length; ++i)
-                                if ((field2 = mtype._fieldsArray[i]).map)
-                                    gen("this%s={}", util.safeProp(field2.name));
-                                else if (field2.repeated)
-                                    gen("this%s=[]", util.safeProp(field2.name));
+                            for (var i = 0, field3; i < mtype.fieldsArray.length; ++i)
+                                if ((field3 = mtype._fieldsArray[i]).map)
+                                    gen("this%s={}", util.safeProp(field3.name));
+                                else if (field3.repeated)
+                                    gen("this%s=[]", util.safeProp(field3.name));
                             return gen("if(p)for(var ks=Object.keys(p),i=0;i<ks.length;++i)if(p[ks[i]]!=null)")("this[ks[i]]=p[ks[i]]");
                         };
                         function clearCache(type) {
@@ -9191,14 +9229,14 @@ var require_protobuf = __commonJS({
                             Object.defineProperty(object2, "$type", { value: enm, enumerable: false });
                             return enm;
                         };
-                        util.setProperty = function setProperty(dst, path67, value) {
-                            function setProp(dst2, path68, value2) {
-                                var part = path68.shift();
+                        util.setProperty = function setProperty(dst, path68, value) {
+                            function setProp(dst2, path69, value2) {
+                                var part = path69.shift();
                                 if (part === "__proto__" || part === "prototype") {
                                     return dst2;
                                 }
-                                if (path68.length > 0) {
-                                    dst2[part] = setProp(dst2[part] || {}, path68, value2);
+                                if (path69.length > 0) {
+                                    dst2[part] = setProp(dst2[part] || {}, path69, value2);
                                 }
                                 else {
                                     var prevValue = dst2[part];
@@ -9210,10 +9248,10 @@ var require_protobuf = __commonJS({
                             }
                             if (typeof dst !== "object")
                                 throw TypeError("dst must be an object");
-                            if (!path67)
+                            if (!path68)
                                 throw TypeError("path must be specified");
-                            path67 = path67.split(".");
-                            return setProp(dst, path67, value);
+                            path68 = path68.split(".");
+                            return setProp(dst, path68, value);
                         };
                         Object.defineProperty(util, "decorateRoot", {
                             get: function () {
@@ -9368,13 +9406,13 @@ var require_protobuf = __commonJS({
                                 return util.Long.fromBits(bits.lo, bits.hi, unsigned);
                             return bits.toNumber(Boolean(unsigned));
                         };
-                        function merge(dst, src, ifNotSet) {
+                        function merge2(dst, src, ifNotSet) {
                             for (var keys = Object.keys(src), i = 0; i < keys.length; ++i)
                                 if (dst[keys[i]] === undefined || !ifNotSet)
                                     dst[keys[i]] = src[keys[i]];
                             return dst;
                         }
-                        util.merge = merge;
+                        util.merge = merge2;
                         util.lcFirst = function lcFirst(str2) {
                             return str2.charAt(0).toLowerCase() + str2.substring(1);
                         };
@@ -9390,7 +9428,7 @@ var require_protobuf = __commonJS({
                                 else
                                     Object.defineProperty(this, "stack", { value: new Error().stack || "" });
                                 if (properties)
-                                    merge(this, properties);
+                                    merge2(this, properties);
                             }
                             CustomError.prototype = Object.create(Error.prototype, {
                                 constructor: {
@@ -9462,72 +9500,72 @@ var require_protobuf = __commonJS({
                         "use strict";
                         module2.exports = verifier;
                         var Enum = require2(15), util = require2(37);
-                        function invalid12(field2, expected) {
-                            return field2.name + ": " + expected + (field2.repeated && expected !== "array" ? "[]" : field2.map && expected !== "object" ? "{k:" + field2.keyType + "}" : "") + " expected";
+                        function invalid12(field3, expected) {
+                            return field3.name + ": " + expected + (field3.repeated && expected !== "array" ? "[]" : field3.map && expected !== "object" ? "{k:" + field3.keyType + "}" : "") + " expected";
                         }
-                        function genVerifyValue(gen, field2, fieldIndex, ref) {
-                            if (field2.resolvedType) {
-                                if (field2.resolvedType instanceof Enum) {
-                                    gen("switch(%s){", ref)("default:")("return%j", invalid12(field2, "enum value"));
-                                    for (var keys = Object.keys(field2.resolvedType.values), j = 0; j < keys.length; ++j)
-                                        gen("case %i:", field2.resolvedType.values[keys[j]]);
+                        function genVerifyValue(gen, field3, fieldIndex, ref) {
+                            if (field3.resolvedType) {
+                                if (field3.resolvedType instanceof Enum) {
+                                    gen("switch(%s){", ref)("default:")("return%j", invalid12(field3, "enum value"));
+                                    for (var keys = Object.keys(field3.resolvedType.values), j = 0; j < keys.length; ++j)
+                                        gen("case %i:", field3.resolvedType.values[keys[j]]);
                                     gen("break")("}");
                                 }
                                 else {
-                                    gen("{")("var e=types[%i].verify(%s);", fieldIndex, ref)("if(e)")("return%j+e", field2.name + ".")("}");
+                                    gen("{")("var e=types[%i].verify(%s);", fieldIndex, ref)("if(e)")("return%j+e", field3.name + ".")("}");
                                 }
                             }
                             else {
-                                switch (field2.type) {
+                                switch (field3.type) {
                                     case "int32":
                                     case "uint32":
                                     case "sint32":
                                     case "fixed32":
                                     case "sfixed32":
-                                        gen("if(!util.isInteger(%s))", ref)("return%j", invalid12(field2, "integer"));
+                                        gen("if(!util.isInteger(%s))", ref)("return%j", invalid12(field3, "integer"));
                                         break;
                                     case "int64":
                                     case "uint64":
                                     case "sint64":
                                     case "fixed64":
                                     case "sfixed64":
-                                        gen("if(!util.isInteger(%s)&&!(%s&&util.isInteger(%s.low)&&util.isInteger(%s.high)))", ref, ref, ref, ref)("return%j", invalid12(field2, "integer|Long"));
+                                        gen("if(!util.isInteger(%s)&&!(%s&&util.isInteger(%s.low)&&util.isInteger(%s.high)))", ref, ref, ref, ref)("return%j", invalid12(field3, "integer|Long"));
                                         break;
                                     case "float":
                                     case "double":
-                                        gen('if(typeof %s!=="number")', ref)("return%j", invalid12(field2, "number"));
+                                        gen('if(typeof %s!=="number")', ref)("return%j", invalid12(field3, "number"));
                                         break;
                                     case "bool":
-                                        gen('if(typeof %s!=="boolean")', ref)("return%j", invalid12(field2, "boolean"));
+                                        gen('if(typeof %s!=="boolean")', ref)("return%j", invalid12(field3, "boolean"));
                                         break;
                                     case "string":
-                                        gen("if(!util.isString(%s))", ref)("return%j", invalid12(field2, "string"));
+                                        gen("if(!util.isString(%s))", ref)("return%j", invalid12(field3, "string"));
                                         break;
                                     case "bytes":
-                                        gen('if(!(%s&&typeof %s.length==="number"||util.isString(%s)))', ref, ref, ref)("return%j", invalid12(field2, "buffer"));
+                                        gen('if(!(%s&&typeof %s.length==="number"||util.isString(%s)))', ref, ref, ref)("return%j", invalid12(field3, "buffer"));
                                         break;
                                 }
                             }
                             return gen;
                         }
-                        function genVerifyKey(gen, field2, ref) {
-                            switch (field2.keyType) {
+                        function genVerifyKey(gen, field3, ref) {
+                            switch (field3.keyType) {
                                 case "int32":
                                 case "uint32":
                                 case "sint32":
                                 case "fixed32":
                                 case "sfixed32":
-                                    gen("if(!util.key32Re.test(%s))", ref)("return%j", invalid12(field2, "integer key"));
+                                    gen("if(!util.key32Re.test(%s))", ref)("return%j", invalid12(field3, "integer key"));
                                     break;
                                 case "int64":
                                 case "uint64":
                                 case "sint64":
                                 case "fixed64":
                                 case "sfixed64":
-                                    gen("if(!util.key64Re.test(%s))", ref)("return%j", invalid12(field2, "integer|Long key"));
+                                    gen("if(!util.key64Re.test(%s))", ref)("return%j", invalid12(field3, "integer|Long key"));
                                     break;
                                 case "bool":
-                                    gen("if(!util.key2Re.test(%s))", ref)("return%j", invalid12(field2, "boolean key"));
+                                    gen("if(!util.key2Re.test(%s))", ref)("return%j", invalid12(field3, "boolean key"));
                                     break;
                             }
                             return gen;
@@ -9539,29 +9577,29 @@ var require_protobuf = __commonJS({
                                 gen("var p={}");
                             for (var i = 0; i <
                                 mtype.fieldsArray.length; ++i) {
-                                var field2 = mtype._fieldsArray[i].resolve(), ref = "m" + util.safeProp(field2.name);
-                                if (field2.optional)
-                                    gen("if(%s!=null&&m.hasOwnProperty(%j)){", ref, field2.name);
-                                if (field2.map) {
-                                    gen("if(!util.isObject(%s))", ref)("return%j", invalid12(field2, "object"))("var k=Object.keys(%s)", ref)("for(var i=0;i<k.length;++i){");
-                                    genVerifyKey(gen, field2, "k[i]");
-                                    genVerifyValue(gen, field2, i, ref + "[k[i]]")("}");
+                                var field3 = mtype._fieldsArray[i].resolve(), ref = "m" + util.safeProp(field3.name);
+                                if (field3.optional)
+                                    gen("if(%s!=null&&m.hasOwnProperty(%j)){", ref, field3.name);
+                                if (field3.map) {
+                                    gen("if(!util.isObject(%s))", ref)("return%j", invalid12(field3, "object"))("var k=Object.keys(%s)", ref)("for(var i=0;i<k.length;++i){");
+                                    genVerifyKey(gen, field3, "k[i]");
+                                    genVerifyValue(gen, field3, i, ref + "[k[i]]")("}");
                                 }
-                                else if (field2.repeated) {
-                                    gen("if(!Array.isArray(%s))", ref)("return%j", invalid12(field2, "array"))("for(var i=0;i<%s.length;++i){", ref);
-                                    genVerifyValue(gen, field2, i, ref + "[i]")("}");
+                                else if (field3.repeated) {
+                                    gen("if(!Array.isArray(%s))", ref)("return%j", invalid12(field3, "array"))("for(var i=0;i<%s.length;++i){", ref);
+                                    genVerifyValue(gen, field3, i, ref + "[i]")("}");
                                 }
                                 else {
-                                    if (field2.partOf) {
-                                        var oneofProp = util.safeProp(field2.partOf.name);
-                                        if (seenFirstField[field2.partOf.name] === 1)
-                                            gen("if(p%s===1)", oneofProp)("return%j", field2.partOf.name + ": multiple values");
-                                        seenFirstField[field2.partOf.name] = 1;
+                                    if (field3.partOf) {
+                                        var oneofProp = util.safeProp(field3.partOf.name);
+                                        if (seenFirstField[field3.partOf.name] === 1)
+                                            gen("if(p%s===1)", oneofProp)("return%j", field3.partOf.name + ": multiple values");
+                                        seenFirstField[field3.partOf.name] = 1;
                                         gen("p%s=1", oneofProp);
                                     }
-                                    genVerifyValue(gen, field2, i, ref);
+                                    genVerifyValue(gen, field3, i, ref);
                                 }
-                                if (field2.optional)
+                                if (field3.optional)
                                     gen("}");
                             }
                             return gen("return null");
@@ -10421,7 +10459,7 @@ var require_umd = __commonJS({
             };
             LongPrototype.gte = LongPrototype.greaterThanOrEqual;
             LongPrototype.ge = LongPrototype.greaterThanOrEqual;
-            LongPrototype.compare = function compare(other) {
+            LongPrototype.compare = function compare2(other) {
                 if (!isLong(other))
                     other = fromValue(other);
                 if (this.eq(other))
@@ -10822,45 +10860,45 @@ function prepare(type, value) {
         return value;
     const out = {};
     for (const [key, v] of Object.entries(value)) {
-        const field2 = type.fields[key];
-        if (!field2)
+        const field3 = type.fields[key];
+        if (!field3)
             throw new Error(`NERONET_WIRE_UNKNOWN_FIELD: ${type.name}.${key}`);
         if (v == null)
             continue;
-        if (!field2.repeated && !field2.partOf && !(field2.resolvedType instanceof import_protobuf.default.Type) && isZero(v))
+        if (!field3.repeated && !field3.partOf && !(field3.resolvedType instanceof import_protobuf.default.Type) && isZero(v))
             continue;
         const conv = (x) => {
-            if (field2.resolvedType instanceof import_protobuf.default.Type)
-                return prepare(field2.resolvedType, x);
-            checkRange(type, key, field2.type, x);
-            if (LONG_TYPES.has(field2.type))
+            if (field3.resolvedType instanceof import_protobuf.default.Type)
+                return prepare(field3.resolvedType, x);
+            checkRange(type, key, field3.type, x);
+            if (LONG_TYPES.has(field3.type))
                 return typeof x === "bigint" ? x.toString() : x;
             return x;
         };
-        out[key] = field2.repeated ? v.map(conv) : conv(v);
+        out[key] = field3.repeated ? v.map(conv) : conv(v);
     }
     return out;
 }
 function finish(type, obj2) {
     for (const [key, v] of Object.entries(obj2)) {
-        const field2 = type.fields[key];
-        if (!field2)
+        const field3 = type.fields[key];
+        if (!field3)
             continue;
         const conv = (x) => {
-            if (field2.resolvedType instanceof import_protobuf.default.Type)
-                return finish(field2.resolvedType, x);
-            if (LONG_TYPES.has(field2.type))
+            if (field3.resolvedType instanceof import_protobuf.default.Type)
+                return finish(field3.resolvedType, x);
+            if (LONG_TYPES.has(field3.type))
                 return BigInt(x);
             return x;
         };
-        obj2[key] = field2.repeated ? v.map(conv) : conv(v);
+        obj2[key] = field3.repeated ? v.map(conv) : conv(v);
     }
     return obj2;
 }
-function expectedWire(field2) {
-    if (field2.resolvedType instanceof import_protobuf.default.Type || field2.type === "string" || field2.type === "bytes")
+function expectedWire(field3) {
+    if (field3.resolvedType instanceof import_protobuf.default.Type || field3.type === "string" || field3.type === "bytes")
         return 2;
-    return WIRE[field2.type] ?? 0;
+    return WIRE[field3.type] ?? 0;
 }
 function sanitize(type, bytes, stats) {
     const reader = import_protobuf.default.Reader.create(bytes);
@@ -10870,28 +10908,28 @@ function sanitize(type, bytes, stats) {
         const start2 = reader.pos;
         const tag = reader.uint32();
         const number = tag >>> 3, wire = tag & 7;
-        const field2 = type.fieldsById[number];
+        const field3 = type.fieldsById[number];
         const valueStart = reader.pos;
         reader.skipType(wire);
         const end = reader.pos;
-        if (!field2) {
+        if (!field3) {
             chunks.push(bytes.subarray(start2, end));
             continue;
         }
-        const expected = expectedWire(field2);
-        const packedOk = field2.repeated && expected !== 2 && wire === 2;
+        const expected = expectedWire(field3);
+        const packedOk = field3.repeated && expected !== 2 && wire === 2;
         if (wire !== expected && !packedOk) {
             stats.dropped++;
             changed = true;
             continue;
         }
-        if (wire === 2 && field2.resolvedType instanceof import_protobuf.default.Type) {
+        if (wire === 2 && field3.resolvedType instanceof import_protobuf.default.Type) {
             const inner = import_protobuf.default.Reader.create(bytes.subarray(valueStart, end));
             const len = inner.uint32();
             const payload = bytes.subarray(valueStart + inner.pos, valueStart + inner.pos + len);
             let cleaned;
             try {
-                cleaned = sanitize(field2.resolvedType, payload, stats);
+                cleaned = sanitize(field3.resolvedType, payload, stats);
             }
             catch {
                 stats.dropped++;
@@ -11223,14 +11261,14 @@ function qqMediaUrl(url) {
         return "";
     }
 }
-function legacyImageUrl(path67) {
-    if (!path67)
+function legacyImageUrl(path68) {
+    if (!path68)
         return "";
-    if (/^https?:\/\//i.test(path67))
-        return qqMediaUrl(path67);
-    if (!path67.startsWith("/"))
+    if (/^https?:\/\//i.test(path68))
+        return qqMediaUrl(path68);
+    if (!path68.startsWith("/"))
         return "";
-    return qqMediaUrl((path67.includes("rkey") || path67.includes("fileid") ? "https://multimedia.nt.qq.com.cn" : "http://gchat.qpic.cn") + path67);
+    return qqMediaUrl((path68.includes("rkey") || path68.includes("fileid") ? "https://multimedia.nt.qq.com.cn" : "http://gchat.qpic.cn") + path68);
 }
 function usableUrl(url) {
     try {
@@ -11268,9 +11306,9 @@ function legacyImage(img, group) {
     if (md52?.length !== 16)
         return null;
     const md5Hex = hexOf(md52).toUpperCase();
-    const path67 = group ? img.origUrl ?? "" : img.origUrl || img.bigUrl || "";
+    const path68 = group ? img.origUrl ?? "" : img.origUrl || img.bigUrl || "";
     const subType = img.pbRes?.subType ?? 0;
-    return { nt: false, file: safeMediaName(img.filePath, md5Hex, ".jpg") || md5Hex, url: legacyImageUrl(path67) || (!path67 ? imageUrlFromMd5(md5Hex) : ""), fileSize: (group ? img.size : img.fileLen) ?? 0, md5Hex, subType, summary: summaryOf(subType, img.pbRes?.summary) };
+    return { nt: false, file: safeMediaName(img.filePath, md5Hex, ".jpg") || md5Hex, url: legacyImageUrl(path68) || (!path68 ? imageUrlFromMd5(md5Hex) : ""), fileSize: (group ? img.size : img.fileLen) ?? 0, md5Hex, subType, summary: summaryOf(subType, img.pbRes?.summary) };
 }
 function safeMediaName(name, md5Hex, fallbackExtension) {
     const n2 = String(name ?? "");
@@ -11509,6 +11547,10 @@ function marketFaceElements(d) {
         { text: { str: name } }
     ];
 }
+function mentionText(seg, mentions) {
+    const qq3 = String(seg.data?.qq ?? "");
+    return qq3 === "all" ? "@全体成员 " : `@${String(seg.data?.name ?? "") || mentions?.get(qq3)?.name || qq3} `;
+}
 function segmentsToElements(segments, resolved2 = {}) {
     const elems = [];
     const hasUserAt = segments.some((s) => s.type === "at" && String(s.data?.qq) !== "all");
@@ -11537,14 +11579,13 @@ function segmentsToElements(segments, resolved2 = {}) {
             case "at": {
                 const qq3 = String(seg.data?.qq ?? "");
                 if (qq3 === "all") {
-                    elems.push({ text: { str: "@全体成员 ", pbReserve: MentionOut.encode({ type: 1, uin: 0, field5: 0, uid: "all" }) } });
+                    elems.push({ text: { str: mentionText(seg), pbReserve: MentionOut.encode({ type: 1, uin: 0, field5: 0, uid: "all" }) } });
                     break;
                 }
                 const m = resolved2.mentions?.get(qq3);
                 if (!m)
                     throw invalid3(`at ${qq3} could not be resolved`);
-                const name = String(seg.data?.name ?? "") || m.name || qq3;
-                elems.push({ text: { str: `@${name} `, pbReserve: MentionOut.encode({ type: 2, uin: Number(m.uin), field5: 0, uid: m.uid }) } });
+                elems.push({ text: { str: mentionText(seg, resolved2.mentions), pbReserve: MentionOut.encode({ type: 2, uin: Number(m.uin), field5: 0, uid: m.uid }) } });
                 break;
             }
             case "reply": {
@@ -11927,8 +11968,10 @@ var init_forward = __esm({
                     views.push({ userUin: String(node.userUin), nickname: node.nickname, time, msgId: random, msgSeq: sequence, segments, media: media2, scene: "private" });
                 }
                 const reply = await this.transport.send(FORWARD.sendCommand, buildSendRequest({ groupId: target.groupId, selfUid, bodies, inner }));
-                if (reply.error)
-                    throw new ForwardError(`upload failed (${reply.error} ${reply.message ?? ""})`.trim());
+                if (reply.error) {
+                    const said = `${reply.error} ${reply.message ?? ""}`.trim();
+                    throw new ForwardError(`upload failed (${said})${/\b193\b/.test(said) ? "，合并转发的内容超过 QQ 的长度上限，请减少节点或文字，分成几个转发发送" : ""}`);
+                }
                 let resId = "";
                 try {
                     resId = SendResp.decode(reply.body ?? Buffer.alloc(0)).result?.resId ?? "";
@@ -12202,7 +12245,7 @@ var init_forward_nodes = __esm({
     }
 });
 function sendTarget(p2) {
-    const type = p2.message_type ?? (given(p2.group_id) ? "group" : given(p2.user_id) ? "private" : null);
+    const type = orDefault(p2.message_type, null) ?? (given(p2.group_id) ? "group" : given(p2.user_id) ? "private" : null);
     if (type === "group")
         return groupTarget(p2.group_id);
     if (type === "private")
@@ -12350,7 +12393,7 @@ function textCall(action, p2) {
     if (!message2)
         return { refused: forbidden("only literal text is allowed (a string with auto_escape true, or text segments)") };
     if (action === "send_msg") {
-        const kind = p2.message_type ?? (p2.group_id !== void 0 ? "group" : "private");
+        const kind = orDefault(p2.message_type, p2.group_id !== void 0 ? "group" : "private");
         if (kind === "private" && p2.group_id !== void 0)
             return { refused: forbidden("private send needs only user_id") };
         if (kind === "group" && p2.user_id !== void 0)
@@ -12442,6 +12485,7 @@ var init_action_acl = __esm({
     "upper/onebot/action-acl.mjs"() {
         init_action_docs();
         init_action_targets();
+        init_params();
         TEXT_ACTIONS = new Set(["send_private_msg", "send_group_msg", "send_msg"]);
         TEXT_FIELDS = { send_private_msg: ["user_id", "message", "auto_escape"], send_group_msg: ["group_id", "message", "auto_escape"], send_msg: ["message_type", "user_id", "group_id", "message", "auto_escape"] };
         LIMIT_KEYS = new Set(["params", "userIds", "groupIds", "textOnly"]);
@@ -12455,7 +12499,8 @@ var init_action_acl = __esm({
     }
 });
 import net3 from "node:net";
-import path15 from "node:path";
+import path16 from "node:path";
+import { isDeepStrictEqual } from "node:util";
 function validBindHost(value) {
     const h = String(value).trim();
     if (!h || h !== value || h.length > 253 || /[\s/?#@]/u.test(h))
@@ -12613,8 +12658,8 @@ function validateOneBotConfig(v) {
     }
 }
 function trimTokens(previous, next) {
-    const tokens = (c) => Object.keys(ADAPTER_KIND_LABELS).flatMap((kind) => c?.networks[kind] ?? []).filter((a) => a?.accessToken);
-    const saved = new Set(tokens(previous).map((a) => a.accessToken));
+    const tokens = (c) => Object.keys(ADAPTER_KIND_LABELS).flatMap((kind) => c.networks[kind]).filter((a) => a.accessToken);
+    const saved = new Set(previous.flatMap(tokens).map((a) => a.accessToken));
     for (const a of tokens(next))
         if (!saved.has(a.accessToken))
             a.accessToken = a.accessToken.trim();
@@ -12628,15 +12673,17 @@ function offlineWaitSeconds(config) {
     return w?.enabled === true ? offlineWaitValue(w) : 0;
 }
 function editorMessages(m) {
-    const { backfill: b, offlineWait: w } = isObj3(m) ? m : {};
+    const { backfill: b, offlineWait: w, ...rest } = isObj3(m) ? m : {};
     return {
-        strictSegments: m?.strictSegments === true,
-        ...isObj3(w) ? { offlineWait: { enabled: w.enabled === true, seconds: offlineWaitValue(w) } } : {},
-        ...isObj3(b) ? { backfill: { enabled: b.enabled === true, ...backfillValues(b) } } : {}
+        ...rest,
+        strictSegments: rest.strictSegments === true,
+        ...isObj3(w) ? { offlineWait: { ...w, enabled: w.enabled === true, seconds: offlineWaitValue(w) } } : {},
+        ...isObj3(b) ? { backfill: { ...b, enabled: b.enabled === true, ...backfillValues(b) } } : {}
     };
 }
-function canonicalOneBotConfig(c) {
+function canonicalOneBotConfig(c, own2 = handWritten) {
     const base = (n3) => ({
+        ...own2(n3, "node"),
         name: n3.name,
         ...n3.enabled === false ? { enabled: false } : {},
         ...n3.accessToken ? { accessToken: n3.accessToken } : {},
@@ -12644,22 +12691,25 @@ function canonicalOneBotConfig(c) {
         reportSelfMessage: n3.reportSelfMessage,
         ...n3.actionPolicy !== void 0 ? { actionPolicy: n3.actionPolicy } : {}
     });
-    const n2 = c.networks;
+    const n2 = c.networks, { backfill, offlineWait } = c.messages ?? {};
     return {
+        ...own2(c, "root"),
         mode: "snapshot",
         networks: {
+            ...own2(n2, "networks"),
             httpServers: n2.httpServers.map((s) => ({ ...base(s), host: s.host ?? DEFAULT_HOST, port: s.port, path: s.path ?? "/", enableWebSocket: s.enableWebSocket === true })),
             httpClients: n2.httpClients.map((s) => ({ ...base(s), url: s.url, ...typeof s.timeoutMs === "number" && s.timeoutMs > 0 ? { timeoutMs: s.timeoutMs } : {} })),
             wsServers: n2.wsServers.map((s) => ({ ...base(s), host: s.host ?? DEFAULT_HOST, port: s.port, path: s.path ?? "/", role: s.role ?? "Universal" })),
             wsClients: n2.wsClients.map((s) => ({ ...base(s), url: s.url, role: s.role ?? "Universal", reconnectIntervalMs: Number.isFinite(s.reconnectIntervalMs) ? Math.max(1e3, Math.trunc(s.reconnectIntervalMs)) : 5e3 }))
         },
-        statusCommand: { enabled: c.statusCommand.enabled, swallow: c.statusCommand.swallow, cooldownSeconds: c.statusCommand.cooldownSeconds, trigger: c.statusCommand.trigger },
+        statusCommand: { ...own2(c.statusCommand, "statusCommand"), enabled: c.statusCommand.enabled, swallow: c.statusCommand.swallow, cooldownSeconds: c.statusCommand.cooldownSeconds, trigger: c.statusCommand.trigger },
         messages: {
+            ...own2(c.messages, "messages"),
             strictSegments: c.messages?.strictSegments === true,
-            ...c.messages?.backfill ? { backfill: { enabled: c.messages.backfill.enabled === true, minutes: c.messages.backfill.minutes ?? BACKFILL_DEFAULTS.minutes, perConversation: c.messages.backfill.perConversation ?? BACKFILL_DEFAULTS.perConversation } } : {},
-            ...c.messages?.offlineWait ? { offlineWait: { enabled: c.messages.offlineWait.enabled === true, seconds: c.messages.offlineWait.seconds ?? OFFLINE_WAIT_DEFAULT } } : {}
+            ...backfill ? { backfill: { ...own2(backfill, "backfill"), enabled: backfill.enabled === true, minutes: backfill.minutes ?? BACKFILL_DEFAULTS.minutes, perConversation: backfill.perConversation ?? BACKFILL_DEFAULTS.perConversation } } : {},
+            ...offlineWait ? { offlineWait: { ...own2(offlineWait, "offlineWait"), enabled: offlineWait.enabled === true, seconds: offlineWait.seconds ?? OFFLINE_WAIT_DEFAULT } } : {}
         },
-        notifications: { channelIds: c.notifications?.channelIds ?? [] }
+        notifications: { ...own2(c.notifications, "notifications"), channelIds: c.notifications?.channelIds ?? [] }
     };
 }
 function tokenStrength(token, inputs = []) {
@@ -12714,33 +12764,81 @@ function checkTokenChanges(previous, next, { uin, restoring = false }) {
         });
     }
 }
-function readOneBotConfig(configDir, uin, options) {
-    const file = `onebot_${uin}.json`, r = readConfigFile(path15.join(configDir, file), options);
+function readOneBotFile(configDir, uin, options) {
+    const file = `onebot_${uin}.json`, r = readConfigFile(path16.join(configDir, file), options);
     if (r.state === "unreadable")
         throw unreadableError(file, r);
     if (r.state === "damaged")
         throw Object.assign(new Error(`NERONET_CONFIG_DAMAGED: ${file} is not valid JSON (${r.error})`), { code: "NERONET_CONFIG_DAMAGED" });
-    const raw = r.state === "ok" ? r.value : {};
+    return r.state === "ok" ? r.value : null;
+}
+function editorNode({ enabled, accessToken, ...n2 }) {
+    return { messageFormat: "array", reportSelfMessage: false, ...n2, ...(enabled ?? true) !== true ? { enabled } : {}, ...(accessToken ?? "") !== "" ? { accessToken } : {} };
+}
+function editorConfig({ mode: _mode, ...raw }) {
     const n2 = isObj3(raw.networks) ? raw.networks : {};
     return {
-        networks: Object.fromEntries(Object.keys(ADAPTER_KIND_LABELS).map((k) => [k, Array.isArray(n2[k]) ? n2[k] : []])),
-        statusCommand: { enabled: true, swallow: false, cooldownSeconds: 5, trigger: "#状态", ...isObj3(raw.statusCommand) ? raw.statusCommand : {} },
+        ...raw,
+        networks: { ...n2, ...Object.fromEntries(FIELDS.networks.map((k) => [k, Array.isArray(n2[k]) ? n2[k].filter(isObj3).map((x) => k.endsWith("Servers") ? { ...editorNode(x), host: x.host ?? DEFAULT_HOST } : editorNode(x)) : []])) },
+        statusCommand: { enabled: true, swallow: true, cooldownSeconds: 5, trigger: "#状态", ...isObj3(raw.statusCommand) ? raw.statusCommand : {} },
         messages: editorMessages(raw.messages),
-        notifications: { channelIds: Array.isArray(raw.notifications?.channelIds) ? raw.notifications.channelIds : [] }
+        notifications: { ...isObj3(raw.notifications) ? raw.notifications : {}, channelIds: Array.isArray(raw.notifications?.channelIds) ? raw.notifications.channelIds : [] }
     };
 }
 function setNotificationChannels(configDir, uin, ids) {
-    const file = `onebot_${uin}.json`, r = readConfigFile(path15.join(configDir, file));
-    if (r.state === "unreadable")
-        throw unreadableError(file, r);
-    if (r.state === "damaged")
-        throw Object.assign(new Error(`NERONET_CONFIG_DAMAGED: ${file} is not valid JSON (${r.error})`), { code: "NERONET_CONFIG_DAMAGED" });
-    const raw = r.state === "ok" && isObj3(r.value) ? r.value : {};
+    const raw = readOneBotFile(configDir, uin) ?? {};
     raw.notifications = { ...isObj3(raw.notifications) ? raw.notifications : {}, channelIds: [...new Set(ids)] };
-    writeFileAtomic(path15.join(configDir, file), JSON.stringify(raw, null, 2) + "\n", { mode: 384 });
+    writeOneBotFile(configDir, uin, raw);
 }
-function writeOneBotConfig(configDir, uin, config) {
-    writeFileAtomic(path15.join(configDir, `onebot_${uin}.json`), JSON.stringify(canonicalOneBotConfig(config), null, 2) + "\n", { mode: 384 });
+function keyed(list, keyOf) {
+    const out = {};
+    for (const x of list) {
+        let key = keyOf(x);
+        for (let i = 2; Object.hasOwn(out, key); i++)
+            key = `${keyOf(x)}（${i}）`;
+        out[key] = x;
+    }
+    return out;
+}
+function merge(base, theirs, mine, conflicts, at = []) {
+    if (isDeepStrictEqual(mine, base) || isDeepStrictEqual(mine, theirs))
+        return theirs;
+    if (isDeepStrictEqual(theirs, base))
+        return mine;
+    if (isObj3(theirs) && isObj3(mine) && (base === void 0 || isObj3(base))) {
+        const keys = [...new Set([...Object.keys(mine), ...Object.keys(theirs)])];
+        return Object.fromEntries(keys.map((k) => [k, merge(field(base, k), field(theirs, k), field(mine, k), conflicts, [...at, k])]).filter(([, v]) => v !== void 0));
+    }
+    conflicts.push(at);
+    return mine;
+}
+function saveOneBotConfig(configDir, uin, mine, { base, check = false } = {}) {
+    validateOneBotConfig(mine);
+    const file = readOneBotFile(configDir, uin);
+    const current3 = file && editorConfig(file), opened = isObj3(base) ? editorConfig(base) : null;
+    trimTokens([current3, opened].filter(Boolean), mine);
+    let config = canonicalOneBotConfig(editorConfig(mine)), merged = false;
+    if (current3) {
+        const theirs = canonicalOneBotConfig(current3), before = canonicalOneBotConfig(opened ?? current3, opened ? void 0 : () => ({})), conflicts = [];
+        config = toLists(merge(toEntries(before), toEntries(theirs), toEntries(config), conflicts));
+        if (opened && conflicts.length)
+            throw new ConfigConflictError(conflicts);
+        merged = !!opened && !isDeepStrictEqual(before, theirs);
+        validateOneBotConfig(config);
+        const asWritten = (n2, k) => {
+            const i = theirs.networks[k].findIndex((x) => isDeepStrictEqual(x, n2));
+            return i < 0 ? n2 : file.networks[k].filter(isObj3)[i];
+        };
+        checkTokenChanges(current3, config, { uin });
+        if (!check)
+            writeOneBotFile(configDir, uin, { ...config, networks: eachList(config.networks, (l, k) => l.map((n2) => asWritten(n2, k))) });
+    }
+    else {
+        checkTokenChanges(null, config, { uin });
+        if (!check)
+            writeOneBotFile(configDir, uin, config);
+    }
+    return { config, merged };
 }
 function ownerList(v) {
     const out = [];
@@ -12751,7 +12849,7 @@ function ownerList(v) {
     }
     return out;
 }
-var ConfigValidationError, invalid4, isObj3, TIMER_MAX, ADAPTER_KIND_LABELS, DEFAULT_HOST, BACKFILL_DEFAULTS, OFFLINE_WAIT_DEFAULT, within, backfillValues, offlineWaitValue, loopbackHost, MAX_OWNERS, GlobalSettings;
+var ConfigValidationError, invalid4, isObj3, TIMER_MAX, ADAPTER_KIND_LABELS, DEFAULT_HOST, BACKFILL_DEFAULTS, OFFLINE_WAIT_DEFAULT, within, backfillValues, offlineWaitValue, FIELDS, handWritten, loopbackHost, writeOneBotFile, readOneBotConfig, eachList, toEntries, toLists, field, SECTION_LABELS, conflictLabel, ConfigConflictError, MAX_OWNERS, GlobalSettings;
 var init_onebot_config = __esm({
     "upper/management/onebot-config.mjs"() {
         init_read_config();
@@ -12776,25 +12874,53 @@ var init_onebot_config = __esm({
         within = (v, min, max, fallback) => Number.isInteger(v) && v >= min && v <= max ? v : fallback;
         backfillValues = (b) => ({ minutes: within(b?.minutes, 1, 1440, BACKFILL_DEFAULTS.minutes), perConversation: within(b?.perConversation, 1, 100, BACKFILL_DEFAULTS.perConversation) });
         offlineWaitValue = (w) => within(w?.seconds, 5, 300, OFFLINE_WAIT_DEFAULT);
+        FIELDS = {
+            root: ["mode", "networks", "statusCommand", "messages", "notifications"],
+            networks: Object.keys(ADAPTER_KIND_LABELS),
+            node: ["name", "enabled", "accessToken", "messageFormat", "reportSelfMessage", "actionPolicy", "host", "port", "path", "enableWebSocket", "url", "timeoutMs", "role", "reconnectIntervalMs"],
+            statusCommand: ["enabled", "swallow", "cooldownSeconds", "trigger"],
+            messages: ["strictSegments", "backfill", "offlineWait"],
+            backfill: ["enabled", "minutes", "perConversation"],
+            offlineWait: ["enabled", "seconds"],
+            notifications: ["channelIds"],
+            global: ["rkey", "musicSignUrl", "localFileRoots", "owners"],
+            rkey: ["fallbackServers"]
+        };
+        handWritten = (o, section) => Object.fromEntries(Object.entries(isObj3(o) ? o : {}).filter(([k]) => !FIELDS[section].includes(k)));
         loopbackHost = (h) => {
             const v = String(h ?? "").trim().toLowerCase().replace(/^\[|\]$/g, "").replace(/\.$/, "");
             return v === "localhost" || v.endsWith(".localhost") || v === "::1" || /^(::ffff:)?127\.\d+\.\d+\.\d+$/.test(v);
         };
+        writeOneBotFile = (configDir, uin, config) => writeFileAtomic(path16.join(configDir, `onebot_${uin}.json`), JSON.stringify(config, null, 2) + "\n", { mode: 384 });
+        readOneBotConfig = (configDir, uin, options) => editorConfig(readOneBotFile(configDir, uin, options) ?? {});
+        eachList = (networks, fn) => ({ ...networks, ...Object.fromEntries(FIELDS.networks.map((k) => [k, fn(networks[k], k)])) });
+        toEntries = (c) => ({ ...c, networks: eachList(c.networks, (l) => keyed(l, (n2) => `节点“${n2.name}”`)), notifications: { ...c.notifications, channelIds: keyed(c.notifications.channelIds, (id) => `id ${id}`) } });
+        toLists = (c) => ({ ...c, networks: eachList(c.networks, Object.values), notifications: { ...c.notifications, channelIds: Object.values(c.notifications.channelIds) } });
+        field = (o, k) => isObj3(o) && Object.hasOwn(o, k) ? o[k] : void 0;
+        SECTION_LABELS = { statusCommand: "内置状态指令", strictSegments: "消息片段", offlineWait: "断线时的发送", backfill: "离线消息补推" };
+        conflictLabel = ([section, part, node]) => section === "networks" && node || SECTION_LABELS[section === "messages" ? part : section] || [section, part].filter(Boolean).join(".");
+        ConfigConflictError = class extends Error {
+            constructor(paths) {
+                super(`${[...new Set(paths.map(conflictLabel))].join("、")}在打开本页后已在别处修改，与这里的修改冲突，没有保存。请重新载入后再修改。`);
+                this.name = "ConfigConflictError";
+                this.code = "NERONET_CONFIG_CONFLICT";
+            }
+        };
         MAX_OWNERS = 10;
         GlobalSettings = class _GlobalSettings {
             constructor(configDir) {
-                this.file = path15.join(configDir, "neronet.json");
+                this.file = path16.join(configDir, "neronet.json");
             }
             static normalize(v) {
                 const urls = (a) => [...new Set((Array.isArray(a) ? a : []).map(webAddress).filter(Boolean))];
                 const o = isObj3(v) ? v : {};
-                const remote = (p2) => /^[\\/]{2}/.test(p2) || /^[\\/]{2}/.test(path15.resolve(p2));
+                const remote = (p2) => /^[\\/]{2}/.test(p2) || /^[\\/]{2}/.test(path16.resolve(p2));
                 const roots2 = [];
                 for (const x of Array.isArray(o.localFileRoots) ? o.localFileRoots : []) {
-                    if (typeof x === "string" && x.trim() && path15.isAbsolute(x.trim()) && !remote(x.trim()) && !roots2.includes(x.trim()))
+                    if (typeof x === "string" && x.trim() && path16.isAbsolute(x.trim()) && !remote(x.trim()) && !roots2.includes(x.trim()))
                         roots2.push(x.trim());
                 }
-                return { rkey: { fallbackServers: urls(o.rkey?.fallbackServers) }, musicSignUrl: webAddress(o.musicSignUrl) ?? "", localFileRoots: roots2, owners: ownerList(o.owners) };
+                return { ...handWritten(o, "global"), rkey: { ...handWritten(o.rkey, "rkey"), fallbackServers: urls(o.rkey?.fallbackServers) }, musicSignUrl: webAddress(o.musicSignUrl) ?? "", localFileRoots: roots2, owners: ownerList(o.owners) };
             }
             load() {
                 const read3 = readConfigFile(this.file);
@@ -12814,7 +12940,8 @@ var init_onebot_config = __esm({
                 if (read3.state === "unreadable")
                     throw unreadableError("neronet.json", read3);
                 const cur = _GlobalSettings.normalize(read3.state === "ok" ? read3.value : {});
-                const n2 = _GlobalSettings.normalize({ ...cur, ...isObj3(incoming) ? incoming : {}, rkey: isObj3(incoming?.rkey) ? incoming.rkey : cur.rkey });
+                const n2 = _GlobalSettings.normalize({ ...cur, ...isObj3(incoming) ? incoming : {}, rkey: { ...cur.rkey, ...isObj3(incoming?.rkey) ? incoming.rkey : {} } });
+                keepDamaged(this.file);
                 writeFileAtomic(this.file, JSON.stringify(n2, null, 2), { mode: 384 });
                 return n2;
             }
@@ -12822,7 +12949,7 @@ var init_onebot_config = __esm({
     }
 });
 import fs16 from "node:fs";
-import path16 from "node:path";
+import path17 from "node:path";
 function imageState(bg) {
     const v = isObj4(bg) ? bg : {};
     const version = Math.trunc(T.range(0, Number.MAX_SAFE_INTEGER)(v.imageVersion, 0));
@@ -13028,11 +13155,12 @@ var init_ui_config = __esm({
         layout = (v) => Object.fromEntries(Object.entries(LAYOUT).map(([k, d]) => [k, layoutItems(isObj4(v) ? v[k] : void 0, d)]));
         UiConfig = class {
             constructor(configDir) {
-                this.file = path16.join(configDir, "ui.json");
-                this.image = path16.join(configDir, "ui-assets", "background");
+                this.file = path17.join(configDir, "ui.json");
+                this.image = path17.join(configDir, "ui-assets", "background");
                 this.cached = null;
             }
             write(c) {
+                keepDamaged(this.file);
                 writeFileAtomic(this.file, JSON.stringify(c, null, 2), { mode: 384 });
                 this.cached = c;
             }
@@ -13042,7 +13170,7 @@ var init_ui_config = __esm({
                 const r = readConfigFile(this.file);
                 const parsed = r.state === "ok" ? r.value : null;
                 const n2 = normalizeUiConfig(parsed ?? {});
-                if (r.state === "unreadable")
+                if (r.state === "unreadable" || r.state === "damaged")
                     return n2;
                 if (JSON.stringify(parsed) !== JSON.stringify(n2)) {
                     try {
@@ -13054,8 +13182,16 @@ var init_ui_config = __esm({
                 this.cached = n2;
                 return n2;
             }
+            saved() {
+                if (!this.cached) {
+                    const r = readConfigFile(this.file);
+                    if (r.state === "unreadable")
+                        throw unreadableError("ui.json", r);
+                }
+                return this.load();
+            }
             save(incoming) {
-                const cur = this.load(), v = isObj4(incoming) ? incoming : {};
+                const cur = this.saved(), v = isObj4(incoming) ? incoming : {};
                 const bg = cur.appearance.background;
                 const next = {
                     version: 1,
@@ -13070,20 +13206,20 @@ var init_ui_config = __esm({
                 return { ...this.load().appearance, customCss: "" };
             }
             setBackground(bytes, mime) {
+                const c = this.saved();
                 writeFileAtomic(this.image, bytes, { mode: 384 });
-                const c = this.load();
                 const next = { ...c, appearance: { ...c.appearance, background: { ...c.appearance.background, type: "image", hasImage: true, imageMime: mime, imageVersion: c.appearance.background.imageVersion + 1 } } };
                 this.write(next);
                 return next;
             }
             clearBackground() {
+                const c = this.saved(), bg = c.appearance.background;
+                const next = { ...c, appearance: { ...c.appearance, background: { ...bg, type: bg.type === "image" ? "none" : bg.type, hasImage: false, imageMime: "" } } };
                 try {
                     fs16.rmSync(this.image, { force: true });
                 }
                 catch {
                 }
-                const c = this.load(), bg = c.appearance.background;
-                const next = { ...c, appearance: { ...c.appearance, background: { ...bg, type: bg.type === "image" ? "none" : bg.type, hasImage: false, imageMime: "" } } };
                 this.write(next);
                 return next;
             }
@@ -13103,10 +13239,10 @@ var init_ui_config = __esm({
 });
 import fs17 from "node:fs";
 import os3 from "node:os";
-import path17 from "node:path";
+import path18 from "node:path";
 import tls from "node:tls";
 function tlsPair(configDir) {
-    const cert = path17.join(configDir, "cert.pem"), key = path17.join(configDir, "key.pem");
+    const cert = path18.join(configDir, "cert.pem"), key = path18.join(configDir, "key.pem");
     if (!fs17.existsSync(cert) || !fs17.existsSync(key))
         return { ok: false, reason: "cert.pem or key.pem missing in config dir" };
     try {
@@ -13139,23 +13275,24 @@ function registerConfigRoutes(router, app, { log, listeningPort }) {
             return ctx.reply(400, { success: false, message: "账号格式不正确" });
         let body;
         try {
-            body = await ctx.json();
+            body = await ctx.json(2 * 1024 * 1024);
         }
         catch (e) {
             if (e.status === 413)
                 throw e;
             return ctx.reply(400, { success: false, saved: false, applied: false, message: "请求格式错误" });
         }
+        const { config: mine, base } = body?.config && !body.networks ? body : { config: body };
+        const check = ctx.query("check") === "1";
+        let saved;
         try {
-            validateOneBotConfig(body);
-            const previous = fs17.existsSync(path17.join(configDir, `onebot_${uin}.json`)) ? readOneBotConfig(configDir, uin) : null;
-            trimTokens(previous, body);
-            checkTokenChanges(previous, body, { uin });
-            if (ctx.query("check") === "1")
+            saved = saveOneBotConfig(configDir, uin, mine, { base, check });
+            if (check)
                 return ctx.reply(200, { success: true, checked: true, saved: false });
-            writeOneBotConfig(configDir, uin, body);
         }
         catch (e) {
+            if (e instanceof ConfigConflictError)
+                return ctx.reply(409, { success: false, saved: false, applied: false, code: e.code, message: e.message });
             if (e instanceof ConfigValidationError) {
                 log.warn("reject invalid config for uin=%s: %s", uin, e.message);
                 return ctx.reply(400, { success: false, saved: false, applied: false, message: e.message });
@@ -13166,17 +13303,17 @@ function registerConfigRoutes(router, app, { log, listeningPort }) {
             return ctx.reply(500, { success: false, saved: false, applied: false, message: "配置保存失败，请检查服务器日志" });
         }
         try {
-            const r = await app.onebot.apply(uin, body);
-            const message2 = !r.online ? "配置保存成功，当前会话未在线，将在下次连接时生效。" : r.applied ? "配置保存成功，已应用。只有改动的节点重新启动，其他节点的连接不受影响。" : "配置已保存，但部分节点无法监听；改动过的节点已恢复原来的设置，请查看错误详情。";
+            const r = await app.onebot.apply(uin, saved.config);
+            const message2 = (saved.merged ? "已保留别处刚做的修改。" : "") + (!r.online ? "配置保存成功，当前会话未在线，将在下次连接时生效。" : r.applied ? "配置保存成功，已应用。只有改动的节点重新启动，其他节点的连接不受影响。" : "配置已保存，但部分节点无法监听；改动过的节点已恢复原来的设置，请查看错误详情。");
             log.info("Updated OneBot config for UIN=%s saved=true online=%s applied=%s failures=%d", uin, r.online, r.applied, r.errors.length);
-            ctx.reply(200, { success: true, saved: true, applied: r.applied, online: r.online, errors: r.errors, adapters: r.adapters, config: body, reloaded: r.online && r.applied, message: message2 });
+            ctx.reply(200, { success: true, saved: true, applied: r.applied, online: r.online, errors: r.errors, adapters: r.adapters, config: saved.config, reloaded: r.online && r.applied, message: message2 });
         }
         catch (e) {
             log.error("config saved but apply crashed for uin=%s: %s", uin, e.message);
-            ctx.reply(200, { success: true, saved: true, applied: false, online: true, reloaded: false, errors: [{ name: "network-manager", phase: "reload", message: e.message, at: Date.now() }], config: body, message: "配置已保存，但热重载失败，请检查服务器日志。" });
+            ctx.reply(200, { success: true, saved: true, applied: false, online: true, reloaded: false, errors: [{ name: "network-manager", phase: "reload", message: e.message, at: Date.now() }], config: saved.config, message: "配置已保存，但热重载失败，请检查服务器日志。" });
         }
     });
-    router.get("/api/global-config", (ctx) => ctx.reply(200, { config: globals.load() }));
+    router.get("/api/global-config", (ctx) => ctx.reply(200, { config: globals.load(), problem: configProblem(globals.file) }));
     router.post("/api/global-config", async (ctx) => {
         const body = await ctx.json(512 * 1024);
         try {
@@ -13188,12 +13325,13 @@ function registerConfigRoutes(router, app, { log, listeningPort }) {
             if (e instanceof ConfigValidationError)
                 return ctx.reply(400, { success: false, message: e.message });
             if (e?.code === "NERONET_CONFIG_UNREADABLE")
-                return ctx.reply(409, { success: false, code: e.code, message: "neronet.json 暂时无法读取（可能被安全软件或同步软件占用），没有保存。请稍后重试。" });
+                return ctx.reply(409, { success: false, code: e.code, message: busyMessage(globals.file) });
             log.warn("save global config failed: %s", e.message);
             ctx.reply(500, { success: false, message: "保存失败，请检查服务器日志" });
         }
     });
-    router.get("/api/ui", (ctx) => ctx.reply(200, { config: ui.load() }));
+    const uiRefused = (ctx, e, status, message2) => e?.code === "NERONET_CONFIG_UNREADABLE" ? ctx.reply(409, { success: false, code: e.code, message: busyMessage(ui.file) }) : ctx.reply(status, { success: false, message: message2 });
+    router.get("/api/ui", (ctx) => ctx.reply(200, { config: ui.load(), problem: configProblem(ui.file) }));
     router.get("/api/ui/public", (ctx) => ctx.reply(200, { appearance: ui.publicAppearance() }));
     router.post("/api/ui", async (ctx) => {
         const body = await ctx.json(256 * 1024);
@@ -13202,7 +13340,7 @@ function registerConfigRoutes(router, app, { log, listeningPort }) {
         }
         catch (e) {
             log.warn("save ui.json failed: %s", e.message);
-            ctx.reply(400, { success: false, message: "保存失败，请检查服务器日志" });
+            uiRefused(ctx, e, 400, "保存失败，请检查服务器日志");
         }
     });
     router.post("/api/ui/background", async (ctx) => {
@@ -13228,7 +13366,7 @@ function registerConfigRoutes(router, app, { log, listeningPort }) {
         }
         catch (e) {
             log.warn("write background image failed: %s", e.message);
-            ctx.reply(500, { success: false, message: "保存图片失败，请检查服务器日志" });
+            uiRefused(ctx, e, 500, "保存图片失败，请检查服务器日志");
         }
     });
     router.delete("/api/ui/background", (ctx) => {
@@ -13237,7 +13375,7 @@ function registerConfigRoutes(router, app, { log, listeningPort }) {
         }
         catch (e) {
             log.warn("clear background image failed: %s", e.message);
-            ctx.reply(500, { success: false, message: "删除图片失败" });
+            uiRefused(ctx, e, 500, "删除图片失败");
         }
     });
     router.get("/ui-asset/background", (ctx) => {
@@ -13251,8 +13389,8 @@ function registerConfigRoutes(router, app, { log, listeningPort }) {
         const found = ["127.0.0.1", ...Object.values(os3.networkInterfaces()).flat().filter((a) => a && a.family === "IPv4" && !a.internal).map((a) => a.address)];
         return [...new Set(found)].filter((h) => !app.permittedHost || app.permittedHost(h));
     };
-    const hasCert = () => fs17.existsSync(path17.join(configDir, "cert.pem")) && fs17.existsSync(path17.join(configDir, "key.pem"));
-    router.get("/api/system/settings", (ctx) => ctx.reply(200, { settings: view(app.runtime.saved()), addressChoices: addressChoices(), hasCert: hasCert(), envOverrides: app.runtime.overrideKeys(), listeningPort: listeningPort(), restartRequiredToApply: true }));
+    const hasCert = () => fs17.existsSync(path18.join(configDir, "cert.pem")) && fs17.existsSync(path18.join(configDir, "key.pem"));
+    router.get("/api/system/settings", (ctx) => ctx.reply(200, { settings: view(app.runtime.saved()), problem: app.runtime.problem(), addressChoices: addressChoices(), hasCert: hasCert(), envOverrides: app.runtime.overrideKeys(), listeningPort: listeningPort(), restartRequiredToApply: true }));
     router.post("/api/system/settings", async (ctx) => {
         const body = await ctx.json();
         if (!body || typeof body !== "object" || Array.isArray(body))
@@ -13304,7 +13442,7 @@ function registerConfigRoutes(router, app, { log, listeningPort }) {
         catch (e) {
             return ctx.reply(400, { success: false, message: `证书或私钥无效，请粘贴完整的 PEM 内容，并确认两者配对${e.code ? `（${e.code}）` : ""}。` });
         }
-        const certFile = path17.join(configDir, "cert.pem"), keyFile = path17.join(configDir, "key.pem");
+        const certFile = path18.join(configDir, "cert.pem"), keyFile = path18.join(configDir, "key.pem");
         const saved = { cert: fs17.existsSync(certFile) ? fs17.readFileSync(certFile) : null, key: fs17.existsSync(keyFile) ? fs17.readFileSync(keyFile) : null };
         try {
             writeFileAtomic(certFile, body.cert.endsWith("\n") ? body.cert : body.cert + "\n");
@@ -13329,8 +13467,8 @@ function registerConfigRoutes(router, app, { log, listeningPort }) {
         if (app.runtime.saved().webuiTls.enabled)
             return ctx.reply(400, { success: false, message: "请先关闭 TLS 再删除证书" });
         try {
-            fs17.rmSync(path17.join(configDir, "cert.pem"), { force: true });
-            fs17.rmSync(path17.join(configDir, "key.pem"), { force: true });
+            fs17.rmSync(path18.join(configDir, "cert.pem"), { force: true });
+            fs17.rmSync(path18.join(configDir, "key.pem"), { force: true });
         }
         catch (e) {
             log.warn("remove cert/key failed: %s", e.message);
@@ -13346,12 +13484,12 @@ var init_routes_config = __esm({
         init_http();
         init_atomic_file();
         init_onebot_config();
+        init_read_config();
         init_ui_config();
         UIN = /^\d{5,10}$/;
     }
 });
-import fs18 from "node:fs";
-import path18 from "node:path";
+import path19 from "node:path";
 import crypto8 from "node:crypto";
 function emailAddress(value) {
     const t = String(value ?? "").trim();
@@ -13542,15 +13680,15 @@ QQ号：{uin}
         isObj5 = (v) => !!v && typeof v === "object" && !Array.isArray(v);
         str = (v, d, max) => typeof v === "string" ? v.slice(0, max) : d;
         ChannelProblem = class extends Error {
-            constructor(field2, message2) {
+            constructor(field3, message2) {
                 super(message2);
                 this.name = "ChannelProblem";
                 this.code = "NERONET_CHANNEL_INVALID";
-                this.field = field2;
+                this.field = field3;
             }
         };
-        problem = (field2, message2) => {
-            throw new ChannelProblem(field2, message2);
+        problem = (field3, message2) => {
+            throw new ChannelProblem(field3, message2);
         };
         CHANNEL_ID = /^[\w.-]{1,64}$/;
         RECIPIENT_SEPARATOR = /[,;\n，；、]+/;
@@ -13561,10 +13699,11 @@ QQ号：{uin}
         normalizeNotifications = (v) => ({ version: 1, debounceSeconds: debounce(isObj5(v) ? v.debounceSeconds : void 0, 30), channels: channels(isObj5(v) ? v.channels : void 0) });
         NotificationStore = class {
             constructor(configDir) {
-                this.file = path18.join(configDir, "notifications.json");
+                this.file = path19.join(configDir, "notifications.json");
                 this.cached = null;
             }
             write(c) {
+                keepDamaged(this.file);
                 writeFileAtomic(this.file, JSON.stringify(c, null, 2), { mode: 384 });
                 this.cached = c;
             }
@@ -13572,15 +13711,8 @@ QQ号：{uin}
                 if (this.cached)
                     return this.cached;
                 const read3 = readConfigFile(this.file);
-                if (read3.state === "unreadable")
+                if (read3.state === "unreadable" || read3.state === "damaged")
                     return normalizeNotifications({});
-                if (read3.state === "damaged") {
-                    try {
-                        fs18.renameSync(this.file, `${this.file}.damaged-${Date.now()}`);
-                    }
-                    catch {
-                    }
-                }
                 const parsed = read3.state === "ok" ? read3.value : null;
                 const n2 = normalizeNotifications(parsed ?? {});
                 if (parsed && JSON.stringify(parsed) !== JSON.stringify(n2)) {
@@ -13607,26 +13739,26 @@ QQ号：{uin}
         };
     }
 });
-import fs19 from "node:fs";
-import path19 from "node:path";
+import fs18 from "node:fs";
+import path20 from "node:path";
 import tls2 from "node:tls";
 import crypto9 from "node:crypto";
 function safePath(configDir, name) {
-    const dir = path19.resolve(configDir);
-    const st = fs19.lstatSync(dir, { throwIfNoEntry: false });
+    const dir = path20.resolve(configDir);
+    const st = fs18.lstatSync(dir, { throwIfNoEntry: false });
     if (st && (!st.isDirectory() || st.isSymbolicLink()))
         throw new UnsafeConfigPath(dir);
     if (!name)
         return dir;
-    const file = path19.resolve(dir, name);
-    if (!file.startsWith(dir + path19.sep))
+    const file = path20.resolve(dir, name);
+    if (!file.startsWith(dir + path20.sep))
         throw new UnsafeConfigPath(name);
-    for (let p2 = path19.dirname(file); p2 !== dir; p2 = path19.dirname(p2)) {
-        const s2 = fs19.lstatSync(p2, { throwIfNoEntry: false });
+    for (let p2 = path20.dirname(file); p2 !== dir; p2 = path20.dirname(p2)) {
+        const s2 = fs18.lstatSync(p2, { throwIfNoEntry: false });
         if (s2 && (!s2.isDirectory() || s2.isSymbolicLink()))
             throw new UnsafeConfigPath(name);
     }
-    const s = fs19.lstatSync(file, { throwIfNoEntry: false });
+    const s = fs18.lstatSync(file, { throwIfNoEntry: false });
     if (s && (!s.isFile() || s.isSymbolicLink()))
         throw new UnsafeConfigPath(name);
     return file;
@@ -13635,55 +13767,59 @@ function exportBackup(configDir, { includeCredentials = false, now: now2 = new D
     safePath(configDir);
     let names = [];
     try {
-        names = fs19.readdirSync(configDir).filter((n2) => PER_UIN.test(n2)).sort();
+        names = fs18.readdirSync(configDir).filter((n2) => PER_UIN.test(n2)).sort();
     }
     catch (e) {
         if (e.code !== "ENOENT")
             throw e;
     }
-    const files = {};
+    const files = {}, skipped = [];
     for (const s of [...FILES2, ...names.map(spec)]) {
         if (s.credential && !includeCredentials)
             continue;
         let buf = readOrNull(configDir, s.name);
+        if (buf && s.name.endsWith(".json") && !validJson(buf)) {
+            skipped.push(s.name);
+            continue;
+        }
         if (buf && s.name === "runtime.json" && !includeCredentials) {
-            try {
-                const o = JSON.parse(buf.toString("utf8"));
-                if (o && typeof o === "object" && "updateSource" in o) {
-                    delete o.updateSource;
-                    buf = Buffer.from(JSON.stringify(o, null, 2));
-                }
-            }
-            catch {
+            const o = parse(buf);
+            if ("updateSource" in o) {
+                delete o.updateSource;
+                buf = Buffer.from(JSON.stringify(o, null, 2));
             }
         }
         if (buf)
             files[s.name] = s.binary ? { encoding: "base64", data: buf.toString("base64") } : { encoding: "utf8", data: buf.toString("utf8") };
     }
-    return { version: 1, app: "neronet", createdAt: now2.toISOString(), files };
+    return { version: 1, app: "neronet", createdAt: now2.toISOString(), files, ...skipped.length ? { skipped } : {} };
 }
-function lossless(name, raw, canonical, at = "$", added = []) {
-    const obj2 = (v) => v && typeof v === "object" && !Array.isArray(v);
-    if (obj2(raw) && obj2(canonical)) {
-        for (const k of Object.keys(raw)) {
-            if (!(k in canonical))
-                throw new Preflight(name, `不支持的字段 ${`${at}.${k}`.slice(2)}`);
-            lossless(name, raw[k], canonical[k], `${at}.${k}`, added);
+function compare(name, raw, canonical, at = "$", out = { added: [], unknown: [] }) {
+    if (isObj6(raw) && isObj6(canonical)) {
+        for (const [k, v] of Object.entries(raw)) {
+            const here = `${at}.${k}`;
+            if (!Object.hasOwn(canonical, k)) {
+                if (!notWritten(v) && !(k === "enabled" && v === true))
+                    out.unknown.push(here.slice(2));
+            }
+            else if (!notWritten(v))
+                compare(name, v, canonical[k], here, out);
         }
         for (const k of Object.keys(canonical))
-            if (!(k in raw))
-                added.push(`${at}.${k}`.slice(2));
-        return added;
+            if (notWritten(raw[k]) && !sameValue(raw[k], canonical[k]))
+                out.added.push(`${at}.${k}`.slice(2));
+        return out;
     }
     if (Array.isArray(raw) && Array.isArray(canonical)) {
-        if (raw.length !== canonical.length)
+        const list = raw.some(isObj6) ? raw : raw.filter((x, i) => !notWritten(x) && raw.findIndex((y) => sameValue(y, x)) === i);
+        if (list.length !== canonical.length)
             throw new Preflight(name, invalidValue(at));
-        raw.forEach((x, i) => lossless(name, x, canonical[i], `${at}[${i}]`, added));
-        return added;
+        list.forEach((x, i) => compare(name, x, canonical[i], `${at}[${i}]`, out));
+        return out;
     }
-    if (JSON.stringify(raw) !== JSON.stringify(canonical))
+    if (!sameValue(raw, canonical))
         throw new Preflight(name, invalidValue(at));
-    return added;
+    return out;
 }
 function prepare2(name, data, opts = {}) {
     const norm = (fn) => {
@@ -13695,7 +13831,7 @@ function prepare2(name, data, opts = {}) {
         catch (e) {
             throw new Preflight(name, e.message);
         }
-        return { data: serialize(c), migrated: lossless(name, raw, c) };
+        return { data: serialize(c), ...compare(name, raw, c) };
     };
     switch (name) {
         case "runtime.json": {
@@ -13707,8 +13843,12 @@ function prepare2(name, data, opts = {}) {
         }
         case "ui.json":
             return norm((v) => normalizeUiConfig(v));
-        case "neronet.json":
-            return norm(GlobalSettings.normalize);
+        case "neronet.json": {
+            const raw = json(name, data), roots2 = Array.isArray(raw.localFileRoots) ? raw.localFileRoots : [];
+            const unusable = roots2.filter((x) => typeof x === "string" && x.trim() && !GlobalSettings.normalize({ localFileRoots: [x] }).localFileRoots.length);
+            const kept = unusable.length ? { ...raw, localFileRoots: roots2.filter((x) => !unusable.includes(x)) } : raw, c = GlobalSettings.normalize(kept);
+            return { data: serialize(c), ...compare(name, kept, c), ...unusable.length ? { note: `neronet.json 的 localFileRoots 中有本机不能使用的文件夹，没有恢复：${unusable.join("、")}。` } : {} };
+        }
         case "notifications.json":
             return norm(normalizeNotifications);
         case "webui.json": {
@@ -13716,39 +13856,54 @@ function prepare2(name, data, opts = {}) {
             try {
                 checkCredentialState(raw);
             }
-            catch {
-                throw new Preflight(name, "管理密码数据无效");
+            catch (e) {
+                const field3 = /\$\.(\w+)|^(\w+) must/.exec(e.message);
+                throw new Preflight(name, `管理密码数据无效${field3 ? `（字段 ${field3[1] ?? field3[2]}）` : ""}`);
             }
-            return { data: serialize(raw), migrated: [] };
+            return { data: serialize(raw) };
         }
         case "cert.pem":
         case "key.pem":
             if (!/-----BEGIN [A-Z ]+-----/.test(data.toString("utf8")))
                 throw new Preflight(name, "不是 PEM 文件");
-            return { data, migrated: [] };
+            return { data };
         case "ui-assets/background":
             if (!sniffImage(data))
                 throw new Preflight(name, "不是 PNG、JPEG 或 WebP 图片");
-            return { data, migrated: [] };
+            return { data };
         default: {
             const raw = json(name, data);
-            if (raw?.mode !== "snapshot")
+            if ((raw?.mode ?? "snapshot") !== "snapshot")
                 throw new Preflight(name, "只能恢复 mode 为 snapshot 的 OneBot 配置");
-            const { mode, ...rest } = raw;
+            if (!isObj6(raw?.networks))
+                throw new Preflight(name, "缺少字段 networks");
+            const config = editorConfig(raw);
             try {
-                validateOneBotConfig(rest);
-                checkTokenChanges(null, rest, { uin: /^onebot_(\d+)\.json$/.exec(name)?.[1] ?? "", restoring: true });
+                validateOneBotConfig(config);
+                checkTokenChanges(null, config, { uin: /^onebot_(\d+)\.json$/.exec(name)?.[1] ?? "", restoring: true });
             }
             catch (e) {
                 throw new Preflight(name, e.message);
             }
-            const c = canonicalOneBotConfig(rest);
-            return { data: Buffer.from(JSON.stringify(c, null, 2) + "\n"), migrated: lossless(name, raw, c) };
+            const c = canonicalOneBotConfig(config);
+            return { data: Buffer.from(JSON.stringify(c, null, 2) + "\n"), ...compare(name, raw, c) };
         }
     }
 }
+function pairProblem(read3) {
+    const cert = read3("cert.pem"), key = read3("key.pem");
+    if (!cert || !key)
+        return "缺少证书或私钥";
+    try {
+        tls2.createSecureContext({ cert, key });
+        return null;
+    }
+    catch (e) {
+        return `证书与私钥无效或不配对${e.code ? `（${e.code}）` : ""}`;
+    }
+}
 function planRestore(configDir, bundle, opts = {}) {
-    const { restoreCredentials = false, tlsEnabledAfter } = opts;
+    const { restoreCredentials = false } = opts;
     const b = bundle;
     if (!b || typeof b !== "object" || Array.isArray(b))
         throw new Preflight(null, "备份内容的格式不正确");
@@ -13758,7 +13913,7 @@ function planRestore(configDir, bundle, opts = {}) {
         throw new Preflight(null, `不支持的备份版本 ${String(b.version)}`);
     if (!b.files || typeof b.files !== "object" || Array.isArray(b.files))
         throw new Preflight(null, "备份中缺少文件列表");
-    const restore = [], skipped = [], migrated = [];
+    const restore = [], skipped = [], migrated = [], ignored = [], notes = [];
     let total = 0;
     for (const [name, entry] of Object.entries(b.files)) {
         const s = spec(name);
@@ -13787,28 +13942,39 @@ function planRestore(configDir, bundle, opts = {}) {
         total += data.length;
         if (total > 32 * 1024 * 1024)
             throw new Preflight(name, "备份内容超过 32 MB");
+        if (SKIP_DAMAGED.includes(name) && !validJson(data)) {
+            skipped.push(name);
+            notes.push(`${name} 没有恢复：备份里的这个文件格式有错误，保留本机现有的设置。`);
+            continue;
+        }
         const p2 = prepare2(name, data, opts);
+        if (p2.note)
+            notes.push(p2.note);
         restore.push({ name, data: p2.data, mode: s.credential ? 384 : 420 });
-        if (p2.migrated.length)
-            migrated.push({ name, fields: [...p2.migrated].sort() });
+        if (p2.added?.length)
+            migrated.push({ name, fields: p2.added.sort() });
+        if (p2.unknown?.length)
+            ignored.push({ name, fields: p2.unknown.sort() });
     }
-    const find = (n2) => restore.find((f) => f.name === n2)?.data ?? readOrNull(configDir, n2);
-    const runtimeAfter = restore.find((f) => f.name === "runtime.json") ? JSON.parse(find("runtime.json").toString()) : null;
-    const tlsOn = tlsEnabledAfter ?? runtimeAfter?.webuiTls?.enabled;
-    if (tlsOn || restore.some((f) => f.name === "cert.pem" || f.name === "key.pem")) {
-        const cert = find("cert.pem"), key = find("key.pem");
-        if (tlsOn && (!cert || !key))
-            throw new Preflight("cert.pem", "已启用 HTTPS，但缺少证书或私钥");
-        if (cert && key) {
-            try {
-                tls2.createSecureContext({ cert, key });
-            }
-            catch (e) {
-                throw new Preflight("cert.pem", `证书与私钥无效或不配对${e.code ? `（${e.code}）` : ""}`);
-            }
+    const from = (n2) => restore.find((f) => f.name === n2);
+    const problem2 = pairProblem((n2) => from(n2)?.data ?? readOrNull(configDir, n2));
+    if (problem2 && from("cert.pem") && from("key.pem"))
+        throw new Preflight("cert.pem", problem2);
+    if (problem2) {
+        const keyLeftOut = skipped.includes("key.pem");
+        for (const n2 of pairProblem((n3) => readOrNull(configDir, n3)) ? [] : ["cert.pem", "key.pem"].filter(from)) {
+            restore.splice(restore.indexOf(from(n2)), 1);
+            skipped.push(n2);
+            notes.push(`${n2} 没有恢复：${keyLeftOut ? "没有勾选「同时恢复凭据」，备份里的私钥没有恢复" : `备份里没有与它配对的${n2 === "cert.pem" ? "私钥" : "证书"}`}，保留本机现有的证书和私钥。`);
+        }
+        const file = from("runtime.json"), runtime = file && parse(file.data);
+        if (runtime?.webuiTls.enabled) {
+            const here = readConfigFile(path20.join(configDir, "runtime.json")).value?.webuiTls?.enabled === true;
+            file.data = serialize({ ...runtime, webuiTls: { enabled: here } });
+            notes.push(`HTTPS 设置没有恢复：${keyLeftOut ? "备份里有私钥，但没有勾选「同时恢复凭据」" : "备份里没有可用的证书和私钥（不含凭据的备份不包含私钥）"}。本机的 HTTPS 保持${here ? "开启" : "关闭"}${here ? "" : "；需要时在「服务与 TLS」上传证书后开启"}。`);
         }
     }
-    return { restore, skipped, migrated };
+    return { restore, skipped, migrated, ignored, notes };
 }
 function restoreBackup(configDir, bundle, opts = {}) {
     const transactionId = opts.transactionId ?? crypto9.randomUUID();
@@ -13822,33 +13988,34 @@ function restoreBackup(configDir, bundle, opts = {}) {
     catch (e) {
         throw new RestoreError({ phase: "preflight", transactionId, message: `restore preflight failed: ${e.message}`, cause: e, failedFiles: e.file ? [e.file] : [] });
     }
+    const { restore: _files, ...reported } = plan;
     if (!plan.restore.length)
-        return { transactionId, restored: [], skipped: plan.skipped, migrated: plan.migrated, restartRequiredToApply: false };
-    const tx = path19.join(configDir, `.restore-transaction-${transactionId}`), snap = path19.join(tx, "snapshot"), staged = path19.join(tx, "staged");
+        return { transactionId, restored: [], ...reported, restartRequiredToApply: false };
+    const tx = path20.join(configDir, `.restore-transaction-${transactionId}`), snap = path20.join(tx, "snapshot"), staged = path20.join(tx, "staged");
     const existed = new Map(), committed = [];
     let phase = "snapshot", active;
     try {
-        fs19.mkdirSync(tx, { recursive: true, mode: 448 });
+        fs18.mkdirSync(tx, { recursive: true, mode: 448 });
         for (const f of plan.restore) {
             active = f.name;
             const cur = readOrNull(configDir, f.name);
             existed.set(f.name, cur !== null);
             if (cur !== null)
-                writeFileAtomic(path19.join(snap, f.name), cur, { mode: 384 });
+                writeFileAtomic(path20.join(snap, f.name), cur, { mode: 384 });
         }
-        fs19.mkdirSync(tx, { recursive: true });
-        writeFileAtomic(path19.join(tx, "plan.json"), JSON.stringify({ files: plan.restore.map((f) => ({ name: f.name, existed: existed.get(f.name) })) }), { mode: 384 });
+        fs18.mkdirSync(tx, { recursive: true });
+        writeFileAtomic(path20.join(tx, "plan.json"), JSON.stringify({ files: plan.restore.map((f) => ({ name: f.name, existed: existed.get(f.name) })) }), { mode: 384 });
         phase = "stage";
         for (const f of plan.restore) {
             active = f.name;
-            writeFileAtomic(path19.join(staged, f.name), f.data, { mode: f.mode });
+            writeFileAtomic(path20.join(staged, f.name), f.data, { mode: f.mode });
         }
         phase = "commit";
         for (const f of plan.restore) {
             active = f.name;
             const target = safePath(configDir, f.name);
-            fs19.mkdirSync(path19.dirname(target), { recursive: true });
-            (opts.renameImpl ?? fs19.renameSync)(path19.join(staged, f.name), target);
+            fs18.mkdirSync(path20.dirname(target), { recursive: true });
+            (opts.renameImpl ?? fs18.renameSync)(path20.join(staged, f.name), target);
             committed.push(f.name);
         }
     }
@@ -13857,11 +14024,11 @@ function restoreBackup(configDir, bundle, opts = {}) {
         const failedFiles = [active].filter(Boolean);
         for (const name of committed.reverse()) {
             try {
-                const target = path19.join(configDir, name);
+                const target = path20.join(configDir, name);
                 if (existed.get(name))
-                    putBack(path19.join(snap, name), target);
+                    putBack(path20.join(snap, name), target);
                 else
-                    fs19.rmSync(target, { force: true });
+                    fs18.rmSync(target, { force: true });
             }
             catch {
                 rollbackSucceeded = false;
@@ -13878,46 +14045,46 @@ function restoreBackup(configDir, bundle, opts = {}) {
         throw new RestoreError({ phase, transactionId, message: `restore ${phase} failed: ${e.message}`, cause: e, rollbackSucceeded: committed.length || phase === "commit" ? rollbackSucceeded : void 0, snapshotDir: rollbackSucceeded ? void 0 : snap, failedFiles });
     }
     try {
-        fs19.writeFileSync(path19.join(tx, "committed"), "");
-        removeTree(path19.join(tx, "plan.json"));
+        fs18.writeFileSync(path20.join(tx, "committed"), "");
+        removeTree(path20.join(tx, "plan.json"));
         removeTree(tx);
     }
     catch (e) {
         throw new RestoreError({ phase: "cleanup", transactionId, message: "restore cleanup failed", committed: true, snapshotDir: tx, cause: e, failedFiles: [] });
     }
-    return { transactionId, restored: plan.restore.map((f) => f.name), skipped: plan.skipped, migrated: plan.migrated, restartRequiredToApply: true };
+    return { transactionId, restored: plan.restore.map((f) => f.name), ...reported, restartRequiredToApply: true };
 }
 function recoverInterruptedRestores(configDir) {
     const out = { rolledBack: [], removed: [], failed: [] };
     let names = [];
     try {
-        names = fs19.readdirSync(configDir).filter((n2) => n2.startsWith(".restore-transaction-"));
+        names = fs18.readdirSync(configDir).filter((n2) => n2.startsWith(".restore-transaction-"));
     }
     catch {
         return out;
     }
     for (const name of names) {
-        const tx = path19.join(configDir, name), id = name.slice(".restore-transaction-".length);
+        const tx = path20.join(configDir, name), id = name.slice(".restore-transaction-".length);
         try {
             let plan = null;
             try {
-                plan = JSON.parse(fs19.readFileSync(path19.join(tx, "plan.json"), "utf8"));
+                plan = JSON.parse(fs18.readFileSync(path20.join(tx, "plan.json"), "utf8"));
             }
             catch {
             }
-            if (plan && !fs19.existsSync(path19.join(tx, "committed"))) {
+            if (plan && !fs18.existsSync(path20.join(tx, "committed"))) {
                 for (const f of plan.files ?? []) {
-                    const target = safePath(configDir, f.name), saved = path19.join(tx, "snapshot", f.name);
+                    const target = safePath(configDir, f.name), saved = path20.join(tx, "snapshot", f.name);
                     if (f.existed) {
-                        if (fs19.existsSync(saved))
+                        if (fs18.existsSync(saved))
                             putBack(saved, target);
                     }
                     else
-                        fs19.rmSync(target, { force: true });
+                        fs18.rmSync(target, { force: true });
                 }
                 out.rolledBack.push(id);
             }
-            else if (!plan && hasFiles(path19.join(tx, "staged"))) {
+            else if (!plan && hasFiles(path20.join(tx, "staged"))) {
                 out.failed.push(id);
                 continue;
             }
@@ -13955,12 +14122,14 @@ function describeRestoreFailure(e) {
             failedFiles: e.failedFiles
         } };
 }
-var FILES2, PER_UIN, spec, UnsafeConfigPath, readOrNull, RestoreError, Preflight, invalidValue, json, serialize, putBack, hasFiles;
+var FILES2, PER_UIN, spec, UnsafeConfigPath, readOrNull, isObj6, parse, validJson, RestoreError, Preflight, invalidValue, notWritten, sameValue, json, serialize, SKIP_DAMAGED, putBack, hasFiles;
 var init_backup = __esm({
     "upper/management/backup.mjs"() {
         init_runtime_config();
         init_ui_config();
         init_onebot_config();
+        init_read_config();
+        init_web_address();
         init_credentials();
         init_config();
         init_atomic_file();
@@ -13986,12 +14155,22 @@ var init_backup = __esm({
         readOrNull = (configDir, name) => {
             const f = safePath(configDir, name);
             try {
-                return fs19.readFileSync(f);
+                return fs18.readFileSync(f);
             }
             catch (e) {
                 if (e.code === "ENOENT")
                     return null;
                 throw e;
+            }
+        };
+        isObj6 = (v) => !!v && typeof v === "object" && !Array.isArray(v);
+        parse = (buf) => JSON.parse(buf.toString("utf8").replace(/^\uFEFF/, ""));
+        validJson = (buf) => {
+            try {
+                return isObj6(parse(buf));
+            }
+            catch {
+                return false;
             }
         };
         RestoreError = class extends Error {
@@ -14007,19 +14186,22 @@ var init_backup = __esm({
             }
         };
         invalidValue = (at) => at === "$" ? "内容无效" : `字段 ${at.slice(2)} 的值无效`;
+        notWritten = (v) => v === null || v === void 0 || v === "";
+        sameValue = (raw, c) => JSON.stringify(raw) === JSON.stringify(c) || typeof raw !== "object" && typeof c !== "object" && String(raw).trim() === String(c) || typeof raw === "string" && webAddress(raw) === c;
         json = (name, buf) => {
             try {
-                return JSON.parse(buf.toString("utf8"));
+                return parse(buf);
             }
             catch {
                 throw new Preflight(name, "不是有效的 JSON");
             }
         };
         serialize = (v) => Buffer.from(JSON.stringify(v, null, 2), "utf8");
-        putBack = (saved, target) => writeFileAtomic(target, fs19.readFileSync(saved), { mode: 384 });
+        SKIP_DAMAGED = ["ui.json", "neronet.json", "notifications.json"];
+        putBack = (saved, target) => writeFileAtomic(target, fs18.readFileSync(saved), { mode: 384 });
         hasFiles = (dir) => {
             try {
-                return fs19.readdirSync(dir, { recursive: true, withFileTypes: true }).some((e) => !e.isDirectory());
+                return fs18.readdirSync(dir, { recursive: true, withFileTypes: true }).some((e) => !e.isDirectory());
             }
             catch {
                 return false;
@@ -14092,8 +14274,8 @@ var init_notification_config_view = __esm({
         };
     }
 });
-import fs20 from "node:fs";
-import path20 from "node:path";
+import fs19 from "node:fs";
+import path21 from "node:path";
 function parseCleanup(body) {
     const exact = (keys) => {
         const k = Object.keys(body);
@@ -14132,12 +14314,12 @@ var init_storage = __esm({
     "upper/management/storage.mjs"() {
         sizeOf = (p2) => {
             try {
-                const st = fs20.statSync(p2);
+                const st = fs19.statSync(p2);
                 if (st.isFile())
                     return st.size;
                 if (!st.isDirectory())
                     return 0;
-                return fs20.readdirSync(p2).reduce((s, n2) => s + sizeOf(path20.join(p2, n2)), 0);
+                return fs19.readdirSync(p2).reduce((s, n2) => s + sizeOf(path21.join(p2, n2)), 0);
             }
             catch {
                 return 0;
@@ -14145,10 +14327,10 @@ var init_storage = __esm({
         };
         countFiles = (p2) => {
             try {
-                const st = fs20.statSync(p2);
+                const st = fs19.statSync(p2);
                 if (st.isFile())
                     return 1;
-                return st.isDirectory() ? fs20.readdirSync(p2).reduce((s, n2) => s + countFiles(path20.join(p2, n2)), 0) : 0;
+                return st.isDirectory() ? fs19.readdirSync(p2).reduce((s, n2) => s + countFiles(path21.join(p2, n2)), 0) : 0;
             }
             catch {
                 return 0;
@@ -14179,18 +14361,18 @@ var init_storage = __esm({
                 return [...on];
             }
             paths(uin, category) {
-                const d = path20.join(this.home, "data"), legacy = path20.join(d, uin);
-                const upper = uin === this.boundUin ? ["", "-wal", "-shm"].map((s) => path20.join(d, "upper", `messages.sqlite${s}`)) : [];
+                const d = path21.join(this.home, "data"), legacy = path21.join(d, uin);
+                const upper = uin === this.boundUin ? ["", "-wal", "-shm"].map((s) => path21.join(d, "upper", `messages.sqlite${s}`)) : [];
                 if (category === "messages")
-                    return [...upper, path20.join(legacy, "messages.json")];
+                    return [...upper, path21.join(legacy, "messages.json")];
                 if (category === "media")
-                    return [...uin === this.boundUin ? [path20.join(d, "neronet-images")] : [], path20.join(legacy, "messages.db"), path20.join(legacy, "messages.db-wal"), path20.join(legacy, "messages.db-shm")];
-                return [path20.join(legacy, "reactions.db"), path20.join(legacy, "reactions.db-wal"), path20.join(legacy, "reactions.db-shm")];
+                    return [...uin === this.boundUin ? [path21.join(d, "neronet-images")] : [], path21.join(legacy, "messages.db"), path21.join(legacy, "messages.db-wal"), path21.join(legacy, "messages.db-shm")];
+                return [path21.join(legacy, "reactions.db"), path21.join(legacy, "reactions.db-wal"), path21.join(legacy, "reactions.db-shm")];
             }
             uins() {
                 const set = new Set([this.boundUin, ...this.online().map((a) => String(a.uin))]);
                 try {
-                    for (const n2 of fs20.readdirSync(path20.join(this.home, "data")))
+                    for (const n2 of fs19.readdirSync(path21.join(this.home, "data")))
                         if (UIN2.test(n2))
                             set.add(n2);
                 }
@@ -14204,24 +14386,24 @@ var init_storage = __esm({
                     const [m, me, r] = ["messages", "media", "reactions"].map((c) => this.paths(uin, c).reduce((s, p2) => s + sizeOf(p2), 0));
                     return { uin, ...online.has(uin) ? { nickname: online.get(uin) } : {}, online: online.has(uin), messagesBytes: m, mediaBytes: me, reactionsBytes: r, totalBytes: m + me + r };
                 });
-                const tmp = path20.join(this.home, "data", "upper", "tmp");
+                const tmp = path21.join(this.home, "data", "upper", "tmp");
                 const recent = (() => {
                     let n2 = 0;
                     const walk = (d) => {
                         let es = [];
                         try {
-                            es = fs20.readdirSync(d, { withFileTypes: true });
+                            es = fs19.readdirSync(d, { withFileTypes: true });
                         }
                         catch {
                             return;
                         }
                         for (const e of es) {
-                            const p2 = path20.join(d, e.name);
+                            const p2 = path21.join(d, e.name);
                             if (e.isDirectory())
                                 walk(p2);
                             else {
                                 try {
-                                    if (Date.now() - fs20.statSync(p2).mtimeMs <= 10 * 6e4)
+                                    if (Date.now() - fs19.statSync(p2).mtimeMs <= 10 * 6e4)
                                         n2++;
                                 }
                                 catch {
@@ -14241,16 +14423,16 @@ var init_storage = __esm({
                 let deletedFiles = 0, freedBytes = 0;
                 const failures = [];
                 for (const p2 of paths) {
-                    if (!fs20.existsSync(p2))
+                    if (!fs19.existsSync(p2))
                         continue;
                     const size = sizeOf(p2), files = countFiles(p2);
                     try {
-                        fs20.rmSync(p2, { recursive: true, force: true });
+                        fs19.rmSync(p2, { recursive: true, force: true });
                         deletedFiles += files;
                         freedBytes += size;
                     }
                     catch (e) {
-                        failures.push({ ...uin ? { uin } : {}, file: path20.relative(this.home, p2), message: String(e.code ?? e.message) });
+                        failures.push({ ...uin ? { uin } : {}, file: path21.relative(this.home, p2), message: String(e.code ?? e.message) });
                     }
                 }
                 return { deletedFiles, freedBytes, failures };
@@ -14259,24 +14441,24 @@ var init_storage = __esm({
                 return this.logs.clear();
             }
             clearTemporary({ keepMs = 10 * 6e4, now: now2 = Date.now() } = {}) {
-                const tmp = path20.join(this.home, "data", "upper", "tmp");
+                const tmp = path21.join(this.home, "data", "upper", "tmp");
                 const old = [], young = [];
                 const walk = (dir) => {
                     let entries = [];
                     try {
-                        entries = fs20.readdirSync(dir, { withFileTypes: true });
+                        entries = fs19.readdirSync(dir, { withFileTypes: true });
                     }
                     catch {
                         return;
                     }
                     for (const e of entries) {
-                        const p2 = path20.join(dir, e.name);
+                        const p2 = path21.join(dir, e.name);
                         if (e.isDirectory()) {
                             walk(p2);
                             continue;
                         }
                         try {
-                            (now2 - fs20.statSync(p2).mtimeMs > keepMs ? old : young).push(p2);
+                            (now2 - fs19.statSync(p2).mtimeMs > keepMs ? old : young).push(p2);
                         }
                         catch {
                         }
@@ -14310,7 +14492,7 @@ function registerSystemRoutes(router, app, { log, afterRestore = () => {
 }, confirmOperator, confirmedRecently = () => false }) {
     const { store, manager } = app.notifications ?? {};
     if (store) {
-        router.get("/api/notifications/config", (ctx) => ctx.reply(200, { config: notificationConfigView(store.load()) }));
+        router.get("/api/notifications/config", (ctx) => ctx.reply(200, { config: notificationConfigView(store.load()), problem: configProblem(store.file) }));
         router.post("/api/notifications/config", async (ctx) => {
             const body = await ctx.json(512 * 1024);
             try {
@@ -14322,7 +14504,7 @@ function registerSystemRoutes(router, app, { log, afterRestore = () => {
                 if (e instanceof NotificationConfigConflict)
                     return ctx.reply(409, { success: false, code: e.code, message: e.message });
                 if (e?.code === "NERONET_CONFIG_UNREADABLE")
-                    return ctx.reply(409, { success: false, code: e.code, message: "notifications.json 暂时无法读取（可能被安全软件或同步软件占用），没有保存。请稍后重试。" });
+                    return ctx.reply(409, { success: false, code: e.code, message: busyMessage(store.file) });
                 log.warn("save notifications config failed: %s", e.message);
                 ctx.reply(500, { success: false, message: "保存失败，请检查服务器日志" });
             }
@@ -14355,6 +14537,8 @@ function registerSystemRoutes(router, app, { log, afterRestore = () => {
     const sendExport = (ctx, includeCredentials) => {
         try {
             const bundle = exportBackup(app.configDir, { includeCredentials });
+            if (bundle.skipped)
+                ctx.set("X-NeroNet-Skipped", bundle.skipped.join(", "));
             ctx.set("Content-Disposition", `attachment; filename="neronet-backup-${bundle.createdAt.replace(/[:.]/g, "-")}.json"`);
             ctx.set("Cache-Control", "no-store, max-age=0");
             ctx.set("Pragma", "no-cache");
@@ -14433,7 +14617,7 @@ function registerSystemRoutes(router, app, { log, afterRestore = () => {
         };
         router.get("/api/system/storage", (ctx) => {
             try {
-                ctx.reply(200, { settings: settings(), snapshot: app.storage.snapshot(), lastCleanup });
+                ctx.reply(200, { settings: settings(), problem: app.runtime.problem(), snapshot: app.storage.snapshot(), lastCleanup });
             }
             catch (e) {
                 log.error("read storage snapshot failed: %s", e.message);
@@ -14517,12 +14701,13 @@ var init_routes_system = __esm({
     "upper/management/routes-system.mjs"() {
         init_notification_config_view();
         init_backup();
+        init_read_config();
         init_config();
         init_storage();
     }
 });
-import fs21 from "node:fs";
-import path21 from "node:path";
+import fs20 from "node:fs";
+import path22 from "node:path";
 function resolveActionPolicy(spec2) {
     const actions = new Set(DEFAULT_ACTIONS), profiles = [], extraActionNames = [];
     let extra = 0;
@@ -14561,13 +14746,13 @@ function resolveActionPolicy(spec2) {
     return { actions, profiles, extraActions: extra, extraActionNames };
 }
 function loadActionPolicy(configDir) {
-    const candidates = ["neronet-actions.json"].map((name) => path21.join(configDir, name)).filter((file2) => fs21.existsSync(file2));
+    const candidates = ["neronet-actions.json"].map((name) => path22.join(configDir, name)).filter((file2) => fs20.existsSync(file2));
     if (!candidates.length)
         return { ...resolveActionPolicy(null), file: null, problems: [] };
     const file = candidates[0], problems = [];
     let spec2 = null;
     try {
-        spec2 = JSON.parse(fs21.readFileSync(file, "utf8").replace(/^\uFEFF/, ""));
+        spec2 = JSON.parse(fs20.readFileSync(file, "utf8").replace(/^\uFEFF/, ""));
     }
     catch {
         problems.push("json-invalid");
@@ -14606,7 +14791,7 @@ function loadActionPolicy(configDir) {
                 });
         }
     }
-    return { ...resolveActionPolicy(clean), file: path21.basename(file), problems };
+    return { ...resolveActionPolicy(clean), file: path22.basename(file), problems };
 }
 function describeActionPolicy(policy) {
     if (!policy)
@@ -14648,25 +14833,25 @@ var init_action_policy = __esm({
                 "del_group_album_media"
             ]),
             requests: Object.freeze(["set_friend_add_request", "set_group_add_request", "get_group_system_msg", "delete_friend", "get_doubt_friends_add_request", "set_doubt_friends_add_request", "get_group_ignore_add_request"]),
-            "group-notice": Object.freeze(["_get_group_notice", "_send_group_notice", "_del_group_notice", "set_group_todo", "complete_group_todo", "cancel_group_todo"]),
+            "group-notice": Object.freeze(["_send_group_notice", "_del_group_notice", "set_group_todo", "complete_group_todo", "cancel_group_todo"]),
             "web-credentials": Object.freeze(["get_cookies", "get_csrf_token", "get_credentials"]),
             "qzone-admin": Object.freeze(["set_qzone_ban"])
         });
         RETIRED_PROFILES = Object.freeze(["astrbot", "qqbridge", "qqbridge-stickers", "message-read", "qzone"]);
         MANUAL = new Set(Object.values(CLIENT_PROFILES).flat());
         DEFAULT_ACTIONS = Object.freeze(ACTION_DOCS.map((d) => d.name).filter((name) => !MANUAL.has(name)).sort());
-        ACTION_NAME = /^[a-z][a-z0-9_]{1,63}$/;
+        ACTION_NAME = /^_?[a-z][a-z0-9_]{1,63}$/;
     }
 });
-import fs22 from "node:fs";
-import path22 from "node:path";
+import fs21 from "node:fs";
+import path23 from "node:path";
 import crypto11 from "node:crypto";
 import { Transform } from "node:stream";
 import { pipeline } from "node:stream/promises";
 function registerDebugRoutes(router, app, { shutdown, confirmed = () => false }) {
     const d = app.debug;
     router.get("/api/debug/actions", (ctx) => ctx.reply(200, actionCatalog(d.enabled, d.customDocs ?? [])));
-    const parse = async (ctx) => {
+    const parse2 = async (ctx) => {
         const body = await ctx.jsonOr(void 0);
         if (body === void 0) {
             ctx.reply(400, { status: "failed", message: "请求格式错误" });
@@ -14696,12 +14881,12 @@ function registerDebugRoutes(router, app, { shutdown, confirmed = () => false })
         return { action, params: params ?? {} };
     };
     router.post("/api/debug/invoke", async (ctx) => {
-        const r = await parse(ctx);
+        const r = await parse2(ctx);
         if (r)
             ctx.reply(200, await d.invoke(r.action, r.params));
     });
     router.post("/api/debug/invoke-stream", async (ctx) => {
-        const r = await parse(ctx);
+        const r = await parse2(ctx);
         if (!r)
             return;
         ctx.sse((ch) => {
@@ -14711,31 +14896,31 @@ function registerDebugRoutes(router, app, { shutdown, confirmed = () => false })
     router.post("/api/debug/upload", async (ctx) => {
         const dir = d.uploadDir;
         try {
-            fs22.mkdirSync(dir, { recursive: true });
+            fs21.mkdirSync(dir, { recursive: true });
             const now2 = Date.now();
-            for (const n2 of fs22.readdirSync(dir)) {
-                const f = path22.join(dir, n2);
+            for (const n2 of fs21.readdirSync(dir)) {
+                const f = path23.join(dir, n2);
                 try {
-                    if (now2 - fs22.statSync(f).mtimeMs > 864e5)
-                        fs22.rmSync(f, { force: true, recursive: true });
+                    if (now2 - fs21.statSync(f).mtimeMs > 864e5)
+                        fs21.rmSync(f, { force: true, recursive: true });
                 }
                 catch {
                 }
             }
-            const name = path22.basename(String(ctx.query("filename") ?? "").replace(/\\/g, "/")).replace(/[^\w.-]+/g, "_").replace(/^\.+/, "").slice(0, 120) || "file";
-            const dest = path22.join(dir, `${crypto11.randomBytes(12).toString("hex")}__${name}`);
+            const name = path23.basename(String(ctx.query("filename") ?? "").replace(/\\/g, "/")).replace(/[^\w.-]+/g, "_").replace(/^\.+/, "").slice(0, 120) || "file";
+            const dest = path23.join(dir, `${crypto11.randomBytes(12).toString("hex")}__${name}`);
             let size = 0;
             const limit = new Transform({ transform(chunk2, _enc, done) {
                     size += chunk2.length;
                     done(size > 4 * 1024 ** 3 ? new Error("上传超出大小上限") : null, chunk2);
                 } });
             try {
-                await pipeline(ctx.req, limit, fs22.createWriteStream(dest, { mode: 384 }));
+                await pipeline(ctx.req, limit, fs21.createWriteStream(dest, { mode: 384 }));
                 if (!size)
                     throw new Error("empty body");
             }
             catch (e) {
-                fs22.rmSync(dest, { force: true });
+                fs21.rmSync(dest, { force: true });
                 throw e;
             }
             ctx.reply(200, { status: "ok", path: dest, size });
@@ -14772,20 +14957,20 @@ var init_routes_debug = __esm({
         CREDENTIAL_ACTIONS = new Set(CLIENT_PROFILES["web-credentials"]);
     }
 });
-import fs23 from "node:fs";
-import path23 from "node:path";
+import fs22 from "node:fs";
+import path24 from "node:path";
 function registerActionRoutes(router, app, { log }) {
-    const file = path23.join(app.configDir, FILE);
+    const file = path24.join(app.configDir, FILE);
     const effective = app.actionPolicy.effective;
     const implemented = ACTION_DOCS.map((d) => d.name);
     const candidates = implemented.filter((name) => !DEFAULT_ACTIONS.includes(name)).sort();
     const restartHint = process.platform === "win32" ? "先运行 stop.bat，再运行 start.bat。" : "先运行 ./stop.sh，再运行 ./start.sh；Docker 部署请重启容器。";
     const read3 = () => {
-        if (!fs23.existsSync(file))
+        if (!fs22.existsSync(file))
             return { exists: false, spec: {} };
         let spec2;
         try {
-            spec2 = JSON.parse(fs23.readFileSync(file, "utf8").replace(/^﻿/, ""));
+            spec2 = JSON.parse(fs22.readFileSync(file, "utf8").replace(/^﻿/, ""));
         }
         catch {
             return { error: `${FILE} 不是有效的 JSON` };
@@ -14861,7 +15046,7 @@ var init_routes_actions = __esm({
             "group-dismiss": { title: "解散群", description: "机器人是群主时解散群（set_group_leave 带 is_dismiss），同时允许退群。群被删除，无法恢复。", highRisk: true },
             "group-files": { title: "群文件管理", description: "新建、删除、移动、重命名群文件和文件夹，把临时文件转为永久保存，删除群相册里的照片和视频，包括其他成员上传的。删除后无法恢复。", highRisk: true },
             requests: { title: "好友与申请", description: "同意或拒绝好友申请和加群申请，读取群通知，删除好友。", highRisk: true },
-            "group-notice": { title: "群公告与待办", description: "读取、发布和删除群公告；设置、完成和取消群待办。" },
+            "group-notice": { title: "群公告与待办", description: "发布和删除群公告；设置、完成和取消群待办。" },
             "web-credentials": { title: "网页登录凭据", description: "把账号的网页登录 Cookie 交给客户端，持有者在过期前可以用这个账号操作 QQ 群和 QQ 空间网页。", highRisk: true },
             "qzone-admin": { title: "QQ 空间管理", description: "把其他人加入或移出 QQ 空间黑名单。删除本账号的说说不在这里，默认开放。", highRisk: true }
         });
@@ -14870,8 +15055,8 @@ var init_routes_actions = __esm({
         sameSet = (a, b) => a.length === b.length && a.every((x) => b.includes(x));
     }
 });
-import fs24 from "node:fs";
-import path24 from "node:path";
+import fs23 from "node:fs";
+import path25 from "node:path";
 import crypto12 from "node:crypto";
 var SESSIONS_FILE, digest2, validEntry, SessionStore;
 var init_session_store = __esm({
@@ -14884,7 +15069,7 @@ var init_session_store = __esm({
         SessionStore = class {
             constructor(configDir, { now: now2 = Date.now, epoch: epoch3 = () => "", log = () => {
             } } = {}) {
-                this.file = path24.join(configDir, SESSIONS_FILE);
+                this.file = path25.join(configDir, SESSIONS_FILE);
                 this.now = now2;
                 this.epoch = epoch3;
                 this.log = log;
@@ -14971,7 +15156,7 @@ var init_session_store = __esm({
                 catch {
                     if (ending) {
                         try {
-                            fs24.rmSync(this.file, { force: true });
+                            fs23.rmSync(this.file, { force: true });
                             this.unread = false;
                         }
                         catch (e) {
@@ -15090,9 +15275,9 @@ var init_login_limits = __esm({
 });
 import http2 from "node:http";
 import https from "node:https";
-import fs25 from "node:fs";
+import fs24 from "node:fs";
 import os4 from "node:os";
-import path25 from "node:path";
+import path26 from "node:path";
 import crypto13 from "node:crypto";
 function trustProxy(raw) {
     const v = String(raw ?? "").trim().toLowerCase();
@@ -15109,7 +15294,7 @@ function trustProxy(raw) {
 async function startManagement(app, { port: port3, host, tls: tls4 = null, signal } = {}) {
     const env = app.env ?? process.env;
     const log = app.logger.scope("WebUI");
-    const effective = app.runtime.effective({ warn: (message2) => log.warn(message2) });
+    const effective = app.runtime.prepare({ warn: (message2) => log.warn(message2) });
     host ??= effective.webuiHost;
     port3 ??= effective.webuiPort;
     const trusted = trustProxy(effective.trustProxy);
@@ -15118,7 +15303,8 @@ async function startManagement(app, { port: port3, host, tls: tls4 = null, signa
         log.warn("a configuration restore was cut short; rolled back: %s", recovered.rolledBack.join(", "));
     if (recovered.failed.length)
         log.error("an interrupted configuration restore could not be rolled back: %s (see config/.restore-transaction-*)", recovered.failed.join(", "));
-    let creds = Credentials.load(app.configDir, { env, log: (level, msg) => log[level](msg) });
+    const loadCredentials = () => Credentials.load(app.configDir, { env, log: (level, msg) => log[level](msg), initialPasswordKept: app.bootstrap?.passwordKept?.() === true });
+    let creds = loadCredentials();
     const initial = creds.takeInitialPassword();
     if (initial && app.onInitialPassword)
         app.onInitialPassword(initial);
@@ -15639,7 +15825,7 @@ async function startManagement(app, { port: port3, host, tls: tls4 = null, signa
     const configRoutes = app.onebot ? registerConfigRoutes(router, app, { log, listeningPort: () => boundPort }) : null;
     const afterRestore = (restored) => {
         if (restored.includes("webui.json")) {
-            creds = Credentials.load(app.configDir, { env, log: (level, msg) => log[level](msg) });
+            creds = loadCredentials();
             sessions.clear();
             enrollments.clear();
             const generated = creds.takeInitialPassword();
@@ -15689,11 +15875,11 @@ async function startManagement(app, { port: port3, host, tls: tls4 = null, signa
         return { ok: true };
     };
     app.extraRoutes?.(router, { log, bus, shutdown: shutdown.signal, confirmOperator });
-    const index = path25.join(app.clientRoot, "index.html");
+    const index = path26.join(app.clientRoot, "index.html");
     const documentPage = (ctx) => {
-        if (!fs25.existsSync(index))
+        if (!fs24.existsSync(index))
             return ctx.text(404, "WebUI client bundle not found.");
-        ctx.send(200, fs25.readFileSync(index), { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" });
+        ctx.send(200, fs24.readFileSync(index), { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" });
     };
     router.get("/", documentPage);
     router.get("/index.html", documentPage);
@@ -15702,6 +15888,10 @@ async function startManagement(app, { port: port3, host, tls: tls4 = null, signa
             return ctx.text(404, "not found");
         if (ctx.path !== "/" && ctx.file(app.clientRoot, ctx.path))
             return;
+        if (ctx.path.startsWith("/assets/")) {
+            ctx.set("Cache-Control", "no-store");
+            return ctx.text(404, "not found");
+        }
         documentPage(ctx);
     });
     const handler = (req, res) => {
@@ -16141,7 +16331,7 @@ var init_notification_http = __esm({
         statusToGet = (status, method) => (status === 301 || status === 302) && method === "POST" || status === 303 && method !== "HEAD";
     }
 });
-import fs26 from "node:fs";
+import fs25 from "node:fs";
 function failure(err2) {
     const seen = new Set();
     for (let cur = err2, n2 = 0; cur && n2 < 8 && !seen.has(cur); n2++, cur = cur.cause) {
@@ -16236,7 +16426,7 @@ var init_manager = __esm({
             }
             offlineSent() {
                 try {
-                    const list = JSON.parse(fs26.readFileSync(this.deps.stateFile, "utf8"));
+                    const list = JSON.parse(fs25.readFileSync(this.deps.stateFile, "utf8"));
                     return Array.isArray(list) ? list.map(String) : [];
                 }
                 catch {
@@ -16450,31 +16640,32 @@ __export(bootstrap_password_exports, {
     initialPasswordFile: () => initialPasswordFile,
     main: () => main3
 });
-import fs27 from "node:fs";
-import path26 from "node:path";
+import fs26 from "node:fs";
+import path27 from "node:path";
 function bootstrapState(home4) {
     const file = initialPasswordFile(home4);
     let password;
     try {
-        password = fs27.readFileSync(file, "utf8").trim();
+        password = fs26.readFileSync(file, "utf8").trim();
     }
-    catch {
-        return { file, exists: false, active: false, pending: false, unknown: false };
+    catch (e) {
+        const exists = e?.code !== "ENOENT";
+        return { file, exists, active: false, pending: false, unknown: exists };
     }
-    const match = password ? storedPasswordMatches(path26.join(home4, "config"), password) : false;
+    const match = password ? storedPasswordMatches(path27.join(home4, "config"), password) : false;
     return { file, exists: true, active: match === true, pending: match === null, unknown: match === "unreadable" };
 }
 function clearInitialPassword(home4) {
     const file = initialPasswordFile(home4);
-    if (!fs27.existsSync(file))
+    if (!fs26.existsSync(file))
         return { removed: false, existed: false };
     try {
-        fs27.rmSync(file, { force: true });
+        fs26.rmSync(file, { force: true });
     }
     catch (error2) {
         return { removed: false, existed: true, errorCode: /^[A-Z0-9_]{1,32}$/.test(error2?.code ?? "") ? error2.code : "REMOVE_FAILED" };
     }
-    return fs27.existsSync(file) ? { removed: false, existed: true, errorCode: "STILL_PRESENT" } : { removed: true, existed: true };
+    return fs26.existsSync(file) ? { removed: false, existed: true, errorCode: "STILL_PRESENT" } : { removed: true, existed: true };
 }
 function main3(argv3 = process.argv.slice(2)) {
     const i = argv3.indexOf("--home"), home4 = i >= 0 ? argv3[i + 1] : null;
@@ -16483,7 +16674,7 @@ function main3(argv3 = process.argv.slice(2)) {
         process.exitCode = 2;
         return;
     }
-    const state = bootstrapState(path26.resolve(home4));
+    const state = bootstrapState(path27.resolve(home4));
     console.log(JSON.stringify({ initialPasswordActive: state.active, initialPasswordPending: state.pending, file: state.file }));
 }
 var INITIAL_PASSWORD_FILE, initialPasswordFile;
@@ -16491,7 +16682,7 @@ var init_bootstrap_password = __esm({
     "upper/management/bootstrap-password.mjs"() {
         init_credentials();
         INITIAL_PASSWORD_FILE = "webui-initial-password.txt";
-        initialPasswordFile = (home4) => path26.join(home4, INITIAL_PASSWORD_FILE);
+        initialPasswordFile = (home4) => path27.join(home4, INITIAL_PASSWORD_FILE);
     }
 });
 function highwayProxyValue(env = process.env) {
@@ -16541,17 +16732,17 @@ var init_media_network = __esm({
         highwayProxySource = (env) => env.NERONET_HIGHWAY_PROXY !== void 0 ? "NERONET_HIGHWAY_PROXY" : env.HTTP_PROXY !== void 0 ? "HTTP_PROXY" : "none";
     }
 });
-import fs28 from "node:fs";
-import path27 from "node:path";
+import fs27 from "node:fs";
+import path28 from "node:path";
 function readJson(file, max = 16384) {
     let fd;
     try {
-        fd = fs28.openSync(file, "r");
-        const size = fs28.fstatSync(fd).size;
+        fd = fs27.openSync(file, "r");
+        const size = fs27.fstatSync(fd).size;
         if (size > max)
             return { state: "oversize" };
         const b = Buffer.alloc(size);
-        fs28.readSync(fd, b, 0, size, 0);
+        fs27.readSync(fd, b, 0, size, 0);
         return { state: "available", value: JSON.parse(b.toString("utf8").replace(/^\uFEFF/, "")) };
     }
     catch (e) {
@@ -16559,15 +16750,15 @@ function readJson(file, max = 16384) {
     }
     finally {
         if (fd !== void 0)
-            fs28.closeSync(fd);
+            fs27.closeSync(fd);
     }
 }
 function readRecordTail(home4, name, max = 262144) {
     let fd;
     try {
-        fd = fs28.openSync(path27.join(home4, name), "r");
-        const size = fs28.fstatSync(fd).size, start2 = Math.max(0, size - max), b = Buffer.alloc(size - start2);
-        fs28.readSync(fd, b, 0, b.length, start2);
+        fd = fs27.openSync(path28.join(home4, name), "r");
+        const size = fs27.fstatSync(fd).size, start2 = Math.max(0, size - max), b = Buffer.alloc(size - start2);
+        fs27.readSync(fd, b, 0, b.length, start2);
         let rows = b.toString("utf8").replace(/^\uFEFF/, "").split(/\r?\n/);
         if (start2)
             rows.shift();
@@ -16594,11 +16785,11 @@ function readRecordTail(home4, name, max = 262144) {
     }
     finally {
         if (fd !== void 0)
-            fs28.closeSync(fd);
+            fs27.closeSync(fd);
     }
 }
 function summarize(home4, runtime = {}) {
-    const tail = readSupervisorTail(home4), guard3 = readJson(path27.join(home4, "native-startup-unresolved.json"));
+    const tail = readSupervisorTail(home4), guard3 = readJson(path28.join(home4, "native-startup-unresolved.json"));
     const latest = tail.events.findLast((x) => x.nativeStart === true), closed = tail.events.findLast((x) => x.nativeCloseResult === true);
     let worker;
     for (const e of tail.events) {
@@ -16655,8 +16846,8 @@ var init_diagnostics = __esm({
         stamp = (v) => typeof v === "string" && /^\d{4}-\d\d-\d\dT[\d:.]+Z$/.test(v) ? v : null;
     }
 });
-import fs29 from "node:fs";
-import path28 from "node:path";
+import fs28 from "node:fs";
+import path29 from "node:path";
 import process2 from "node:process";
 function treeSize(dir, limit = 2e4) {
     let bytes = 0, entries = 0, partial = false;
@@ -16664,7 +16855,7 @@ function treeSize(dir, limit = 2e4) {
     while (stack.length) {
         let list;
         try {
-            list = fs29.readdirSync(stack.pop(), { withFileTypes: true });
+            list = fs28.readdirSync(stack.pop(), { withFileTypes: true });
         }
         catch {
             continue;
@@ -16674,12 +16865,12 @@ function treeSize(dir, limit = 2e4) {
                 partial = true;
                 return { bytes, partial };
             }
-            const p2 = path28.join(e.parentPath ?? e.path, e.name);
+            const p2 = path29.join(e.parentPath ?? e.path, e.name);
             if (e.isDirectory())
                 stack.push(p2);
             else if (e.isFile()) {
                 try {
-                    bytes += fs29.statSync(p2).size;
+                    bytes += fs28.statSync(p2).size;
                 }
                 catch {
                 }
@@ -16778,7 +16969,7 @@ function storage(home4, statfs) {
     }
     catch {
     }
-    const parts2 = [["消息数据", path28.join(home4, "data", "upper")], ["图片缓存", path28.join(home4, "data", "neronet-images")], ["日志", process2.env.NERONET_LOG_DIR || path28.join(home4, "logs")]].map(([name, dir]) => {
+    const parts2 = [["消息数据", path29.join(home4, "data", "upper")], ["图片缓存", path29.join(home4, "data", "neronet-images")], ["日志", process2.env.NERONET_LOG_DIR || path29.join(home4, "logs")]].map(([name, dir]) => {
         const t = treeSize(dir);
         return `${name} ${mib(t.bytes)}${t.partial ? " 以上" : ""}`;
     });
@@ -16790,10 +16981,10 @@ function storage(home4, statfs) {
     };
 }
 function guard(home4) {
-    return fs29.existsSync(path28.join(home4, "native-startup-unresolved.json")) ? { status: "fail", summary: "有未确认的启动或排空结果，启动保护已启用。", advice: "按状态页的说明处理；不要删除保护记录后直接重试。" } : { status: "ok", summary: "没有启用。" };
+    return fs28.existsSync(path29.join(home4, "native-startup-unresolved.json")) ? { status: "fail", summary: "有未确认的启动或排空结果，启动保护已启用。", advice: "按状态页的说明处理；不要删除保护记录后直接重试。" } : { status: "ok", summary: "没有启用。" };
 }
 function initialPassword(home4) {
-    return fs29.existsSync(path28.join(home4, "webui-initial-password.txt")) ? { status: "warn", summary: "管理界面仍在使用初始密码。", advice: "在「安全与访问」里修改密码。" } : { status: "ok", summary: "已修改初始密码。" };
+    return fs28.existsSync(path29.join(home4, "webui-initial-password.txt")) ? { status: "warn", summary: "管理界面仍在使用初始密码。", advice: "在「安全与访问」里修改密码。" } : { status: "ok", summary: "已修改初始密码。" };
 }
 function media(env) {
     const m = describeMediaNetwork(env);
@@ -16803,13 +16994,13 @@ function environment(product, events) {
     const qq3 = events.findLast((e) => typeof e.qqBuild === "string")?.qqBuild ?? "未知";
     return { status: "info", summary: `${product.name ?? "NeroNet"} ${product.version ?? ""}，${process2.platform}-${process2.arch}，Node.js ${process2.versions.node}，QQ ${qq3}。` };
 }
-function healthReport({ home: home4, runtime = {}, adapters = null, product = {}, now: now2 = Date.now(), env = process2.env, statfs = fs29.statfsSync }) {
+function healthReport({ home: home4, runtime = {}, adapters = null, product = {}, now: now2 = Date.now(), env = process2.env, statfs = fs28.statfsSync }) {
     const since = now2 - DAY;
     const supervisor = readRecordTail(home4, "supervisor-metadata.jsonl", 1024 * 1024).events;
     const gatewayRecord = readRecordTail(home4, "gateway-metadata.jsonl", 2 * 1024 * 1024), gateway = gatewayRecord.events;
     let startup = null;
     try {
-        startup = JSON.parse(fs29.readFileSync(path28.join(home4, "startup-result.json"), "utf8"));
+        startup = JSON.parse(fs28.readFileSync(path29.join(home4, "startup-result.json"), "utf8"));
     }
     catch {
     }
@@ -16852,17 +17043,17 @@ __export(data_folder_exports, {
     main: () => main4,
     unwritable: () => unwritable
 });
-import fs30 from "node:fs";
+import fs29 from "node:fs";
 import os5 from "node:os";
-import path29 from "node:path";
+import path30 from "node:path";
 function dataFolders(root, { env = process.env, homedir = os5.homedir(), windows = process.platform === "win32" } = {}) {
-    const base = windows ? env.LOCALAPPDATA && path29.win32.isAbsolute(env.LOCALAPPDATA) ? env.LOCALAPPDATA : path29.join(homedir, "AppData", "Local") : env.XDG_DATA_HOME && path29.posix.isAbsolute(env.XDG_DATA_HOME) ? env.XDG_DATA_HOME : path29.join(homedir, ".local", "share");
-    return [path29.join(root, "data"), path29.join(base, "NeroNet")];
+    const base = windows ? env.LOCALAPPDATA && path30.win32.isAbsolute(env.LOCALAPPDATA) ? env.LOCALAPPDATA : path30.join(homedir, "AppData", "Local") : env.XDG_DATA_HOME && path30.posix.isAbsolute(env.XDG_DATA_HOME) ? env.XDG_DATA_HOME : path30.join(homedir, ".local", "share");
+    return [path30.join(root, "data"), path30.join(base, "NeroNet")];
 }
 function unwritable(dir) {
     try {
-        fs30.mkdirSync(dir, { recursive: true, ...process.platform === "win32" ? {} : { mode: 448 } });
-        fs30.accessSync(dir, fs30.constants.W_OK);
+        fs29.mkdirSync(dir, { recursive: true, ...process.platform === "win32" ? {} : { mode: 448 } });
+        fs29.accessSync(dir, fs29.constants.W_OK);
         return null;
     }
     catch (e) {
@@ -16875,10 +17066,10 @@ function findDataFolder(root, { folders = dataFolders(root), check = unwritable 
     const [data, other] = folders;
     if (holdsData(data))
         return data;
-    const existed = fs30.existsSync(data), reason = check(data);
+    const existed = fs29.existsSync(data), reason = check(data);
     if (!existed)
         try {
-            fs30.rmdirSync(data);
+            fs29.rmdirSync(data);
         }
         catch {
         }
@@ -16893,7 +17084,7 @@ var init_data_folder = __esm({
         init_layout_release();
         holdsData = (dir) => {
             try {
-                return fs30.readdirSync(dir).length > 0;
+                return fs29.readdirSync(dir).length > 0;
             }
             catch (e) {
                 return e?.code !== "ENOENT";
@@ -16909,12 +17100,12 @@ __export(diagnostic_package_exports, {
     qqSurvey: () => qqSurvey,
     zip: () => zip
 });
-import fs31 from "node:fs";
+import fs30 from "node:fs";
 import os6 from "node:os";
-import path30 from "node:path";
+import path31 from "node:path";
 import process3 from "node:process";
 import zlib3 from "node:zlib";
-import { execFile as execFile3 } from "node:child_process";
+import { execFile as execFile3, spawn as spawn2 } from "node:child_process";
 import { promisify as promisify3 } from "node:util";
 function createScrubber({ home: home4, uins = [], userHome = os6.homedir() }) {
     const literal = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -17012,9 +17203,9 @@ function knownUins(home4, extra = []) {
                 walk(x);
             }
     };
-    walk(readJsonFile(path30.join(home4, "account-binding.json")));
+    walk(readJsonFile(path31.join(home4, "account-binding.json")));
     try {
-        for (const f of fs31.readdirSync(path30.join(home4, "config"))) {
+        for (const f of fs30.readdirSync(path31.join(home4, "config"))) {
             const m = f.match(/^onebot_(\d{5,})\.json/);
             if (m)
                 found.add(m[1]);
@@ -17034,10 +17225,10 @@ function osName() {
     return `${os6.type()} ${os6.release()}`;
 }
 function configSummary(home4, scrub) {
-    const dir = path30.join(home4, "config"), out = {};
+    const dir = path31.join(home4, "config"), out = {};
     let names = [];
     try {
-        names = fs31.readdirSync(dir);
+        names = fs30.readdirSync(dir);
     }
     catch {
     }
@@ -17045,7 +17236,7 @@ function configSummary(home4, scrub) {
         if (!f.endsWith(".json"))
             continue;
         if (f === "notifications.json") {
-            const n2 = readJsonFile(path30.join(dir, f));
+            const n2 = readJsonFile(path31.join(dir, f));
             out[f] = { present: true, channels: Array.isArray(n2?.channels) ? n2.channels.length : 0 };
             continue;
         }
@@ -17053,7 +17244,7 @@ function configSummary(home4, scrub) {
             out[f] = { present: true };
             continue;
         }
-        const value = scrub.json(readJsonFile(path30.join(dir, f)));
+        const value = scrub.json(readJsonFile(path31.join(dir, f)));
         if (f === "runtime.json" && value && typeof value === "object") {
             for (const k of ["webuiHost", "trustProxy"])
                 if (typeof value[k] === "string" && value[k])
@@ -17087,13 +17278,13 @@ function buildDiagnosticPackage({ home: home4, product = {}, runtime = {}, adapt
         timeZoneOffsetMinutes: -now2.getTimezoneOffset(),
         locale: Intl.DateTimeFormat().resolvedOptions().locale,
         createdAt: now2.toISOString(),
-        deployment: (({ mode, generated, portableData, qqExecutable }) => ({ mode, generated, portableData, qqExecutable }))(readJsonFile(path30.join(home4, "deployment.json")) ?? {})
+        deployment: (({ mode, generated, portableData, qqExecutable }) => ({ mode, generated, portableData, qqExecutable }))(readJsonFile(path31.join(home4, "deployment.json")) ?? {})
     }));
     add("config.json", configSummary(home4, scrub));
     if (qq3)
         add("qq-processes.json", scrub.json(qq3));
     for (const record4 of ["supervisor-metadata.jsonl", "gateway-metadata.jsonl"]) {
-        const t = readText(path30.join(home4, record4));
+        const t = readText(path31.join(home4, record4));
         if (t === null)
             continue;
         const rows = lastLines(t, 3e3).map((line) => {
@@ -17106,37 +17297,37 @@ function buildDiagnosticPackage({ home: home4, product = {}, runtime = {}, adapt
         }).filter(Boolean);
         add("records/" + record4, rows.join("\n") + "\n");
     }
-    const startup = readJsonFile(path30.join(home4, "startup-result.json"));
+    const startup = readJsonFile(path31.join(home4, "startup-result.json"));
     if (startup)
         add("records/startup-result.json", { ...scrub.json(startup), ...Array.isArray(startup.text) ? { text: startup.text.map(scrub.text) } : {} });
-    const logDir = process3.env.NERONET_LOG_DIR || path30.join(home4, "logs");
+    const logDir = process3.env.NERONET_LOG_DIR || path31.join(home4, "logs");
     let logs = [];
     try {
-        logs = fs31.readdirSync(logDir).filter((f) => /^neronet-\d{4}-\d\d-\d\d(\.\d+)?\.log$/.test(f)).map((f) => ({ f, at: fs31.statSync(path30.join(logDir, f)).mtimeMs })).sort((a, b) => a.at - b.at).slice(-3).map((x) => x.f);
+        logs = fs30.readdirSync(logDir).filter((f) => /^neronet-\d{4}-\d\d-\d\d(\.\d+)?\.log$/.test(f)).map((f) => ({ f, at: fs30.statSync(path31.join(logDir, f)).mtimeMs })).sort((a, b) => a.at - b.at).slice(-3).map((x) => x.f);
     }
     catch {
     }
     for (const f of logs) {
-        const t = readText(path30.join(logDir, f));
+        const t = readText(path31.join(logDir, f));
         if (t !== null)
             add("logs/" + f, lastLines(t, 2e4).filter((l) => /^\S+\s+(WARN|ERROR|FATAL|OK)\b/.test(l)).map(scrub.text).join("\n") + "\n");
     }
-    const launcher = readText(path30.join(home4, "launcher-failure.log"), 256 * 1024);
+    const launcher = readText(path31.join(home4, "launcher-failure.log"), 256 * 1024);
     if (launcher !== null)
         add("logs/launcher-failure.log", lastLines(launcher, 400).map(scrub.text).join("\n") + "\n");
     let errLogs = [];
     try {
-        errLogs = fs31.readdirSync(home4).filter((f) => /^supervisor-\d{8}-\d{6}\.err\.log$/.test(f)).sort().slice(-2);
+        errLogs = fs30.readdirSync(home4).filter((f) => /^supervisor-\d{8}-\d{6}\.err\.log$/.test(f)).sort().slice(-2);
     }
     catch {
     }
     for (const f of errLogs) {
-        const t = readText(path30.join(home4, f), 256 * 1024);
+        const t = readText(path31.join(home4, f), 256 * 1024);
         if (t)
             add("logs/" + f, lastLines(t, 200).map(scrub.text).join("\n") + "\n");
     }
     if (process3.platform === "linux") {
-        const t = readText(path30.join(home4, "qq-output.log"), 256 * 1024);
+        const t = readText(path31.join(home4, "qq-output.log"), 256 * 1024);
         if (t)
             add("logs/qq-output.log", lastLines(t, 200).map(scrub.text).join("\n") + "\n");
     }
@@ -17174,18 +17365,20 @@ async function qqSurvey({ survey = listQQ, run = promisify3(execFile3) } = {}) {
     }
     return out;
 }
-async function main5(args = process3.argv.slice(2), { product = {}, write = fs31.writeFileSync, qq: qq3 = qqSurvey } = {}) {
+async function main5(args = process3.argv.slice(2), { product = {}, write = fs30.writeFileSync, qq: qq3 = qqSurvey, show = showInExplorer } = {}) {
     const v = {};
     for (let i = 0; i < args.length; i += 2)
         v[args[i]] = args[i + 1];
-    const home4 = path30.resolve(v["--home"] ?? findDataFolder(packageRoot)), out = path30.resolve(v["--out"] ?? home4);
-    if (!fs31.existsSync(home4)) {
+    const home4 = path31.resolve(v["--home"] ?? findDataFolder(packageRoot)), out = path31.resolve(v["--out"] ?? home4);
+    if (!v["--home"] && process3.platform === "win32")
+        fs30.mkdirSync(home4, { recursive: true });
+    if (!fs30.existsSync(home4)) {
         console.error(`没有找到数据目录：${home4}。NeroNet 还没有启动过，或者用 --home 指定数据目录。`);
         process3.exitCode = 2;
         return;
     }
     const pkg = buildDiagnosticPackage({ home: home4, product, qq: await qq3() });
-    let file = path30.join(out, pkg.name);
+    let file = path31.join(out, pkg.name);
     try {
         write(file, pkg.bytes, { mode: 384 });
     }
@@ -17193,14 +17386,16 @@ async function main5(args = process3.argv.slice(2), { product = {}, write = fs31
         if (out === home4 || !["EACCES", "EPERM", "EROFS"].includes(error2?.code))
             throw error2;
         console.log(`${out} 没有写入权限，改为保存到数据目录。`);
-        file = path30.join(home4, pkg.name);
+        file = path31.join(home4, pkg.name);
         write(file, pkg.bytes, { mode: 384 });
     }
     console.log(`诊断包已生成：${file}`);
     console.log("令牌、密码、Cookie 和消息内容已去掉，QQ 号已替换。发送前可以打开检查。");
+    if (v["--show"])
+        show(file);
     return file;
 }
-var DROP, IDS, HASHES, MAX_FILE, readText, readJsonFile, lastLines, ELEVATED;
+var DROP, IDS, HASHES, MAX_FILE, readText, readJsonFile, lastLines, ELEVATED, showInExplorer;
 var init_diagnostic_package = __esm({
     "diagnostic-package.mjs"() {
         init_health_report();
@@ -17267,12 +17462,12 @@ var init_diagnostic_package = __esm({
         MAX_FILE = 2 * 1024 * 1024;
         readText = (file, max = MAX_FILE) => {
             try {
-                const size = fs31.statSync(file).size, fd = fs31.openSync(file, "r"), b = Buffer.alloc(Math.min(size, max));
+                const size = fs30.statSync(file).size, fd = fs30.openSync(file, "r"), b = Buffer.alloc(Math.min(size, max));
                 try {
-                    fs31.readSync(fd, b, 0, b.length, size - b.length);
+                    fs30.readSync(fd, b, 0, b.length, size - b.length);
                 }
                 finally {
-                    fs31.closeSync(fd);
+                    fs30.closeSync(fd);
                 }
                 return b.toString("utf8").replace(/^﻿/, "");
             }
@@ -17298,6 +17493,8 @@ var init_diagnostic_package = __esm({
             return lines.slice(-n2);
         };
         ELEVATED = "([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)";
+        showInExplorer = (file) => spawn2("explorer.exe", [`/select,"${file}"`], { detached: true, stdio: "ignore", windowsVerbatimArguments: true }).on("error", () => {
+        }).unref();
     }
 });
 var update_check_exports = {};
@@ -17313,8 +17510,8 @@ __export(update_check_exports, {
     registerUpdateRoutes: () => registerUpdateRoutes,
     updateNotice: () => updateNotice
 });
-import fs32 from "node:fs";
-import path31 from "node:path";
+import fs31 from "node:fs";
+import path32 from "node:path";
 function isNewer(latest, current3) {
     const a = parts(latest), b = parts(current3);
     if (!a || !b)
@@ -17348,13 +17545,13 @@ function networkError(error2) {
     return Error(`NERONET_UPDATE_NETWORK: ${error2.message}${code ? ` (${code})` : ""}`);
 }
 function updateNotice(home4, current3 = product_default.version) {
-    const s = readState(path31.join(home4, STATE_FILE));
+    const s = readState(path32.join(home4, STATE_FILE));
     if (!s || s.current !== current3 || !isNewer(s.latest, current3))
         return null;
     return `有新版本 ${s.latest}（当前 ${current3}）：${s.url ?? RELEASES_PAGE}`;
 }
 function createUpdateChecker({ home: home4, enabled, current: current3 = product_default.version, fetch: fetch2, now: now2 = Date.now, firstDelayMs = 6e4, intervalMs = DAY2, log, onNewer }) {
-    const file = path31.join(home4, STATE_FILE);
+    const file = path32.join(home4, STATE_FILE);
     let running2 = null, timers = [];
     const write = (state) => {
         try {
@@ -17460,7 +17657,7 @@ function main6(argv3 = process.argv.slice(2)) {
         process.exitCode = 2;
         return;
     }
-    const line = updateNotice(path31.resolve(home4));
+    const line = updateNotice(path32.resolve(home4));
     if (line)
         console.log(line);
 }
@@ -17480,7 +17677,7 @@ var init_update_check = __esm({
         NETWORK_CODE = /^(ENOTFOUND|EAI_AGAIN|ECONNREFUSED|ECONNRESET|ECONNABORTED|ETIMEDOUT|EHOSTUNREACH|ENETUNREACH|ENETDOWN|EPIPE|UND_ERR_\w+)$|CERT|SELF_SIGNED|UNABLE_TO_VERIFY|^ERR_TLS_|^ERR_SSL_/;
         readState = (file) => {
             try {
-                const v = JSON.parse(fs32.readFileSync(file, "utf8"));
+                const v = JSON.parse(fs31.readFileSync(file, "utf8"));
                 return v && typeof v === "object" ? v : null;
             }
             catch {
@@ -17509,8 +17706,8 @@ __export(package_check_exports, {
     parseSums: () => parseSums,
     verifyPackage: () => verifyPackage
 });
-import fs33 from "node:fs";
-import path32 from "node:path";
+import fs32 from "node:fs";
+import path33 from "node:path";
 import crypto15 from "node:crypto";
 function parseSums(text4) {
     const rows = [], seen = new Set();
@@ -17531,22 +17728,23 @@ function parseSums(text4) {
     return rows;
 }
 function verifyPackage(root, { nativeDirectory: nativeDirectory2, platform = process.platform } = {}) {
-    root = fs33.realpathSync(root);
-    const sums = path32.join(root, SUMS_FILE);
-    if (!fs33.existsSync(sums))
+    root = fs32.realpathSync(root);
+    const sums = path33.join(root, SUMS_FILE);
+    if (!fs32.existsSync(sums))
         throw Error("NERONET_PACKAGE_MANIFEST_MISSING");
-    const rows = parseSums(fs33.readFileSync(sums, "utf8"));
+    const rows = parseSums(fs32.readFileSync(sums, "utf8"));
     const seen = new Set(rows.map((r) => r.path.toLowerCase()));
     for (const required of platform === "linux" ? LINUX_REQUIRED_FILES : REQUIRED_FILES)
         if (!seen.has(required))
             throw Error("NERONET_PACKAGE_REQUIRED_FILE_MISSING: " + required);
     let bytes = 0;
     const documentationChanged = [];
+    const inside = root.endsWith(path33.sep) ? root : root + path33.sep;
     for (const row of rows) {
-        const file = path32.resolve(root, row.path), doc = isDocumentation(row.path);
+        const file = path33.resolve(root, row.path), doc = isDocumentation(row.path);
         let real;
         try {
-            real = fs33.realpathSync(file);
+            real = fs32.realpathSync(file);
         }
         catch {
             if (doc) {
@@ -17555,9 +17753,9 @@ function verifyPackage(root, { nativeDirectory: nativeDirectory2, platform = pro
             }
             throw Error("NERONET_PACKAGE_FILE_MISMATCH: " + row.path);
         }
-        if (!real.startsWith(root + path32.sep) || fs33.lstatSync(file).isSymbolicLink() || !fs33.statSync(file).isFile())
+        if (!real.startsWith(inside) || fs32.lstatSync(file).isSymbolicLink() || !fs32.statSync(file).isFile())
             throw Error("NERONET_PACKAGE_UNSAFE_ENTRY");
-        const b = fs33.readFileSync(file);
+        const b = fs32.readFileSync(file);
         if (sha(b) !== row.sha256) {
             if (doc) {
                 documentationChanged.push(row.path);
@@ -17567,8 +17765,8 @@ function verifyPackage(root, { nativeDirectory: nativeDirectory2, platform = pro
         }
         bytes += b.length;
     }
-    const nativeManifest2 = loadNativeManifest(path32.join(root, "native/native-manifest.json"));
-    verifyNativeArtifacts(nativeManifest2, nativeDirectory2 ? fs33.realpathSync(nativeDirectory2) : path32.join(root, "native"));
+    const nativeManifest2 = loadNativeManifest(path33.join(root, "native/native-manifest.json"));
+    verifyNativeArtifacts(nativeManifest2, nativeDirectory2 ? fs32.realpathSync(nativeDirectory2) : path33.join(root, "native"));
     return {
         passed: true,
         product: product_default.name,
@@ -17696,11 +17894,11 @@ var init_child_environment = __esm({
         PER_RUN = ["NERONET_DEPLOYMENT_PROFILE", "NERONET_NATIVE_DIR", "NERONET_RUN_ID", "NERONET_NATIVE_SOCKET"];
     }
 });
-import fs34 from "node:fs";
+import fs33 from "node:fs";
 import os7 from "node:os";
-import path33 from "node:path";
+import path34 from "node:path";
 import crypto17 from "node:crypto";
-import { spawn as spawn2 } from "node:child_process";
+import { spawn as spawn3 } from "node:child_process";
 import { pipeline as pipeline2 } from "node:stream/promises";
 import { Readable, Transform as Transform2 } from "node:stream";
 function packageName(version, { platform = process.platform, arch = process.arch, withNode }) {
@@ -17708,15 +17906,15 @@ function packageName(version, { platform = process.platform, arch = process.arch
         return `NeroNet-${version}-win-x64${withNode ? "-with-node" : ""}.zip`;
     return `NeroNet-${version}-linux-${arch === "arm64" ? "arm64" : "x64"}${withNode ? "-with-node" : ""}.tar.gz`;
 }
-function unsupportedReason({ root = packageRoot, bundled = BUNDLED, inContainer = fs34.existsSync("/.dockerenv"), installer = Boolean(process.env.NERONET_HOST_REQUESTS) } = {}) {
+function unsupportedReason({ root = packageRoot, bundled = BUNDLED, inContainer = fs33.existsSync("/.dockerenv"), installer = Boolean(process.env.NERONET_HOST_REQUESTS) } = {}) {
     if (!bundled)
         return "source-tree";
     if (inContainer)
         return installer ? "docker-installer" : "docker";
     try {
-        const probe2 = path33.join(root, `.write-check-${process.pid}`);
-        fs34.writeFileSync(probe2, "");
-        fs34.rmSync(probe2);
+        const probe2 = path34.join(root, `.write-check-${process.pid}`);
+        fs33.writeFileSync(probe2, "");
+        fs33.rmSync(probe2);
     }
     catch {
         return "read-only";
@@ -17766,12 +17964,12 @@ async function downloadWatched(url, file, { fetch: fetch2, onProgress, maxBytes,
             done(null, chunk2);
         } });
     const tmp = `${file}.part`;
-    await pipeline2(Readable.fromWeb(response.body), count3, fs34.createWriteStream(tmp));
+    await pipeline2(Readable.fromWeb(response.body), count3, fs33.createWriteStream(tmp));
     if (sha256 && hash3.digest("hex") !== sha256) {
-        fs34.rmSync(tmp, { force: true });
-        throw Error(`NERONET_UPDATE_DOWNLOAD_FAILED: ${path33.basename(file)} does not match SHA256SUMS.txt`);
+        fs33.rmSync(tmp, { force: true });
+        throw Error(`NERONET_UPDATE_DOWNLOAD_FAILED: ${path34.basename(file)} does not match SHA256SUMS.txt`);
     }
-    fs34.renameSync(tmp, file);
+    fs33.renameSync(tmp, file);
 }
 async function latestVersion({ fetch: fetch2, current: current3 }) {
     const response = await fetch2(RELEASES_API, { headers: { Accept: "application/vnd.github+json", "User-Agent": `NeroNet/${current3}` }, signal: AbortSignal.timeout(15e3) });
@@ -17781,14 +17979,14 @@ async function latestVersion({ fetch: fetch2, current: current3 }) {
 }
 async function downloadSums({ fetch: fetch2 = globalThis.fetch, version, into, idleMs }) {
     const base = `${REPO_DOWNLOAD}v${version}/`;
-    await download(base + SUMS_FILE, path33.join(into, SUMS_FILE), { fetch: fetch2, maxBytes: 1 << 20, idleMs });
-    await download(`${base}${SUMS_FILE}.minisig`, path33.join(into, `${SUMS_FILE}.minisig`), { fetch: fetch2, maxBytes: 1 << 16, idleMs });
+    await download(base + SUMS_FILE, path34.join(into, SUMS_FILE), { fetch: fetch2, maxBytes: 1 << 20, idleMs });
+    await download(`${base}${SUMS_FILE}.minisig`, path34.join(into, `${SUMS_FILE}.minisig`), { fetch: fetch2, maxBytes: 1 << 16, idleMs });
     return base;
 }
 async function signedSums({ fetch: fetch2, version, into, publicKey = release_key_default.publicKey }) {
     const base = await downloadSums({ fetch: fetch2, version, into });
-    const sums = fs34.readFileSync(path33.join(into, SUMS_FILE));
-    const checked = verifySignature(sums, fs34.readFileSync(path33.join(into, `${SUMS_FILE}.minisig`), "utf8"), publicKey);
+    const sums = fs33.readFileSync(path34.join(into, SUMS_FILE));
+    const checked = verifySignature(sums, fs33.readFileSync(path34.join(into, `${SUMS_FILE}.minisig`), "utf8"), publicKey);
     if (!checked.valid)
         throw Error(`NERONET_UPDATE_SIGNATURE_INVALID: ${checked.reason}`);
     if (!checked.trustedComment.split("	").includes(`version:${version}`))
@@ -17803,15 +18001,15 @@ async function downloadListed({ fetch: fetch2, base, rows, name, file, maxBytes,
     return file;
 }
 function createUpdateInstaller({ home: home4, root = packageRoot, current: current3 = product_default.version, fetch: fetch2 = globalThis.fetch, platform = process.platform, arch = process.arch, publicKey = release_key_default.publicKey, spawnUpgrade = spawnDetachedUpgrade, enabled = () => true, unsupported = () => enabled() ? unsupportedReason({ root }) : "disabled", log, tmp = os7.tmpdir() }) {
-    const dir = path33.join(home4, "upgrade");
+    const dir = path34.join(home4, "upgrade");
     try {
-        fs34.rmSync(path33.join(dir, "upgrade-node.exe"), { force: true });
+        fs33.rmSync(path34.join(dir, "upgrade-node.exe"), { force: true });
     }
     catch {
     }
     for (const n2 of (() => {
         try {
-            return fs34.readdirSync(tmp);
+            return fs33.readdirSync(tmp);
         }
         catch {
             return [];
@@ -17819,7 +18017,7 @@ function createUpdateInstaller({ home: home4, root = packageRoot, current: curre
     })())
         if (n2.startsWith(RUNNER_TEMP)) {
             try {
-                fs34.rmSync(path33.join(tmp, n2), { recursive: true, force: true });
+                fs33.rmSync(path34.join(tmp, n2), { recursive: true, force: true });
             }
             catch {
             }
@@ -17828,7 +18026,7 @@ function createUpdateInstaller({ home: home4, root = packageRoot, current: curre
     let running2 = null;
     const withNode = (() => {
         try {
-            return parseSums(fs34.readFileSync(path33.join(root, SUMS_FILE), "utf8")).some((r) => /^node(\.exe)?$/i.test(r.path));
+            return parseSums(fs33.readFileSync(path34.join(root, SUMS_FILE), "utf8")).some((r) => /^node(\.exe)?$/i.test(r.path));
         }
         catch {
             return false;
@@ -17836,7 +18034,7 @@ function createUpdateInstaller({ home: home4, root = packageRoot, current: curre
     })();
     const last = () => {
         try {
-            return JSON.parse(fs34.readFileSync(path33.join(dir, "last-upgrade.json"), "utf8"));
+            return JSON.parse(fs33.readFileSync(path34.join(dir, "last-upgrade.json"), "utf8"));
         }
         catch {
             return null;
@@ -17867,9 +18065,9 @@ function createUpdateInstaller({ home: home4, root = packageRoot, current: curre
                 if (!isNewer(version, current3))
                     throw Error(`NERONET_UPDATE_NOT_NEWER: ${version || "?"}`);
                 state = { ...state, version };
-                const into = path33.join(dir, "download", version);
-                fs34.rmSync(path33.join(dir, "download"), { recursive: true, force: true });
-                fs34.mkdirSync(into, { recursive: true });
+                const into = path34.join(dir, "download", version);
+                fs33.rmSync(path34.join(dir, "download"), { recursive: true, force: true });
+                fs33.mkdirSync(into, { recursive: true });
                 state = { ...state, phase: "verifying" };
                 const { base, rows } = await signedSums({ fetch: fetch2, version, into, publicKey });
                 state = { ...state, phase: "downloading" };
@@ -17879,7 +18077,7 @@ function createUpdateInstaller({ home: home4, root = packageRoot, current: curre
                     base,
                     rows,
                     name,
-                    file: path33.join(into, name),
+                    file: path34.join(into, name),
                     maxBytes: MAX_PACKAGE_BYTES,
                     onProgress: ({ received, total }) => {
                         state = { ...state, received, total };
@@ -17892,9 +18090,9 @@ function createUpdateInstaller({ home: home4, root = packageRoot, current: curre
             });
         },
         install({ profile = null } = {}) {
-            if (state.phase !== "ready" || !state.file || !fs34.existsSync(state.file))
+            if (state.phase !== "ready" || !state.file || !fs33.existsSync(state.file))
                 throw Error("NERONET_UPDATE_NOT_READY");
-            const record4 = (value) => writeFileAtomic(path33.join(dir, "last-upgrade.json"), JSON.stringify({ ...value, from: current3, to: state.version, at: (new Date()).toISOString() }) + "\n");
+            const record4 = (value) => writeFileAtomic(path34.join(dir, "last-upgrade.json"), JSON.stringify({ ...value, from: current3, to: state.version, at: (new Date()).toISOString() }) + "\n");
             record4({ state: "installing" });
             const failed14 = (message2) => {
                 log?.warn("update could not be started: %s", message2);
@@ -17904,7 +18102,7 @@ function createUpdateInstaller({ home: home4, root = packageRoot, current: curre
                 catch {
                 }
             };
-            spawnUpgrade({ root, file: state.file, home: home4, profile, log: path33.join(dir, "upgrade.log"), failed: failed14 });
+            spawnUpgrade({ root, file: state.file, home: home4, profile, log: path34.join(dir, "upgrade.log"), failed: failed14 });
             state = { ...state, phase: "installing", installAt: Date.now() - 1e3 };
             return { version: state.version };
         },
@@ -17940,12 +18138,12 @@ function registerInstallRoutes(router, { installer, confirmOperator, profile = n
         }
     });
 }
-function upgradeRunner({ root, home: home4, into = path33.join(home4, "upgrade"), execPath = process.execPath, platform = process.platform, copy = fs34.copyFileSync }) {
-    const inside = path33.relative(path33.resolve(root), path33.resolve(execPath));
-    if (platform !== "win32" || inside.startsWith("..") || path33.isAbsolute(inside))
+function upgradeRunner({ root, home: home4, into = path34.join(home4, "upgrade"), execPath = process.execPath, platform = process.platform, copy = fs33.copyFileSync }) {
+    const inside = path34.relative(path34.resolve(root), path34.resolve(execPath));
+    if (platform !== "win32" || inside.startsWith("..") || path34.isAbsolute(inside))
         return execPath;
-    const runner = path33.join(into, "upgrade-node.exe");
-    fs34.mkdirSync(path33.dirname(runner), { recursive: true });
+    const runner = path34.join(into, "upgrade-node.exe");
+    fs33.mkdirSync(path34.dirname(runner), { recursive: true });
     try {
         copy(execPath, runner);
         return runner;
@@ -17955,25 +18153,25 @@ function upgradeRunner({ root, home: home4, into = path33.join(home4, "upgrade")
     }
 }
 function spawnDetachedUpgrade({ root, file, home: home4, profile, log, failed: failed13 = () => {
-}, runner = upgradeRunner({ root, home: home4 }), elsewhere = () => upgradeRunner({ root, home: home4, into: fs34.mkdtempSync(path33.join(os7.tmpdir(), RUNNER_TEMP)) }), spawnChild = spawn2 }) {
+}, runner = upgradeRunner({ root, home: home4 }), elsewhere = () => upgradeRunner({ root, home: home4, into: fs33.mkdtempSync(path34.join(os7.tmpdir(), RUNNER_TEMP)) }), spawnChild = spawn3 }) {
     try {
-        if (fs34.statSync(log).size > 1024 * 1024)
-            fs34.renameSync(log, log + ".1");
+        if (fs33.statSync(log).size > 1024 * 1024)
+            fs33.renameSync(log, log + ".1");
     }
     catch {
     }
     const args = [
-        path33.join(root, "app", "index.mjs"),
+        path34.join(root, "app", "index.mjs"),
         "upgrade",
         "--from",
         file,
         "--record",
-        path33.join(home4, "upgrade", "last-upgrade.json"),
+        path34.join(home4, "upgrade", "last-upgrade.json"),
         ...profile ? ["--profile", profile, "--home", home4] : []
     ];
     const reason = (e) => `无法启动升级程序（${e?.code ?? e?.message ?? e}）。把它加入安全软件的允许列表后重试，或用 ${process.platform === "win32" ? "upgrade.bat" : "./upgrade.sh"} 手动更新`;
     const launch = (program, last) => {
-        const out = fs34.openSync(log, "a");
+        const out = fs33.openSync(log, "a");
         try {
             spawnChild(program, args, { cwd: root, detached: true, windowsHide: true, stdio: ["ignore", out, out], env: productEnvironment() }).on("error", (e) => {
                 if (last || program === process.execPath)
@@ -17990,7 +18188,7 @@ function spawnDetachedUpgrade({ root, file, home: home4, profile, log, failed: f
             }).unref();
         }
         finally {
-            fs34.closeSync(out);
+            fs33.closeSync(out);
         }
     };
     launch(runner, false);
@@ -18023,8 +18221,8 @@ var init_update_install = __esm({
         RUNNER_TEMP = "neronet-upgrade-runner-";
     }
 });
-import fs35 from "node:fs";
-import path34 from "node:path";
+import fs34 from "node:fs";
+import path35 from "node:path";
 import { execFile as execFile4 } from "node:child_process";
 import { promisify as promisify4 } from "node:util";
 function ffmpegAsset(platform = process.platform, arch = process.arch) {
@@ -18035,8 +18233,8 @@ function ffmpegAsset(platform = process.platform, arch = process.arch) {
     return null;
 }
 function findFile(dir, name) {
-    for (const entry of fs35.readdirSync(dir, { withFileTypes: true })) {
-        const full = path34.join(dir, entry.name);
+    for (const entry of fs34.readdirSync(dir, { withFileTypes: true })) {
+        const full = path35.join(dir, entry.name);
         if (entry.isFile() && entry.name.toLowerCase() === name)
             return full;
         if (entry.isDirectory()) {
@@ -18048,8 +18246,8 @@ function findFile(dir, name) {
     return null;
 }
 function createFfmpegInstaller({ home: home4, fetch: fetch2 = globalThis.fetch, platform = process.platform, arch = process.arch, current: current3 = product_default.version, publicKey = release_key_default.publicKey, log }) {
-    const dir = path34.join(home4, "data", "tools", "ffmpeg");
-    const exe = path34.join(dir, platform === "win32" ? "ffmpeg.exe" : "ffmpeg");
+    const dir = path35.join(home4, "data", "tools", "ffmpeg");
+    const exe = path35.join(dir, platform === "win32" ? "ffmpeg.exe" : "ffmpeg");
     setInstalledFfmpeg(exe);
     let state = { phase: "idle", error: null, received: 0, total: 0 }, running2 = null;
     return {
@@ -18074,9 +18272,9 @@ function createFfmpegInstaller({ home: home4, fetch: fetch2 = globalThis.fetch, 
                 return;
             state = { phase: "downloading", error: null, received: 0, total: 0 };
             running2 = (async () => {
-                const work = path34.join(home4, "data", "tools", "ffmpeg-download");
-                fs35.rmSync(work, { recursive: true, force: true });
-                fs35.mkdirSync(work, { recursive: true });
+                const work = path35.join(home4, "data", "tools", "ffmpeg-download");
+                fs34.rmSync(work, { recursive: true, force: true });
+                fs34.mkdirSync(work, { recursive: true });
                 try {
                     const { base, rows } = await signedSums({ fetch: fetch2, version: current3, into: work, publicKey });
                     const file = await downloadListed({
@@ -18084,56 +18282,56 @@ function createFfmpegInstaller({ home: home4, fetch: fetch2 = globalThis.fetch, 
                         base,
                         rows,
                         name: asset,
-                        file: path34.join(work, asset),
+                        file: path35.join(work, asset),
                         maxBytes: 300 * 1024 * 1024,
                         onProgress: ({ received, total }) => {
                             state = { ...state, received, total };
                         }
                     });
                     state = { ...state, phase: "installing" };
-                    const out = path34.join(work, "extracted");
-                    fs35.mkdirSync(out);
-                    const tar = platform === "win32" ? path34.join(process.env.SystemRoot ?? "C:\\Windows", "System32", "tar.exe") : "tar";
+                    const out = path35.join(work, "extracted");
+                    fs34.mkdirSync(out);
+                    const tar = platform === "win32" ? path35.join(process.env.SystemRoot ?? "C:\\Windows", "System32", "tar.exe") : "tar";
                     await exec3(tar, ["-xf", file, "-C", out], { windowsHide: true, timeout: 3e5 });
-                    const binary = findFile(out, path34.basename(exe));
+                    const binary = findFile(out, path35.basename(exe));
                     if (!binary)
                         throw Error("NERONET_FFMPEG_INSTALL_FAILED: no ffmpeg in the archive");
                     const fresh2 = dir + ".new";
-                    fs35.rmSync(fresh2, { recursive: true, force: true });
-                    fs35.mkdirSync(fresh2, { recursive: true });
-                    fs35.copyFileSync(binary, path34.join(fresh2, path34.basename(exe)));
+                    fs34.rmSync(fresh2, { recursive: true, force: true });
+                    fs34.mkdirSync(fresh2, { recursive: true });
+                    fs34.copyFileSync(binary, path35.join(fresh2, path35.basename(exe)));
                     if (platform !== "win32")
-                        fs35.chmodSync(path34.join(fresh2, path34.basename(exe)), 493);
-                    for (const name of fs35.readdirSync(out, { recursive: true }))
-                        if (/^(LICENSE|COPYING|README)/i.test(path34.basename(String(name)))) {
+                        fs34.chmodSync(path35.join(fresh2, path35.basename(exe)), 493);
+                    for (const name of fs34.readdirSync(out, { recursive: true }))
+                        if (/^(LICENSE|COPYING|README)/i.test(path35.basename(String(name)))) {
                             try {
-                                fs35.copyFileSync(path34.join(out, String(name)), path34.join(fresh2, path34.basename(String(name))));
+                                fs34.copyFileSync(path35.join(out, String(name)), path35.join(fresh2, path35.basename(String(name))));
                             }
                             catch {
                             }
                         }
                     let runs = false;
                     try {
-                        runs = /ffmpeg version/i.test((await runProcess(path34.join(fresh2, path34.basename(exe)), ["-hide_banner", "-version"], { timeoutMs: 15e3 })).stdout.toString());
+                        runs = /ffmpeg version/i.test((await runProcess(path35.join(fresh2, path35.basename(exe)), ["-hide_banner", "-version"], { timeoutMs: 15e3 })).stdout.toString());
                     }
                     catch {
                     }
                     if (!runs) {
-                        fs35.rmSync(fresh2, { recursive: true, force: true });
+                        fs34.rmSync(fresh2, { recursive: true, force: true });
                         throw Error("NERONET_FFMPEG_INSTALL_FAILED: the downloaded ffmpeg does not run on this computer");
                     }
-                    fs35.rmSync(dir, { recursive: true, force: true });
-                    fs35.renameSync(fresh2, dir);
+                    fs34.rmSync(dir, { recursive: true, force: true });
+                    fs34.renameSync(fresh2, dir);
                     setInstalledFfmpeg(exe);
                     if (await findFfmpeg() !== exe && !process.env.NERONET_FFMPEG) {
-                        fs35.rmSync(dir, { recursive: true, force: true });
+                        fs34.rmSync(dir, { recursive: true, force: true });
                         throw Error("NERONET_FFMPEG_INSTALL_FAILED: the installed ffmpeg does not run on this computer");
                     }
                     state = { phase: "done", error: null, received: state.received, total: state.total };
                     log?.info("ffmpeg installed from release %s", current3);
                 }
                 finally {
-                    fs35.rmSync(work, { recursive: true, force: true });
+                    fs34.rmSync(work, { recursive: true, force: true });
                 }
             })().catch((e) => {
                 state = { ...state, phase: "failed", error: String(e?.message ?? e).slice(0, 300) };
@@ -18170,8 +18368,8 @@ var init_ffmpeg_install = __esm({
         exec3 = promisify4(execFile4);
     }
 });
-import fs36 from "node:fs";
-import path35 from "node:path";
+import fs35 from "node:fs";
+import path36 from "node:path";
 import crypto18 from "node:crypto";
 async function startProductManagement(o) {
     const { home: home4, configDir, deployment: deployment4, runtimeConfig, logger: logger2, logFiles: logFiles2, record: record4, signal, readRuntime, adapters, account, processes, processOf, policy } = o;
@@ -18199,7 +18397,7 @@ async function startProductManagement(o) {
             }
         },
         processOf,
-        stateFile: path35.join(home4, NOTICE_STATE_FILE),
+        stateFile: path36.join(home4, NOTICE_STATE_FILE),
         log: (level, msg) => notifyLog[level](msg)
     });
     const updates = createUpdateChecker({
@@ -18240,7 +18438,10 @@ async function startProductManagement(o) {
                 record4({ initialPasswordWriteFailed: true, errorCode: e?.code ?? null });
             }
         },
-        bootstrap: { onPasswordChanged: () => {
+        bootstrap: { passwordKept: () => {
+                const boot = bootstrapState(home4);
+                return boot.active || boot.unknown;
+            }, onPasswordChanged: () => {
                 const cleared = clearInitialPassword(home4);
                 if (cleared.existed)
                     record4(cleared.removed ? { initialPasswordFileRemoved: true, reason: "password-changed" } : { initialPasswordFileRemoveFailed: true, errorCode: cleared.errorCode ?? null });
@@ -18296,10 +18497,10 @@ async function startProductManagement(o) {
 function bootstrapEnvironment({ home: home4, configDir, record: record4 }) {
     const env = { ...process.env };
     const operatorPassword = typeof env.NERONET_WEBUI_BOOTSTRAP_PASSWORD === "string" && env.NERONET_WEBUI_BOOTSTRAP_PASSWORD.length >= 8;
-    if (!fs36.existsSync(path35.join(configDir, "webui.json")) && operatorPassword) {
+    if (!fs35.existsSync(path36.join(configDir, "webui.json")) && operatorPassword) {
         clearInitialPassword(home4);
     }
-    else if (!fs36.existsSync(path35.join(configDir, "webui.json"))) {
+    else if (!fs35.existsSync(path36.join(configDir, "webui.json"))) {
         const initial = crypto18.randomBytes(24).toString("base64url");
         writeFileAtomic(initialPasswordFile(home4), initial + "\n", { mode: 384 });
         env.NERONET_WEBUI_BOOTSTRAP_PASSWORD = initial;
@@ -18336,10 +18537,10 @@ var init_product_management = __esm({
         init_deployment_profile();
     }
 });
-import fs37 from "node:fs";
-import path36 from "node:path";
+import fs36 from "node:fs";
+import path37 from "node:path";
 function readAccountBinding(home4) {
-    const r = readConfigFile(path36.join(home4, ACCOUNT_BINDING_FILE));
+    const r = readConfigFile(path37.join(home4, ACCOUNT_BINDING_FILE));
     if (r.state === "missing")
         return null;
     if (r.state !== "ok")
@@ -18361,24 +18562,24 @@ function bindingForSelection(home4) {
 function writeAccountBinding(home4, { uin, enrolledPid }, { hardLinks = !underPRoot() } = {}) {
     if (!/^[1-9]\d{4,10}$/.test(String(uin)))
         throw Error("NERONET_ACCOUNT_BINDING_INVALID");
-    const file = path36.join(home4, ACCOUNT_BINDING_FILE), tmp = `${file}.${process.pid}.tmp`;
+    const file = path37.join(home4, ACCOUNT_BINDING_FILE), tmp = `${file}.${process.pid}.tmp`;
     const content = JSON.stringify({ uin: String(uin), enrolledPid }) + "\n";
     if (!hardLinks) {
-        fs37.writeFileSync(file, content, { flag: "wx" });
+        fs36.writeFileSync(file, content, { flag: "wx" });
         return;
     }
-    fs37.writeFileSync(tmp, content);
+    fs36.writeFileSync(tmp, content);
     try {
-        fs37.linkSync(tmp, file);
+        fs36.linkSync(tmp, file);
     }
     catch (e) {
         if (e?.code === "EEXIST")
             throw e;
-        fs37.rmSync(tmp, { force: true });
-        fs37.writeFileSync(file, content, { flag: "wx" });
+        fs36.rmSync(tmp, { force: true });
+        fs36.writeFileSync(file, content, { flag: "wx" });
     }
     finally {
-        fs37.rmSync(tmp, { force: true });
+        fs36.rmSync(tmp, { force: true });
     }
 }
 var ACCOUNT_BINDING_FILE;
@@ -18389,8 +18590,8 @@ var init_account_binding = __esm({
         ACCOUNT_BINDING_FILE = "account-binding.json";
     }
 });
-import fs38 from "node:fs";
-import path37 from "node:path";
+import fs37 from "node:fs";
+import path38 from "node:path";
 function standbyProcessView(row, boundUin2, current3 = null, accountsKnown = true) {
     const base = { pid: row.pid, name: "QQ", path: row.path ?? "", injected: false, connected: false, loggedIn: !!row.account, uin: row.account ?? "", method: "", account: null };
     if (current3?.pid === row.pid)
@@ -18407,7 +18608,7 @@ function standbyProcessView(row, boundUin2, current3 = null, accountsKnown = tru
 }
 function standbyManagement({ home: home4, deployment: deployment4, record: record4, status, listQQ: listQQ2, accountsKnown = true, loginQr = null }) {
     let running2 = null, controller = null, logger2 = null, starting = null, failedAt = -Infinity;
-    const configDir = path37.join(home4, "config");
+    const configDir = path38.join(home4, "config");
     const bound2 = () => {
         try {
             return readAccountBinding(home4);
@@ -18451,12 +18652,12 @@ function standbyManagement({ home: home4, deployment: deployment4, record: recor
         return { applicationReady: false, connected: false, attached: false, state: s.state ?? "starting", pid: s.pid ?? null, text: Array.isArray(s.text) ? s.text : [], networkState: null, accountBound: !!binding2, onebotNodes: onebotNodes(binding2?.uin), loginQr: !!loginQr };
     };
     async function open() {
-        fs38.mkdirSync(configDir, { recursive: true });
+        fs37.mkdirSync(configDir, { recursive: true });
         const runtimeConfig = new RuntimeConfig(configDir);
         await runtimeConfig.createIfMissing();
         const runtime = runtimeConfig.effective();
         const logFiles2 = new FileTransport({
-            directory: process.env.NERONET_LOG_DIR || path37.join(home4, "logs"),
+            directory: process.env.NERONET_LOG_DIR || path38.join(home4, "logs"),
             maxTotalMb: runtime.logMaxTotalMb,
             retainDays: runtime.logRetainDays,
             perUinEnabled: runtime.logPerUin,
@@ -18565,12 +18766,12 @@ __export(login_qr_exports, {
     runLoginQr: () => runLoginQr,
     shadedPixel: () => shadedPixel
 });
-import fs39 from "node:fs";
+import fs38 from "node:fs";
 import os8 from "node:os";
-import path38 from "node:path";
+import path39 from "node:path";
 import { execFile as execFile5 } from "node:child_process";
 import { promisify as promisify5 } from "node:util";
-function localDisplays({ env = process.env, list = () => fs39.readdirSync("/tmp/.X11-unix"), owner = (name) => fs39.lstatSync(`/tmp/.X11-unix/${name}`).uid, uid: uid2 = process.getuid?.() } = {}) {
+function localDisplays({ env = process.env, list = () => fs38.readdirSync("/tmp/.X11-unix"), owner = (name) => fs38.lstatSync(`/tmp/.X11-unix/${name}`).uid, uid: uid2 = process.getuid?.() } = {}) {
     let sockets = [];
     try {
         sockets = list().filter((name) => /^X\d+$/.test(name)).filter((name) => {
@@ -18654,7 +18855,7 @@ function loginQrTools({ run = exec4 } = {}) {
                 return null;
             }
             finally {
-                fs39.rmSync(large, { force: true });
+                fs38.rmSync(large, { force: true });
             }
         },
         pixel: (file, point) => tool("convert", [file, "-format", `%[pixel:p{${point.x},${point.y}}]`, "info:"]),
@@ -18674,10 +18875,10 @@ async function attached(home4) {
     }
 }
 function clickLock(home4, owner, { now: now2 = Date.now } = {}) {
-    const file = path38.join(home4, CLICK_LOCK_FILE);
+    const file = path39.join(home4, CLICK_LOCK_FILE);
     return () => {
         try {
-            const held = JSON.parse(fs39.readFileSync(file, "utf8"));
+            const held = JSON.parse(fs38.readFileSync(file, "utf8"));
             const age = now2() - Number(held?.at);
             if (held?.owner !== owner && age >= 0 && age < CLICK_LOCK_MS)
                 return false;
@@ -18685,7 +18886,7 @@ function clickLock(home4, owner, { now: now2 = Date.now } = {}) {
         catch {
         }
         try {
-            fs39.writeFileSync(file, JSON.stringify({ owner, at: now2() }) + "\n", { mode: 384 });
+            fs38.writeFileSync(file, JSON.stringify({ owner, at: now2() }) + "\n", { mode: 384 });
         }
         catch {
         }
@@ -18746,7 +18947,7 @@ async function runLoginQr({ home: home4, qqExecutable, timeoutMs = 6e5, tools = 
         print(`缺少工具：${absent.join("、")}。Docker 镜像已自带。安装：${installCommand(absent)}，然后重新运行。`);
         return 2;
     }
-    const shot = path38.join(home4, "login-window.png"), png = path38.join(home4, "login-qr.png");
+    const shot = path39.join(home4, "login-window.png"), png = path39.join(home4, "login-qr.png");
     const until = now2() + timeoutMs;
     const state = { shown: null, refreshedAt: -Infinity, ticked: false };
     const mayClick = clickLock(home4, `command:${process.pid}`, { now: now2 });
@@ -18819,7 +19020,7 @@ async function runLoginQr({ home: home4, qqExecutable, timeoutMs = 6e5, tools = 
     }
     finally {
         try {
-            fs39.rmSync(shot, { force: true });
+            fs38.rmSync(shot, { force: true });
         }
         catch {
         }
@@ -18830,9 +19031,9 @@ function loginQrService({ home: home4, qqExecutable, tools = loginQrTools(), fin
     const mayClick = clickLock(home4, `web:${process.pid}`, { now: now2 });
     let missing = null, last = null, lastAt = -Infinity, running2 = null, image = null;
     const round = async () => {
-        const dir = fs39.mkdtempSync(path38.join(tmp, "neronet-login-qr-"));
+        const dir = fs38.mkdtempSync(path39.join(tmp, "neronet-login-qr-"));
         try {
-            const r = await loginQrRound({ home: home4, state, shot: path38.join(dir, "window.png"), tools, findQQ, displays, now: now2, mayClick });
+            const r = await loginQrRound({ home: home4, state, shot: path39.join(dir, "window.png"), tools, findQQ, displays, now: now2, mayClick });
             if (r.status === "code") {
                 if (image?.code !== r.code)
                     image = { code: r.code, png: Buffer.from(await tools.codePng(r.code)).toString("base64") };
@@ -18859,7 +19060,7 @@ function loginQrService({ home: home4, qqExecutable, tools = loginQrTools(), fin
             return { state: "waiting-qq", text: "正在读取 QQ 的登录窗口……" };
         }
         finally {
-            fs39.rmSync(dir, { recursive: true, force: true });
+            fs38.rmSync(dir, { recursive: true, force: true });
         }
     };
     return {
@@ -18905,13 +19106,13 @@ async function main8(args = process.argv.slice(2)) {
         process.exitCode = 2;
         return;
     }
-    const home4 = path38.resolve(values2["--home"] ?? findDataFolder(packageRoot));
-    if (!fs39.existsSync(home4)) {
+    const home4 = path39.resolve(values2["--home"] ?? findDataFolder(packageRoot));
+    if (!fs38.existsSync(home4)) {
         console.error(`没有找到数据目录：${home4}。请先运行 ./start.sh。`);
         process.exitCode = 2;
         return;
     }
-    const profile = loadDeploymentProfile({ file: values2["--profile"] ?? process.env.NERONET_DEPLOYMENT_PROFILE ?? path38.join(home4, "deployment.json") });
+    const profile = loadDeploymentProfile({ file: values2["--profile"] ?? process.env.NERONET_DEPLOYMENT_PROFILE ?? path39.join(home4, "deployment.json") });
     const timeout = Number(values2["--timeout"] ?? 600);
     process.exitCode = await runLoginQr({ home: home4, qqExecutable: profile.qqExecutable, timeoutMs: Number.isFinite(timeout) && timeout > 0 ? timeout * 1e3 : 6e5 });
 }
@@ -18949,7 +19150,7 @@ var init_login_qr = __esm({
         sleep = (ms) => new Promise((resolve2) => setTimeout(resolve2, ms));
         xvfbOf = (home4) => {
             try {
-                return JSON.parse(fs39.readFileSync(path38.join(home4, "xvfb.json"), "utf8"));
+                return JSON.parse(fs38.readFileSync(path39.join(home4, "xvfb.json"), "utf8"));
             }
             catch {
                 return null;
@@ -19008,11 +19209,11 @@ var init_wire = __esm({
             messageLimit: 65536,
             bodyLimit: 16777216,
             requestCapacity: 16,
-            requestBodyLimit: 8192,
+            requestBodyLimit: 1048576,
             refusalWait: 1,
             accountServed: 15
         });
-        OP = Object.freeze({ hello: 1, request: 2, ack: 3, reply: 4, error: 5, push: 6, policyExtension: 19, refusal: 32760, binding: 32761, account: 32764, network: 32765, stop: 32766 });
+        OP = Object.freeze({ hello: 1, request: 2, ack: 3, reply: 4, error: 5, push: 6, policyExtension: 19, refusal: 32760, binding: 32761, pushLoss: 32763, account: 32764, network: 32765, stop: 32766 });
         LIMITS = [WIRE2.commandLimit, WIRE2.messageLimit, WIRE2.bodyLimit];
         Reader = class {
             constructor(onFrame) {
@@ -19064,7 +19265,7 @@ var init_wire = __esm({
         };
     }
 });
-import path39 from "node:path";
+import path40 from "node:path";
 function nativeEndpoint(pid2, { platform = process.platform, socketPath } = {}) {
     if (!Number.isSafeInteger(pid2) || pid2 < 1)
         throw Error("Invalid QQ PID");
@@ -19077,7 +19278,7 @@ function nativeEndpoint(pid2, { platform = process.platform, socketPath } = {}) 
         throw Error("NERONET_NATIVE_PLATFORM_UNSUPPORTED");
     if (socketPath === void 0)
         throw Error("NERONET_NATIVE_ENDPOINT_REQUIRED");
-    if (typeof socketPath !== "string" || !path39.posix.isAbsolute(socketPath) || socketPath.includes("\0") || path39.posix.normalize(socketPath) !== socketPath || Buffer.byteLength(socketPath, "utf8") > 107) {
+    if (typeof socketPath !== "string" || !path40.posix.isAbsolute(socketPath) || socketPath.includes("\0") || path40.posix.normalize(socketPath) !== socketPath || Buffer.byteLength(socketPath, "utf8") > 107) {
         throw Error("NERONET_NATIVE_ENDPOINT_INVALID");
     }
     return socketPath;
@@ -19248,6 +19449,10 @@ var init_native_client = __esm({
                     this.emit("packet", { pid: this.pid, seqId: Number(f.value0), error: f.status, cmd: f.cmd, uin: this.uin, body: Buffer.from(f.body) });
                     return;
                 }
+                if (f.op === OP.pushLoss) {
+                    this.emit("pushes-lost", { queueFull: Number(f.value0), unreadable: f.status >>> 0 });
+                    return;
+                }
                 const pending = this.pending.get(f.requestId);
                 if (!pending) {
                     if (this.abandoned.has(f.requestId) && (f.op === OP.error || f.op === OP.reply))
@@ -19284,8 +19489,10 @@ var init_native_client = __esm({
                 if (this.next > 4294967295)
                     return Promise.reject(Error("NERONET_REQUEST_IDS_EXHAUSTED"));
                 const size = body?.length ?? 0;
-                if (size < 1 || size > WIRE2.requestBodyLimit || Buffer.byteLength(String(cmd ?? "")) > WIRE2.commandLimit)
-                    return Promise.reject(Object.assign(Error(`NERONET_REQUEST_TOO_LARGE: ${size} bytes (at most ${WIRE2.requestBodyLimit})`), { code: "NERONET_REQUEST_TOO_LARGE" }));
+                if (size < 1 || size > WIRE2.requestBodyLimit || Buffer.byteLength(String(cmd ?? "")) > WIRE2.commandLimit) {
+                    const reason = size > WIRE2.requestBodyLimit ? `内容太大（${size} 字节，上限 ${WIRE2.requestBodyLimit} 字节），请减少文字、图片或转发消息的数量，分几次发送` : "请求内容为空或命令过长";
+                    return Promise.reject(Object.assign(Error("NERONET_REQUEST_TOO_LARGE: " + reason), { code: "NERONET_REQUEST_TOO_LARGE" }));
+                }
                 if (this.inNative < WIRE2.requestCapacity && !this.queue.length)
                     return this.start(cmd, body, replyTimeoutMs);
                 if (this.queue.length >= SEND_QUEUE_MAX)
@@ -19458,10 +19665,10 @@ var init_native_client = __esm({
         };
     }
 });
-import fs40 from "node:fs";
-import path40 from "node:path";
+import fs39 from "node:fs";
+import path41 from "node:path";
 import os9 from "node:os";
-import { spawn as spawn3, execFile as execFile6 } from "node:child_process";
+import { spawn as spawn4, execFile as execFile6 } from "node:child_process";
 import { createHash as createHash4 } from "node:crypto";
 function parseHello(buffer) {
     if (buffer.length < WIRE2.headerBytes)
@@ -19480,11 +19687,11 @@ function parseHello(buffer) {
 function runDirectory(home4, options) {
     for (const dir of runFolders(home4, options)) {
         try {
-            fs40.mkdirSync(dir, { recursive: true, mode: 448 });
-            const st = fs40.lstatSync(dir);
+            fs39.mkdirSync(dir, { recursive: true, mode: 448 });
+            const st = fs39.lstatSync(dir);
             if (st.isDirectory() && st.uid === process.getuid() && st.mode & 63) {
                 try {
-                    fs40.chmodSync(dir, 448);
+                    fs39.chmodSync(dir, 448);
                 }
                 catch {
                 }
@@ -19499,18 +19706,18 @@ function runDirectory(home4, options) {
 }
 function endpointOf(home4, pid2, options) {
     const folders = runFolders(home4, options), name = `native-${pid2}.sock`;
-    return folders.map((dir) => path40.join(dir, name)).find((file) => privateFolder(path40.dirname(file)) && fs40.existsSync(file)) ?? path40.join(folders.find(privateFolder) ?? path40.join(home4, "run"), name);
+    return folders.map((dir) => path41.join(dir, name)).find((file) => privateFolder(path41.dirname(file)) && fs39.existsSync(file)) ?? path41.join(folders.find(privateFolder) ?? path41.join(home4, "run"), name);
 }
 function bindingCacheRoot(home4, { env = process.env, uid: uid2 = process.getuid?.(), tmp = os9.tmpdir(), homedir = os9.homedir(), skip = [] } = {}) {
     const skipped = new Map(skip.map((s) => [s.root, s.reason]));
-    const absolute = (value) => value && path40.isAbsolute(value) ? value : null;
+    const absolute = (value) => value && path41.isAbsolute(value) ? value : null;
     const candidates = [
-        path40.join(absolute(env.XDG_CACHE_HOME) ?? path40.join(homedir, ".cache"), "NeroNet", "binding-cache"),
-        path40.join(home4, "binding-cache")
+        path41.join(absolute(env.XDG_CACHE_HOME) ?? path41.join(homedir, ".cache"), "NeroNet", "binding-cache"),
+        path41.join(home4, "binding-cache")
     ];
     if (absolute(env.XDG_RUNTIME_DIR))
-        candidates.push(path40.join(env.XDG_RUNTIME_DIR, "neronet-binding-cache"));
-    candidates.push(path40.join(tmp, "neronet-" + uid2, "binding-cache"));
+        candidates.push(path41.join(env.XDG_RUNTIME_DIR, "neronet-binding-cache"));
+    candidates.push(path41.join(tmp, "neronet-" + uid2, "binding-cache"));
     const problems = [];
     for (const root of candidates) {
         let reason = null;
@@ -19519,18 +19726,18 @@ function bindingCacheRoot(home4, { env = process.env, uid: uid2 = process.getuid
             continue;
         }
         try {
-            if (root.startsWith(path40.join(tmp, "neronet-" + uid2) + path40.sep)) {
-                const parent = path40.join(tmp, "neronet-" + uid2);
-                fs40.mkdirSync(parent, { mode: 448, recursive: true });
-                const p2 = fs40.lstatSync(parent);
+            if (root.startsWith(path41.join(tmp, "neronet-" + uid2) + path41.sep)) {
+                const parent = path41.join(tmp, "neronet-" + uid2);
+                fs39.mkdirSync(parent, { mode: 448, recursive: true });
+                const p2 = fs39.lstatSync(parent);
                 if (!p2.isDirectory() || p2.uid !== uid2 || p2.mode & 63)
                     throw Object.assign(Error("parent"), { code: "parent-not-private" });
             }
-            fs40.mkdirSync(root, { recursive: true, mode: 448 });
-            let st = fs40.lstatSync(root);
+            fs39.mkdirSync(root, { recursive: true, mode: 448 });
+            let st = fs39.lstatSync(root);
             if (st.isDirectory() && st.uid === uid2 && st.mode & 63) {
-                fs40.chmodSync(root, 448);
-                st = fs40.lstatSync(root);
+                fs39.chmodSync(root, 448);
+                st = fs39.lstatSync(root);
             }
             if (!st.isDirectory())
                 reason = "not-a-directory";
@@ -19539,9 +19746,9 @@ function bindingCacheRoot(home4, { env = process.env, uid: uid2 = process.getuid
             else if (st.mode & 63)
                 reason = "mode-not-private";
             else {
-                const probe2 = path40.join(root, ".write-test-" + process.pid);
-                fs40.writeFileSync(probe2, "");
-                fs40.rmSync(probe2, { force: true });
+                const probe2 = path41.join(root, ".write-test-" + process.pid);
+                fs39.writeFileSync(probe2, "");
+                fs39.rmSync(probe2, { force: true });
             }
         }
         catch (error2) {
@@ -19570,31 +19777,31 @@ async function prepareInCache(home4, options, { prepare: prepare3 = prepareBindi
 function qqDataDirectory(args = [], env = process.env) {
     const given3 = args.find((a) => a.startsWith("--user-data-dir="))?.slice("--user-data-dir=".length);
     if (given3)
-        return path40.resolve(given3);
-    return path40.join(env.XDG_CONFIG_HOME?.startsWith("/") ? env.XDG_CONFIG_HOME : path40.join(env.HOME || os9.homedir(), ".config"), "QQ");
+        return path41.resolve(given3);
+    return path41.join(env.XDG_CONFIG_HOME?.startsWith("/") ? env.XDG_CONFIG_HOME : path41.join(env.HOME || os9.homedir(), ".config"), "QQ");
 }
 function updatedWrappers(dataDir) {
     let names = [];
     try {
-        names = fs40.readdirSync(path40.join(dataDir, "versions"));
+        names = fs39.readdirSync(path41.join(dataDir, "versions"));
     }
     catch {
     }
-    return names.filter((n2) => BUILD.test(n2)).map((n2) => path40.join(dataDir, "versions", n2, "wrapper.node")).filter((f) => fs40.statSync(f, { throwIfNoEntry: false })?.isFile());
+    return names.filter((n2) => BUILD.test(n2)).map((n2) => path41.join(dataDir, "versions", n2, "wrapper.node")).filter((f) => fs39.statSync(f, { throwIfNoEntry: false })?.isFile());
 }
 function expectedWrapper(qqExecutable, dataDir) {
     let current3 = null;
     try {
-        current3 = JSON.parse(fs40.readFileSync(path40.join(dataDir, "versions", "config.json"), "utf8")).curVersion;
+        current3 = JSON.parse(fs39.readFileSync(path41.join(dataDir, "versions", "config.json"), "utf8")).curVersion;
     }
     catch {
     }
-    const updated = typeof current3 === "string" && BUILD.test(current3) ? path40.join(dataDir, "versions", current3, "wrapper.node") : null;
+    const updated = typeof current3 === "string" && BUILD.test(current3) ? path41.join(dataDir, "versions", current3, "wrapper.node") : null;
     return updated && updatedWrappers(dataDir).includes(updated) ? updated : installationWrapper(qqExecutable);
 }
 function buildOfWrapper(wrapper) {
     try {
-        const version = JSON.parse(fs40.readFileSync(path40.join(path40.dirname(wrapper), "package.json"), "utf8")).version;
+        const version = JSON.parse(fs39.readFileSync(path41.join(path41.dirname(wrapper), "package.json"), "utf8")).version;
         return typeof version === "string" && BUILD.test(version) ? version : null;
     }
     catch {
@@ -19627,8 +19834,8 @@ function locatorDiagnosis(stdout, stderr) {
 }
 function prepareBinding({ artifacts: artifacts3, qqExecutable, wrapper, cacheRoot, signal, onEvent = () => {
 } }) {
-    const locator = path40.join(artifacts3, LOCATOR), host = fs40.realpathSync(qqExecutable);
-    if (!fs40.statSync(wrapper, { throwIfNoEntry: false })?.isFile())
+    const locator = path41.join(artifacts3, LOCATOR), host = fs39.realpathSync(qqExecutable);
+    if (!fs39.statSync(wrapper, { throwIfNoEntry: false })?.isFile())
         return Promise.reject(Error("NERONET_LINUX_WRAPPER_MISSING"));
     return new Promise((resolve2, reject) => {
         let partial = "";
@@ -19647,13 +19854,13 @@ function prepareBinding({ artifacts: artifacts3, qqExecutable, wrapper, cacheRoo
             if (error2)
                 return reject(Object.assign(Error(signal?.aborted ? "NERONET_PREPARE_CANCELLED" : "NERONET_PREPARE_FAILED"), { events, locator: locatorDiagnosis(stdout, stderr) }));
             const last = events.at(-1);
-            const image = createHash4("sha256").update(fs40.readFileSync(wrapper)).digest("hex");
+            const image = createHash4("sha256").update(fs39.readFileSync(wrapper)).digest("hex");
             if (!last || !events.every((e) => e.bindingPreparation === true && e.imageSha256 === image) || last.state !== "structurally-validated" || typeof last.binding !== "string")
                 return reject(Error("NERONET_PREPARE_RESULT_INVALID"));
-            const binding2 = fs40.realpathSync(last.binding), root = fs40.realpathSync(cacheRoot);
-            if (path40.relative(root, binding2).startsWith("..") || path40.isAbsolute(path40.relative(root, binding2)))
+            const binding2 = fs39.realpathSync(last.binding), root = fs39.realpathSync(cacheRoot);
+            if (path41.relative(root, binding2).startsWith("..") || path41.isAbsolute(path41.relative(root, binding2)))
                 return reject(Error("NERONET_PREPARE_RESULT_INVALID"));
-            resolve2({ binding: binding2, text: fs40.readFileSync(binding2, "ascii"), events, state: last.state, imageSha256: image, wrapper });
+            resolve2({ binding: binding2, text: fs39.readFileSync(binding2, "ascii"), events, state: last.state, imageSha256: image, wrapper });
         });
         child.stdout?.on("data", (chunk2) => {
             const lines = (partial + chunk2).split("\n");
@@ -19686,43 +19893,43 @@ function launchEnvironment(base, { component: component2, endpointDirectory, arg
 function preloadPath(component2, { tmp = os9.tmpdir(), uid: uid2 = process.getuid?.() } = {}) {
     if (!/[\s:]/.test(component2))
         return component2;
-    const dir = path40.join(tmp, "neronet-" + uid2);
+    const dir = path41.join(tmp, "neronet-" + uid2);
     if (/[\s:]/.test(dir))
         throw Error("NERONET_LINUX_PACKAGE_PATH_UNSUPPORTED");
-    fs40.mkdirSync(dir, { recursive: true, mode: 448 });
-    const st = fs40.lstatSync(dir);
+    fs39.mkdirSync(dir, { recursive: true, mode: 448 });
+    const st = fs39.lstatSync(dir);
     if (!st.isDirectory() || st.uid !== uid2 || st.mode & 63)
         throw Error("NERONET_LINUX_PACKAGE_PATH_UNSUPPORTED");
-    const link2 = path40.join(dir, "neronet_live_binding-" + createHash4("sha256").update(component2).digest("hex").slice(0, 16) + ".so");
+    const link2 = path41.join(dir, "neronet_live_binding-" + createHash4("sha256").update(component2).digest("hex").slice(0, 16) + ".so");
     let current3 = null;
     try {
-        current3 = fs40.readlinkSync(link2);
+        current3 = fs39.readlinkSync(link2);
     }
     catch {
     }
     if (current3 !== component2) {
-        fs40.rmSync(link2, { force: true });
-        fs40.symlinkSync(component2, link2);
+        fs39.rmSync(link2, { force: true });
+        fs39.symlinkSync(component2, link2);
     }
     return link2;
 }
 function readEnd(file, limit, offset = 0) {
-    const fd = fs40.openSync(file, "r");
+    const fd = fs39.openSync(file, "r");
     try {
-        const size = fs40.fstatSync(fd).size, from = Math.max(offset, size - limit), buffer = Buffer.alloc(Math.max(0, size - from));
-        fs40.readSync(fd, buffer, 0, buffer.length, from);
+        const size = fs39.fstatSync(fd).size, from = Math.max(offset, size - limit), buffer = Buffer.alloc(Math.max(0, size - from));
+        fs39.readSync(fd, buffer, 0, buffer.length, from);
         return buffer;
     }
     finally {
-        fs40.closeSync(fd);
+        fs39.closeSync(fd);
     }
 }
 function capQQOutput(logFile, limit = 5 * 1024 * 1024) {
     const kept = logFile + ".1", keep = (from) => {
         const end = readEnd(from, limit);
-        fs40.rmSync(kept, { force: true });
+        fs39.rmSync(kept, { force: true });
         try {
-            fs40.writeFileSync(kept, end, { mode: 384 });
+            fs39.writeFileSync(kept, end, { mode: 384 });
         }
         catch {
         }
@@ -19735,7 +19942,7 @@ function capQQOutput(logFile, limit = 5 * 1024 * 1024) {
         }
         if (sizeOf2(logFile) > limit) {
             keep(logFile);
-            fs40.truncateSync(logFile, 0);
+            fs39.truncateSync(logFile, 0);
             cut2 = true;
         }
     }
@@ -19761,17 +19968,17 @@ function outputSince(file, offset, limit = 8192) {
 }
 function launchQQ({ qqExecutable, args = [], switches: switches2 = [], env, cwd, artifacts: artifacts3, home: home4, bindingText, logFile, slowMs = 9e4, limitMs = 6e5, onSlow = () => {
 }, signal }) {
-    const component2 = preloadPath(path40.join(artifacts3, COMPONENT)), endpointDirectory = runDirectory(home4);
+    const component2 = preloadPath(path41.join(artifacts3, COMPONENT)), endpointDirectory = runDirectory(home4);
     const environment2 = launchEnvironment(env, { component: component2, endpointDirectory, args });
     if (logFile)
         capQQOutput(logFile);
-    const log = logFile ? fs40.openSync(logFile, "a", 384) : "ignore";
-    const outputFrom = typeof log === "number" ? fs40.fstatSync(log).size : 0, output = () => logFile ? outputSince(logFile, outputFrom) : "";
+    const log = logFile ? fs39.openSync(logFile, "a", 384) : "ignore";
+    const outputFrom = typeof log === "number" ? fs39.fstatSync(log).size : 0, output = () => logFile ? outputSince(logFile, outputFrom) : "";
     const startedWith = qqArguments(args, switches2);
     let child;
     try {
-        child = spawn3(fs40.realpathSync(qqExecutable), startedWith, {
-            cwd: cwd && fs40.existsSync(cwd) ? cwd : os9.homedir(),
+        child = spawn4(fs39.realpathSync(qqExecutable), startedWith, {
+            cwd: cwd && fs39.existsSync(cwd) ? cwd : os9.homedir(),
             env: environment2,
             detached: true,
             stdio: ["ignore", log, log, "pipe"]
@@ -19779,7 +19986,7 @@ function launchQQ({ qqExecutable, args = [], switches: switches2 = [], env, cwd,
     }
     finally {
         if (typeof log === "number")
-            fs40.closeSync(log);
+            fs39.closeSync(log);
     }
     const channel2 = child.stdio[3];
     return new Promise((resolve2, reject) => {
@@ -19840,7 +20047,7 @@ function launchQQ({ qqExecutable, args = [], switches: switches2 = [], env, cwd,
 }
 async function untilUnchanged(file, { quietMs = 6e4, stepMs = 5e3, stop: stop2 = () => false, sleep: sleep7 = (ms) => new Promise((r) => setTimeout(r, ms)), look = (f) => {
     try {
-        const st = fs40.statSync(f);
+        const st = fs39.statSync(f);
         return `${st.ino}:${st.size}:${st.mtimeMs}`;
     }
     catch {
@@ -19893,12 +20100,12 @@ var init_launch = __esm({
         LOCATOR = "neronet_native_locator";
         COMPONENT = "neronet_live_binding.so";
         runFolders = (home4, { env = process.env, homedir = os9.homedir() } = {}) => [
-            path40.join(home4, "run"),
-            path40.join(env.XDG_CACHE_HOME && path40.isAbsolute(env.XDG_CACHE_HOME) ? env.XDG_CACHE_HOME : path40.join(homedir, ".cache"), "NeroNet", "run", createHash4("sha256").update(path40.resolve(home4)).digest("hex").slice(0, 12))
-        ].filter((dir) => Buffer.byteLength(path40.join(dir, "native-4194304.sock")) <= 107);
+            path41.join(home4, "run"),
+            path41.join(env.XDG_CACHE_HOME && path41.isAbsolute(env.XDG_CACHE_HOME) ? env.XDG_CACHE_HOME : path41.join(homedir, ".cache"), "NeroNet", "run", createHash4("sha256").update(path41.resolve(home4)).digest("hex").slice(0, 12))
+        ].filter((dir) => Buffer.byteLength(path41.join(dir, "native-4194304.sock")) <= 107);
         privateFolder = (dir) => {
             try {
-                const st = fs40.lstatSync(dir);
+                const st = fs39.lstatSync(dir);
                 return st.isDirectory() && st.uid === process.getuid() && (st.mode & 63) === 0;
             }
             catch {
@@ -19906,13 +20113,13 @@ var init_launch = __esm({
             }
         };
         CACHE_FAILURES = new Set(["PREPARE_CACHE_NOT_PRIVATE", "PREPARE_CACHE_LOCK", "PREPARE_CACHE_WRITE"]);
-        installationWrapper = (qqExecutable) => path40.join(path40.dirname(fs40.realpathSync(qqExecutable)), "resources/app/wrapper.node");
+        installationWrapper = (qqExecutable) => path41.join(path41.dirname(fs39.realpathSync(qqExecutable)), "resources/app/wrapper.node");
         BUILD = /^\d+\.\d+\.\d+-\d+$/;
         identifier = (value) => String(value ?? "").replace(/[^A-Za-z0-9_.:-]/g, "").slice(0, 96);
         namesDisplay = (args = [], env = {}) => !!(env.DISPLAY || env.WAYLAND_DISPLAY) || args.some((a) => a.startsWith("--display="));
         sizeOf2 = (file) => {
             try {
-                return fs40.statSync(file).size;
+                return fs39.statSync(file).size;
             }
             catch {
                 return 0;
@@ -19964,9 +20171,9 @@ var init_failure_texts = __esm({
         ]);
     }
 });
-import fs41 from "node:fs";
+import fs40 from "node:fs";
 import os10 from "node:os";
-function checkEnvironment({ read: read3 = (file) => fs41.readFileSync(file, "utf8"), stat = (file) => fs41.statSync(file), writable = (dir) => fs41.accessSync(dir, fs41.constants.W_OK), proot = underPRoot, executable = process.execPath } = {}) {
+function checkEnvironment({ read: read3 = (file) => fs40.readFileSync(file, "utf8"), stat = (file) => fs40.statSync(file), writable = (dir) => fs40.accessSync(dir, fs40.constants.W_OK), proot = underPRoot, executable = process.execPath } = {}) {
     const results = [];
     const add = (id, ok2, failure4) => results.push(ok2 ? { id, state: "ok" } : { id, ...failure4 });
     add("proc-stat", tryOr(() => /^btime\s+\d+$/m.test(read3("/proc/stat")), false), { state: "fallback" });
@@ -19977,7 +20184,7 @@ function checkEnvironment({ read: read3 = (file) => fs41.readFileSync(file, "utf
         results.push({ id: "proot", state: "fallback" });
     return results;
 }
-function sharedMemoryNotice(statfs = fs41.statfsSync) {
+function sharedMemoryNotice(statfs = fs40.statfsSync) {
     const mib2 = sharedMemoryMiB(statfs);
     return mib2 < SHARED_MEMORY_MIB ? `共享内存（/dev/shm）只有 ${mib2} MiB，QQ 改用 --disable-dev-shm-usage 启动。使用 Docker 时可设置 --shm-size 1g。` : null;
 }
@@ -19988,8 +20195,8 @@ function qqSwitches(results, { sharedMiB = sharedMemoryMiB(), uid: uid2 = proces
 function pageSize() {
     let fd;
     try {
-        fd = fs41.openSync("/proc/self/smaps", "r");
-        const buf = Buffer.alloc(4096), n2 = fs41.readSync(fd, buf, 0, buf.length, null);
+        fd = fs40.openSync("/proc/self/smaps", "r");
+        const buf = Buffer.alloc(4096), n2 = fs40.readSync(fd, buf, 0, buf.length, null);
         const m = /^KernelPageSize:\s+(\d+) kB$/m.exec(buf.subarray(0, n2).toString("latin1"));
         return m ? Number(m[1]) * 1024 : 0;
     }
@@ -19999,7 +20206,7 @@ function pageSize() {
     finally {
         if (fd !== void 0)
             try {
-                fs41.closeSync(fd);
+                fs40.closeSync(fd);
             }
             catch {
             }
@@ -20021,7 +20228,7 @@ var init_environment = __esm({
                 return fallback;
             }
         };
-        sharedMemoryMiB = (statfs = fs41.statfsSync) => tryOr(() => {
+        sharedMemoryMiB = (statfs = fs40.statfsSync) => tryOr(() => {
             const s = statfs("/dev/shm");
             return Math.floor(Number(s.blocks) * Number(s.bsize) / 1048576);
         }, NaN);
@@ -20070,11 +20277,11 @@ __export(default_profile_exports, {
     ensureDefaultProfile: () => ensureDefaultProfile,
     main: () => main9
 });
-import fs42 from "node:fs";
-import path41 from "node:path";
+import fs41 from "node:fs";
+import path42 from "node:path";
 function buildDefaultProfile({ packageRoot: packageRoot2, qqExecutable, home: home4 = null }) {
-    const root = path41.resolve(packageRoot2), parent = path41.dirname(root);
-    const portable = home4 === null || path41.resolve(home4) === path41.join(root, PORTABLE_DATA_DIRECTORY);
+    const root = path42.resolve(packageRoot2), parent = path42.dirname(root);
+    const portable = home4 === null || path42.resolve(home4) === path42.join(root, PORTABLE_DATA_DIRECTORY);
     return {
         schema: 1,
         generated: true,
@@ -20082,13 +20289,13 @@ function buildDefaultProfile({ packageRoot: packageRoot2, qqExecutable, home: ho
         allowedComputerName: null,
         qqExecutable,
         installRoot: parent === root ? root : parent,
-        homeRoot: portable ? root : path41.dirname(path41.resolve(home4)),
+        homeRoot: portable ? root : path42.dirname(path42.resolve(home4)),
         portableData: portable,
         managementHosts: ["127.0.0.1", "::1", "localhost"]
     };
 }
 async function ensureDefaultProfile({ packageRoot: packageRoot2 = packageRoot, home: given3 = null, findQQ = runningQQExecutable2, platform = process.platform } = {}) {
-    const home4 = given3 ? path41.resolve(given3) : path41.join(path41.resolve(packageRoot2), PORTABLE_DATA_DIRECTORY), file = path41.join(home4, PROFILE_FILE_NAME);
+    const home4 = given3 ? path42.resolve(given3) : path42.join(path42.resolve(packageRoot2), PORTABLE_DATA_DIRECTORY), file = path42.join(home4, PROFILE_FILE_NAME);
     const existing = readJson2(file);
     if (existing && existing.generated !== true) {
         const profile2 = validateProfile(existing);
@@ -20122,10 +20329,10 @@ function writeProfile(file, profile, existing) {
     const text4 = JSON.stringify(profile, null, 2) + "\n";
     if (existing && JSON.stringify(existing, null, 2) + "\n" === text4)
         return false;
-    fs42.mkdirSync(path41.dirname(file), { recursive: true });
+    fs41.mkdirSync(path42.dirname(file), { recursive: true });
     const temporary = file + "." + process.pid + ".tmp";
-    fs42.writeFileSync(temporary, text4);
-    fs42.renameSync(temporary, file);
+    fs41.writeFileSync(temporary, text4);
+    fs41.renameSync(temporary, file);
     return true;
 }
 function adoptQQExecutable(file, qqExecutable) {
@@ -20159,7 +20366,7 @@ var init_default_profile = __esm({
         PROFILE_FILE_NAME = "deployment.json";
         readJson2 = (file) => {
             try {
-                return JSON.parse(fs42.readFileSync(file, "utf8").replace(/^\uFEFF/, ""));
+                return JSON.parse(fs41.readFileSync(file, "utf8").replace(/^\uFEFF/, ""));
             }
             catch (e) {
                 if (e.code === "ENOENT")
@@ -20171,25 +20378,25 @@ var init_default_profile = __esm({
             main9();
     }
 });
-import fs43 from "node:fs";
-import path42 from "node:path";
-import { spawn as spawn4, execFile as execFile7 } from "node:child_process";
+import fs42 from "node:fs";
+import path43 from "node:path";
+import { spawn as spawn5, execFile as execFile7 } from "node:child_process";
 import { randomBytes as randomBytes2 } from "node:crypto";
 function displayFree(n2, { tmp = "/tmp", running: running2 = pidRunning } = {}) {
-    const lock = path42.join(tmp, `.X${n2}-lock`), socket = socketOf(n2, tmp);
+    const lock = path43.join(tmp, `.X${n2}-lock`), socket = socketOf(n2, tmp);
     let text4;
     try {
-        text4 = fs43.readFileSync(lock, "utf8");
+        text4 = fs42.readFileSync(lock, "utf8");
     }
     catch (e) {
-        return e?.code === "ENOENT" && !fs43.existsSync(socket);
+        return e?.code === "ENOENT" && !fs42.existsSync(socket);
     }
     const pid2 = Number(text4.trim());
     if (!Number.isSafeInteger(pid2) || pid2 <= 0 || running2(pid2))
         return false;
     try {
-        fs43.rmSync(socket, { force: true });
-        fs43.rmSync(lock);
+        fs42.rmSync(socket, { force: true });
+        fs42.rmSync(lock);
         return true;
     }
     catch {
@@ -20206,13 +20413,13 @@ async function displayAuthority(home4) {
     const xauth = onPath2("xauth");
     if (!xauth)
         return null;
-    const file = path42.join(home4, "xvfb.auth"), cookie2 = randomBytes2(16).toString("hex");
+    const file = path43.join(home4, "xvfb.auth"), cookie2 = randomBytes2(16).toString("hex");
     const add = (n2) => new Promise((resolve2, reject) => execFile7(xauth, ["-q", "-f", file, "add", `:${n2}`, ".", cookie2], { timeout: 1e4 }, (e) => e ? reject(e) : resolve2()));
     try {
-        fs43.rmSync(file, { force: true });
-        fs43.writeFileSync(file, "", { mode: 384 });
+        fs42.rmSync(file, { force: true });
+        fs42.writeFileSync(file, "", { mode: 384 });
         await add(0);
-        fs43.chmodSync(file, 384);
+        fs42.chmodSync(file, 384);
         return { file, add };
     }
     catch {
@@ -20221,7 +20428,7 @@ async function displayAuthority(home4) {
 }
 function launchXvfb(file, args) {
     const chooses = args.includes("-displayfd");
-    const x = spawn4(file, args, { detached: true, stdio: chooses ? ["ignore", "ignore", "ignore", "pipe"] : "ignore" });
+    const x = spawn5(file, args, { detached: true, stdio: chooses ? ["ignore", "ignore", "ignore", "pipe"] : "ignore" });
     x.on("error", () => {
     });
     x.unref();
@@ -20249,7 +20456,7 @@ function launchXvfb(file, args) {
 }
 function displayRecord(home4) {
     try {
-        const r = JSON.parse(fs43.readFileSync(recordFile(home4), "utf8"));
+        const r = JSON.parse(fs42.readFileSync(recordFile(home4), "utf8"));
         return /^:\d+$/.test(r?.display) && Number.isSafeInteger(r.pid) && r.pid > 0 ? r : null;
     }
     catch {
@@ -20273,9 +20480,9 @@ async function startVirtualDisplay(home4, { prefer = null, tmp = "/tmp", xvfb = 
     if (n2 === null)
         throw Error("NERONET_LINUX_DISPLAY_NUMBERS_TAKEN");
     pid2 ??= launch(xvfb, [`:${n2}`, ...common]).pid;
-    for (let i = 0; i < 10 && !fs43.existsSync(socketOf(n2, tmp)); i++)
+    for (let i = 0; i < 10 && !fs42.existsSync(socketOf(n2, tmp)); i++)
         await wait(500);
-    if (!pid2 || !fs43.existsSync(socketOf(n2, tmp)))
+    if (!pid2 || !fs42.existsSync(socketOf(n2, tmp)))
         throw Error(`NERONET_LINUX_XVFB_NOT_STARTED :${n2}`);
     if (auth) {
         try {
@@ -20295,7 +20502,7 @@ async function startVirtualDisplay(home4, { prefer = null, tmp = "/tmp", xvfb = 
     }
     return record4;
 }
-function recordedXvfb({ display, pid: pid2 }, { read: read3 = (f) => fs43.readFileSync(f, "utf8"), owner = (f) => fs43.lstatSync(f).uid, uid: uid2 = process.getuid?.(), proot = underPRoot, traced = tracedByPRoot, tmp = "/tmp" } = {}) {
+function recordedXvfb({ display, pid: pid2 }, { read: read3 = (f) => fs42.readFileSync(f, "utf8"), owner = (f) => fs42.lstatSync(f).uid, uid: uid2 = process.getuid?.(), proot = underPRoot, traced = tracedByPRoot, tmp = "/tmp" } = {}) {
     try {
         if (read3(`/proc/${pid2}/comm`).trim() !== "Xvfb" || !read3(`/proc/${pid2}/cmdline`).split("\0").includes(display))
             return null;
@@ -20324,7 +20531,7 @@ async function endXvfb(pid2, { running: running2 = pidRunning, wait = sleep2 } =
 async function prepareDisplay(home4, { check = recordedXvfb, end = endXvfb, start: start2 = startVirtualDisplay } = {}) {
     const recorded = displayRecord(home4), state = recorded ? check(recorded) : null;
     if (state === "usable")
-        return { display: recorded.display, auth: recorded.auth && fs43.existsSync(recorded.auth) ? recorded.auth : void 0, reused: true };
+        return { display: recorded.display, auth: recorded.auth && fs42.existsSync(recorded.auth) ? recorded.auth : void 0, reused: true };
     if (state !== "detached")
         return { ...await start2(home4), reused: false };
     await end(recorded.pid);
@@ -20335,7 +20542,7 @@ async function restoreDisplay(home4, { env = process.env, tmp = "/tmp", running:
     if (!recorded || recorded.display !== env.DISPLAY)
         return null;
     const same = recorded.started === void 0 || ticks(recorded.pid) === recorded.started;
-    if (running2(recorded.pid) && same && fs43.existsSync(socketOf(numberOf(recorded.display), tmp)))
+    if (running2(recorded.pid) && same && fs42.existsSync(socketOf(numberOf(recorded.display), tmp)))
         return null;
     const started = await start2(home4, { prefer: numberOf(recorded.display) });
     env.DISPLAY = started.display;
@@ -20359,21 +20566,21 @@ var init_display = __esm({
         init_qq_processes();
         init_atomic_file();
         sleep2 = (ms) => new Promise((resolve2) => setTimeout(resolve2, ms));
-        onPath2 = (name) => (process.env.PATH ?? "").split(":").map((d) => path42.join(d, name)).find((f) => {
+        onPath2 = (name) => (process.env.PATH ?? "").split(":").map((d) => path43.join(d, name)).find((f) => {
             try {
-                fs43.accessSync(f, fs43.constants.X_OK);
+                fs42.accessSync(f, fs42.constants.X_OK);
                 return true;
             }
             catch {
                 return false;
             }
         }) ?? null;
-        socketOf = (n2, tmp) => path42.join(tmp, ".X11-unix", `X${n2}`);
+        socketOf = (n2, tmp) => path43.join(tmp, ".X11-unix", `X${n2}`);
         numberOf = (display) => Number(display.slice(1));
-        recordFile = (home4) => path42.join(home4, "xvfb.json");
+        recordFile = (home4) => path43.join(home4, "xvfb.json");
     }
 });
-import path43 from "node:path";
+import path44 from "node:path";
 function supervisorAlerts({ send: send2, delayMs, setTimer = setTimeout, clearTimer = clearTimeout }) {
     let timer = null, stoppedSent = false, rejected = 0, failedSent = false;
     const failed13 = () => {
@@ -20425,9 +20632,9 @@ function supervisorAlerts({ send: send2, delayMs, setTimer = setTimeout, clearTi
 }
 function createSupervisorAlerts({ home: home4, boundUin: boundUin2, log = () => {
 } }) {
-    const configDir = path43.join(home4, "config");
+    const configDir = path44.join(home4, "config");
     const loadConfig = () => new NotificationStore(configDir).load();
-    const manager = new NotificationManager({ loadConfig, channelIdsOf: (uin) => readOneBotConfig(configDir, uin).notifications.channelIds, stateFile: path43.join(home4, NOTICE_STATE_FILE), log });
+    const manager = new NotificationManager({ loadConfig, channelIdsOf: (uin) => readOneBotConfig(configDir, uin).notifications.channelIds, stateFile: path44.join(home4, NOTICE_STATE_FILE), log });
     const alerts3 = supervisorAlerts({
         send: (event) => {
             const uin = boundUin2();
@@ -20470,9 +20677,9 @@ var init_supervisor_alerts = __esm({
     }
 });
 var supervisor_exports = {};
-import fs44 from "node:fs";
-import path44 from "node:path";
-import { spawn as spawn5 } from "node:child_process";
+import fs43 from "node:fs";
+import path45 from "node:path";
+import { spawn as spawn6 } from "node:child_process";
 import { randomUUID } from "node:crypto";
 function loadedWrapper(pid2) {
     let launch;
@@ -20493,9 +20700,9 @@ async function pause3(ms) {
 async function retryPause(ms) {
     const until = Date.now() + ms;
     while (Date.now() < until && !stopRequested()) {
-        if (fs44.existsSync(retryFile)) {
+        if (fs43.existsSync(retryFile)) {
             try {
-                fs44.rmSync(retryFile, { force: true });
+                fs43.rmSync(retryFile, { force: true });
             }
             catch {
             }
@@ -20518,14 +20725,14 @@ function selectTarget() {
     const choice = chooseTarget(discoverQQ(deployment.qqExecutable), facts);
     if (choice.target || choice.reason)
         return choice;
-    const moved = otherInstallation(discoverQQ(null), facts, { installed: fs44.existsSync(deployment.qqExecutable) });
+    const moved = otherInstallation(discoverQQ(null), facts, { installed: fs43.existsSync(deployment.qqExecutable) });
     if (!moved)
         return choice;
     return deployment.generated === true ? { ...moved, installation: moved.target.path } : { ...choice, elsewhere: true };
 }
 async function probe(target) {
     const socketPath = endpointOf(home, target.pid);
-    if (!fs44.existsSync(socketPath))
+    if (!fs43.existsSync(socketPath))
         return { state: "unavailable" };
     const client2 = new NativeClient(target.pid, { socketPath, timeoutMs: PROBE_SILENT_MS });
     let reported;
@@ -20627,7 +20834,7 @@ async function start(previous, reason = "component-not-loaded") {
             artifacts,
             home,
             bindingText: prepared.text,
-            logFile: path44.join(home, "qq-output.log"),
+            logFile: path45.join(home, "qq-output.log"),
             onSlow: slow,
             signal: controller.signal
         });
@@ -20641,7 +20848,7 @@ async function start(previous, reason = "component-not-loaded") {
 function spawnGateway(target) {
     const stopMarker = "gateway-stop-" + randomUUID();
     const qqStarted = startedDate(Number(target.started));
-    const child = spawn5(process.execPath, [...entryArguments("gateway"), String(target.pid), home, stopMarker, String(epoch + 1), qqStarted ?? ""], { stdio: "ignore", env: { ...process.env, NERONET_NATIVE_SOCKET: endpointOf(home, target.pid) } });
+    const child = spawn6(process.execPath, [...entryArguments("gateway"), String(target.pid), home, stopMarker, String(epoch + 1), qqStarted ?? ""], { stdio: "ignore", env: { ...process.env, NERONET_NATIVE_SOCKET: endpointOf(home, target.pid) } });
     const generation = { target, child, stopMarker, epoch: ++epoch, exited: false, exitCode: null, signal: null };
     child.on("error", (error2) => {
         generation.exited = true;
@@ -20666,7 +20873,7 @@ async function stopGateway(generation) {
     if (generation.exited)
         return true;
     try {
-        fs44.writeFileSync(path44.join(home, generation.stopMarker), "controlled generation stop\n");
+        fs43.writeFileSync(path45.join(home, generation.stopMarker), "controlled generation stop\n");
     }
     catch {
     }
@@ -20685,7 +20892,7 @@ async function stopGateway(generation) {
             await sleep3(200);
     }
     try {
-        fs44.rmSync(path44.join(home, generation.stopMarker), { force: true });
+        fs43.rmSync(path45.join(home, generation.stopMarker), { force: true });
     }
     catch {
     }
@@ -20727,7 +20934,7 @@ async function standBy(target, code, lines) {
     report.failed({ target, reason: code, qqBuild, retry: "manual", lines });
     record({ standby: true, reason: code, pid: target.pid });
     try {
-        fs44.rmSync(retryFile, { force: true });
+        fs43.rmSync(retryFile, { force: true });
     }
     catch {
     }
@@ -20736,9 +20943,9 @@ async function standBy(target, code, lines) {
             record({ standbyEnded: "qq-exited", pid: target.pid });
             return;
         }
-        if (fs44.existsSync(retryFile)) {
+        if (fs43.existsSync(retryFile)) {
             try {
-                fs44.rmSync(retryFile, { force: true });
+                fs43.rmSync(retryFile, { force: true });
             }
             catch {
             }
@@ -20758,16 +20965,16 @@ async function standBy(target, code, lines) {
 }
 async function retryRequested() {
     try {
-        fs44.rmSync(retryFile, { force: true });
+        fs43.rmSync(retryFile, { force: true });
     }
     catch {
     }
-    while (!stopRequested() && !fs44.existsSync(retryFile))
+    while (!stopRequested() && !fs43.existsSync(retryFile))
         await sleep3(1e3);
     if (stopRequested())
         return false;
     try {
-        fs44.rmSync(retryFile, { force: true });
+        fs43.rmSync(retryFile, { force: true });
     }
     catch {
     }
@@ -20836,15 +21043,15 @@ var init_supervisor = __esm({
         argv = process.argv.slice(2);
         if (argv.length !== 1)
             throw Error("Usage: supervisor HOME");
-        home = path44.resolve(argv[0]);
-        artifacts = path44.resolve(process.env.NERONET_NATIVE_DIR ?? nativeDirectory);
+        home = path45.resolve(argv[0]);
+        artifacts = path45.resolve(process.env.NERONET_NATIVE_DIR ?? nativeDirectory);
         deployment = validateDeploymentPaths(loadDeploymentProfile(), { home, artifacts });
         verifyNativeArtifacts(loadNativeManifest(nativeManifestFile), artifacts);
-        fs44.mkdirSync(home, { recursive: true, mode: 448 });
-        if (fs44.existsSync(path44.join(home, "STOP")))
+        fs43.mkdirSync(home, { recursive: true, mode: 448 });
+        if (fs43.existsSync(path45.join(home, "STOP")))
             throw Error("Existing STOP marker: inspect prior shutdown before removing it");
-        component = path44.join(artifacts, COMPONENT);
-        metadataLog = new BoundedJsonl(path44.join(home, "supervisor-metadata.jsonl"));
+        component = path45.join(artifacts, COMPONENT);
+        metadataLog = new BoundedJsonl(path45.join(home, "supervisor-metadata.jsonl"));
         runId = /^[A-Za-z0-9-]{8,64}$/.test(process.env.NERONET_RUN_ID ?? "") ? process.env.NERONET_RUN_ID : randomUUID();
         alerts = createSupervisorAlerts({ home, boundUin: () => bindingForSelection(home).uin });
         record = (event) => {
@@ -20853,10 +21060,10 @@ var init_supervisor = __esm({
         };
         {
             const endpoints = runDirectory(home);
-            if (endpoints !== path44.join(home, "run"))
+            if (endpoints !== path45.join(home, "run"))
                 record({ runDirectoryFallback: endpoints });
         }
-        setInterval(() => capQQOutput(path44.join(home, "qq-output.log")), 6e4).unref();
+        setInterval(() => capQQOutput(path45.join(home, "qq-output.log")), 6e4).unref();
         report = startupReport(home, runId);
         report.clear();
         readiness = standbyServer({ status: () => report.current, instance: instanceOf(home) });
@@ -20876,9 +21083,9 @@ var init_supervisor = __esm({
                 await management.stop();
                 await readiness.stop();
             } };
-        retryFile = path44.join(home, RETRY_FILE);
+        retryFile = path45.join(home, RETRY_FILE);
         try {
-            fs44.rmSync(retryFile, { force: true });
+            fs43.rmSync(retryFile, { force: true });
         }
         catch {
         }
@@ -20909,7 +21116,7 @@ var init_supervisor = __esm({
         process.on("SIGTERM", () => {
             stopping = true;
         });
-        stopRequested = () => stopping || fs44.existsSync(path44.join(home, "STOP"));
+        stopRequested = () => stopping || fs43.existsSync(path45.join(home, "STOP"));
         waiting = (reason, extra = {}) => {
             if (reason !== lastWaiting) {
                 record({ waiting: reason, ...extra });
@@ -20923,7 +21130,7 @@ var init_supervisor = __esm({
         lastLine = (text4) => String(text4 ?? "").split(/\r?\n/).map((l) => l.trim()).filter(Boolean).at(-1)?.slice(0, 200) ?? null;
         sameFile2 = (a, b) => {
             try {
-                const x = fs44.statSync(a), y = fs44.statSync(b);
+                const x = fs43.statSync(a), y = fs43.statSync(b);
                 return x.dev === y.dev && x.ino === y.ino;
             }
             catch {
@@ -21042,9 +21249,9 @@ var init_supervisor = __esm({
                     const summary = errorSummary(error2);
                     record({ startupRejected: true, operation, error: summary, ...error2?.locator ? { locator: error2.locator } : {} });
                     binding = null;
-                    if (fs44.existsSync(retryFile)) {
+                    if (fs43.existsSync(retryFile)) {
                         try {
-                            fs44.rmSync(retryFile, { force: true });
+                            fs43.rmSync(retryFile, { force: true });
                         }
                         catch {
                         }
@@ -21230,16 +21437,16 @@ var init_native_drain_transaction = __esm({
         uint = (value) => Number.isSafeInteger(value) && value >= 0 && value <= 4294967295;
     }
 });
-import fs45 from "node:fs";
-import path45 from "node:path";
+import fs44 from "node:fs";
+import path46 from "node:path";
 import { execFile as execFile8 } from "node:child_process";
 import { promisify as promisify6 } from "node:util";
 function driver(pid2, artifactPath, env = null) {
     if (!Number.isInteger(pid2) || pid2 < 1)
         throw Error("Explicit target PID required");
-    const artifacts3 = fs45.realpathSync(artifactPath);
+    const artifacts3 = fs44.realpathSync(artifactPath);
     const nativeEnv2 = env ?? nativeEnvironment(loadDeploymentProfile(), artifacts3);
-    const exe = path45.join(artifacts3, "neronet_native_host.exe"), dll = path45.join(artifacts3, "neronet_live_binding.dll");
+    const exe = path46.join(artifacts3, "neronet_native_host.exe"), dll = path46.join(artifacts3, "neronet_live_binding.dll");
     return async function call(action, { timeoutMs }) {
         try {
             const { stdout } = await exec5(exe, [String(pid2), dll, "--runtime-" + action], { windowsHide: true, timeout: timeoutMs, maxBuffer: 65536, env: nativeEnv2 });
@@ -21342,36 +21549,36 @@ var init_generation_close = __esm({
         closes = new WeakMap();
     }
 });
-import fs46 from "node:fs";
-import path46 from "node:path";
+import fs45 from "node:fs";
+import path47 from "node:path";
 function startupGuard(home4) {
-    const file = path46.join(home4, "native-startup-unresolved.json");
+    const file = path47.join(home4, "native-startup-unresolved.json");
     return {
         mark({ target, reason, cause: cause2 = null }) {
             const entry = { schema: 1, target: { pid: target.pid, started: target.started }, reason, utc: (new Date()).toISOString(), automaticRetry: false, ...cause2 && typeof cause2 === "object" ? { cause: cause2 } : {} };
             writeFileAtomic(file, JSON.stringify(entry, null, 2) + "\n");
         },
-        present: () => fs46.existsSync(file),
+        present: () => fs45.existsSync(file),
         inspect(processes) {
-            if (!fs46.existsSync(file))
+            if (!fs45.existsSync(file))
                 return null;
             let entry = null;
             try {
-                entry = JSON.parse(fs46.readFileSync(file, "utf8"));
+                entry = JSON.parse(fs45.readFileSync(file, "utf8"));
             }
             catch {
             }
             if (!entry || entry.schema !== 1 || !Number.isInteger(entry.target?.pid) || typeof entry.target?.started !== "string") {
-                const written = fs46.statSync(file).mtimeMs, reason = entry ? "invalid-startup-guard" : "unreadable-startup-guard";
+                const written = fs45.statSync(file).mtimeMs, reason = entry ? "invalid-startup-guard" : "unreadable-startup-guard";
                 if (processes.every((p2) => p2.started && Date.parse(p2.started) > written)) {
-                    fs46.renameSync(file, file + ".invalid-" + Date.now());
+                    fs45.renameSync(file, file + ".invalid-" + Date.now());
                     return { blocked: false, reason: reason + "-set-aside" };
                 }
                 return { blocked: true, reason };
             }
             if (processes.some((p2) => processKey(p2) === processKey(entry.target) || p2.pid === entry.target.pid && !p2.started))
                 return { blocked: true, reason: entry.reason, target: entry.target, ...typeof entry.utc === "string" ? { since: entry.utc } : {}, ...entry.cause && typeof entry.cause === "object" ? { cause: entry.cause } : {} };
-            fs46.renameSync(file, file + ".target-exited-" + Date.now());
+            fs45.renameSync(file, file + ".target-exited-" + Date.now());
             return { blocked: false, reason: "guarded-target-exited", target: entry.target };
         }
     };
@@ -21382,9 +21589,9 @@ var init_startup_guard = __esm({
         init_atomic_file();
     }
 });
-import { spawn as spawn6 } from "node:child_process";
+import { spawn as spawn7 } from "node:child_process";
 function runDriver(exe, args, { env, controlBudgetMs = CONTROL_BUDGET_MS, discoveryBudgetMs = DISCOVERY_BUDGET_MS, signal, onPreparation = () => {
-}, spawnProcess = spawn6, now: now2 = Date.now } = {}) {
+}, spawnProcess = spawn7, now: now2 = Date.now } = {}) {
     return new Promise((resolve2) => {
         const started = now2();
         let stdout = "", pending = "", overflow = false, settled = false, cancelled = false, timedOut = false, discovered = false, timer = null, child;
@@ -21481,8 +21688,8 @@ var init_native_driver = __esm({
         MAX_OUTPUT = 262144;
     }
 });
-import fs47 from "node:fs";
-import path47 from "node:path";
+import fs46 from "node:fs";
+import path48 from "node:path";
 function cause(result2, reason, report4 = null) {
     return { classification: "preparation-failed", reason, exit: exitOf(result2), transport: result2?.transport ?? null, legacy: null, errors: driverErrors(result2?.rows), failure: report4 ? reportSummary(report4) : null, rules: readRuleFailures(result2?.rows), cleanup: "not-required" };
 }
@@ -21509,21 +21716,21 @@ function classifyPreparation(result2) {
     return { kind: "ok", state: last.state, imageSha256: last.imageSha256, runtimeVerified: last.runtimeVerified, discovered: steps.some((step) => step.state === "discovering"), cacheHit: last.cacheHit };
 }
 function bindingCacheRoot2(home4, env = process.env) {
-    const preferred = env.LOCALAPPDATA && path47.isAbsolute(env.LOCALAPPDATA) ? path47.join(env.LOCALAPPDATA, "NeroNet", "binding-cache") : null;
+    const preferred = env.LOCALAPPDATA && path48.isAbsolute(env.LOCALAPPDATA) ? path48.join(env.LOCALAPPDATA, "NeroNet", "binding-cache") : null;
     const candidates = preferred ? [preferred] : [];
-    candidates.push(path47.join(home4, "binding-cache"));
+    candidates.push(path48.join(home4, "binding-cache"));
     const problems = [];
     for (const root of candidates) {
-        const probe2 = path47.join(root, "native-v1", ".write-test-" + process.pid);
+        const probe2 = path48.join(root, "native-v1", ".write-test-" + process.pid);
         try {
-            fs47.mkdirSync(path47.join(probe2, "r".repeat(16), "m".repeat(64)), { recursive: true });
-            fs47.writeFileSync(path47.join(probe2, "r".repeat(16), "m".repeat(64), "t"), "");
-            fs47.rmSync(probe2, { recursive: true, force: true });
+            fs46.mkdirSync(path48.join(probe2, "r".repeat(16), "m".repeat(64)), { recursive: true });
+            fs46.writeFileSync(path48.join(probe2, "r".repeat(16), "m".repeat(64), "t"), "");
+            fs46.rmSync(probe2, { recursive: true, force: true });
             return { root, fallback: root !== preferred, usable: true, problems };
         }
         catch (error2) {
             try {
-                fs47.rmSync(probe2, { recursive: true, force: true });
+                fs46.rmSync(probe2, { recursive: true, force: true });
             }
             catch {
             }
@@ -21535,10 +21742,10 @@ function bindingCacheRoot2(home4, env = process.env) {
 function clearRememberedFailures(cacheRoot) {
     if (!cacheRoot)
         return 0;
-    const root = path47.join(cacheRoot, "native-v1");
+    const root = path48.join(cacheRoot, "native-v1");
     const list = (dir) => {
         try {
-            return fs47.readdirSync(dir, { withFileTypes: true }).filter((entry) => entry.isDirectory()).map((entry) => path47.join(dir, entry.name));
+            return fs46.readdirSync(dir, { withFileTypes: true }).filter((entry) => entry.isDirectory()).map((entry) => path48.join(dir, entry.name));
         }
         catch {
             return [];
@@ -21547,10 +21754,10 @@ function clearRememberedFailures(cacheRoot) {
     let removed = 0;
     for (const rules of list(root))
         for (const module2 of list(rules)) {
-            const file = path47.join(module2, "discovery.failed");
+            const file = path48.join(module2, "discovery.failed");
             try {
-                if (fs47.existsSync(file)) {
-                    fs47.rmSync(file, { force: true });
+                if (fs46.existsSync(file)) {
+                    fs46.rmSync(file, { force: true });
                     removed++;
                 }
             }
@@ -21670,9 +21877,9 @@ var init_attach_policy = __esm({
     }
 });
 var supervisor_exports2 = {};
-import fs48 from "node:fs";
-import path48 from "node:path";
-import { spawn as spawn7, execFile as execFile9 } from "node:child_process";
+import fs47 from "node:fs";
+import path49 from "node:path";
+import { spawn as spawn8, execFile as execFile9 } from "node:child_process";
 import { promisify as promisify7 } from "node:util";
 import { randomUUID as randomUUID2 } from "node:crypto";
 function gatewayEnd(g, classification, extra = {}) {
@@ -21713,14 +21920,14 @@ async function observe(target) {
 }
 function close(current3) {
     return closeGeneration(current3, {
-        markStop: () => fs48.writeFileSync(path48.join(home2, current3.stopMarker), "controlled generation stop\n"),
+        markStop: () => fs47.writeFileSync(path49.join(home2, current3.stopMarker), "controlled generation stop\n"),
         observe: () => observe(current3.target),
         drain: () => closeNativeWithDrain(current3.target.pid, artifacts2, record2, 5e3, { observe: () => observe(current3.target), env: nativeEnv }),
         record: record2
     }).finally(() => {
         if (current3.exited) {
             try {
-                fs48.rmSync(path48.join(home2, current3.stopMarker), { force: true });
+                fs47.rmSync(path49.join(home2, current3.stopMarker), { force: true });
             }
             catch {
             }
@@ -21761,10 +21968,10 @@ async function residentComponents(pid2) {
     }
 }
 function takeRetryRequest() {
-    if (!fs48.existsSync(retryFile2))
+    if (!fs47.existsSync(retryFile2))
         return false;
     try {
-        fs48.rmSync(retryFile2, { force: true });
+        fs47.rmSync(retryFile2, { force: true });
     }
     catch {
         return false;
@@ -21803,16 +22010,16 @@ var init_supervisor2 = __esm({
         [botArg, adminArg, homeArg] = argv2.length === 3 ? argv2 : [argv2[0], null, argv2[1]];
         if (!homeArg)
             throw Error("Usage: supervisor BOT_PID [EXCLUDED_QQ_PID] HOME");
-        home2 = path48.resolve(homeArg);
-        artifacts2 = path48.resolve(process.env.NERONET_NATIVE_DIR ?? nativeDirectory);
+        home2 = path49.resolve(homeArg);
+        artifacts2 = path49.resolve(process.env.NERONET_NATIVE_DIR ?? nativeDirectory);
         deployment2 = validateDeploymentPaths(loadDeploymentProfile(), { home: home2, artifacts: artifacts2 });
         nativeEnv = deployment2.qqExecutable ? nativeEnvironment(deployment2, artifacts2) : null;
         nativeManifest = loadNativeManifest(nativeManifestFile);
         verifyNativeArtifacts(nativeManifest, artifacts2);
-        fs48.mkdirSync(home2, { recursive: true });
-        if (fs48.existsSync(path48.join(home2, "STOP")))
+        fs47.mkdirSync(home2, { recursive: true });
+        if (fs47.existsSync(path49.join(home2, "STOP")))
             throw Error("Existing STOP marker: inspect prior shutdown before removing it");
-        metadataLog2 = new BoundedJsonl(path48.join(home2, "supervisor-metadata.jsonl"));
+        metadataLog2 = new BoundedJsonl(path49.join(home2, "supervisor-metadata.jsonl"));
         runId2 = /^[A-Za-z0-9\-]{8,64}$/.test(process.env.NERONET_RUN_ID ?? "") ? process.env.NERONET_RUN_ID : randomUUID2();
         boundUin = () => bindingForSelection(home2).uin;
         alerts2 = createSupervisorAlerts({ home: home2, boundUin });
@@ -21836,9 +22043,9 @@ var init_supervisor2 = __esm({
                 await management2.stop();
                 await standby2.stop();
             } };
-        retryFile2 = path48.join(home2, RETRY_FILE);
+        retryFile2 = path49.join(home2, RETRY_FILE);
         try {
-            fs48.rmSync(retryFile2, { force: true });
+            fs47.rmSync(retryFile2, { force: true });
         }
         catch {
         }
@@ -21868,7 +22075,7 @@ var init_supervisor2 = __esm({
         STABLE_GENERATION_MS2 = 6e4;
         generationStartedAt2 = 0;
         guard2 = startupGuard(home2);
-        stopRequested2 = () => stopping2 || fs48.existsSync(path48.join(home2, "STOP"));
+        stopRequested2 = () => stopping2 || fs47.existsSync(path49.join(home2, "STOP"));
         generations = () => observed("list-qq-processes", () => listQQGenerations());
         watchAttached = processWatch(generations);
         waitPause = growingPause([1500, 2500, 5e3, 1e4, 15e3]);
@@ -21883,8 +22090,8 @@ var init_supervisor2 = __esm({
         slots = attachSlots();
         process.on("SIGINT", () => stopping2 = true);
         process.on("SIGTERM", () => stopping2 = true);
-        hostExe = path48.join(artifacts2, "neronet_native_host.exe");
-        bindingDll = path48.join(artifacts2, "neronet_live_binding.dll");
+        hostExe = path49.join(artifacts2, "neronet_native_host.exe");
+        bindingDll = path49.join(artifacts2, "neronet_live_binding.dll");
         showing = (name) => report2.current?.state === name;
         failureShown = () => FAILED_STATES.includes(report2.current?.state);
         try {
@@ -21915,7 +22122,7 @@ var init_supervisor2 = __esm({
                     }
                     if (!current2 && waitingTarget) {
                         const left = slots.of(waitingTarget).nextAt - Date.now();
-                        if (left > 0 && Date.now() - waitingListedAt < 15e3 && !fs48.existsSync(retryFile2) && pidRunning(waitingTarget.pid)) {
+                        if (left > 0 && Date.now() - waitingListedAt < 15e3 && !fs47.existsSync(retryFile2) && pidRunning(waitingTarget.pid)) {
                             await pause4(Math.min(left, 2e3));
                             continue;
                         }
@@ -21939,7 +22146,7 @@ var init_supervisor2 = __esm({
                         }
                         record2(gatewayEnd(gone, "qq-exited", { closeConfirmed: closed }));
                         current2 = null;
-                        if (stopping2 || fs48.existsSync(path48.join(home2, "STOP")))
+                        if (stopping2 || fs47.existsSync(path49.join(home2, "STOP")))
                             break;
                     }
                     const ended = current2?.exited ? classifyGatewayExit({ exitCode: current2.exitCode, signal: current2.signal, stopRequested: stopRequested2() }) : null;
@@ -21962,7 +22169,7 @@ var init_supervisor2 = __esm({
                         }
                         record2({ startupRejected: true, pid: refused3.target.pid, reason: "account-mismatch" });
                         lastWaiting2 = "";
-                        if (stopping2 || fs48.existsSync(path48.join(home2, "STOP")))
+                        if (stopping2 || fs47.existsSync(path49.join(home2, "STOP")))
                             break;
                         continue;
                     }
@@ -22124,7 +22331,7 @@ var init_supervisor2 = __esm({
                             blocked2.add(processKey(target));
                             if (attempt.cause && attempt.reason === BUILD_MISMATCH) {
                                 const resident = await residentComponents(target.pid);
-                                if (resident && resident.length === 1 && path48.resolve(resident[0]).toLowerCase() === path48.resolve(bindingDll).toLowerCase())
+                                if (resident && resident.length === 1 && path49.resolve(resident[0]).toLowerCase() === path49.resolve(bindingDll).toLowerCase())
                                     attempt.cause.residentIsThisBuild = true;
                             }
                             const first = report2.failed({ target, reason, cause: attempt.cause ?? null, guarded: attempt.guarded === true, guardReason: attempt.guardReason ?? null, qqBuild: qqBuild2, retry: "restart-qq" });
@@ -22138,7 +22345,7 @@ var init_supervisor2 = __esm({
                         const stopMarker = "gateway-stop-" + randomUUID2();
                         operation2 = "spawn-gateway";
                         await idle.stop();
-                        const child = spawn7(process.execPath, [...entryArguments("gateway"), String(target.pid), home2, stopMarker, String(epoch2 + 1), String(target.started)], { windowsHide: true, stdio: ["ignore", "ignore", "pipe"] });
+                        const child = spawn8(process.execPath, [...entryArguments("gateway"), String(target.pid), home2, stopMarker, String(epoch2 + 1), String(target.started)], { windowsHide: true, stdio: ["ignore", "ignore", "pipe"] });
                         const generation = { target, child, stopMarker, epoch: ++epoch2, exited: false, exitCode: null, signal: null, errorOutput: "" };
                         current2 = generation;
                         pendingStartup = null;
@@ -22787,18 +22994,24 @@ function createQzoneActions(core2, fail7) {
             throw error2;
         }
     };
-    const images = (p2) => typeof p2.images === "string" ? [p2.images] : p2.images;
+    const images = (p2) => {
+        const given3 = orDefault(p2.images, void 0);
+        return typeof given3 === "string" ? [given3] : given3;
+    };
     return {
-        send_qzone_msg: (p2) => run(() => core2.qzone.publish({ content: p2.content, images: images(p2), ugcRight: p2.ugc_right ?? 1, targetUins: p2.target_uins })),
+        send_qzone_msg: (p2) => run(() => core2.qzone.publish({ content: p2.content, images: images(p2), ugcRight: orDefault(p2.ugc_right, 1), targetUins: p2.target_uins })),
         delete_qzone_msg: (p2) => run(() => core2.qzone.remove({ tid: p2.tid })),
         get_qzone_msg_list: (p2) => run(() => core2.qzone.list({ targetUin: p2.target_uin, pos: p2.pos, num: p2.num })),
         get_qzone_msg_detail: (p2) => run(() => core2.qzone.detail({ tid: p2.tid, targetUin: p2.target_uin, pos: p2.pos, num: p2.num })),
         set_qzone_msg_right: (p2) => run(() => core2.qzone.setRight({ tid: p2.tid, ugcRight: p2.ugc_right, targetUins: p2.target_uins })),
-        comment_qzone: (p2) => run(() => core2.qzone.comment({ tid: p2.tid, content: p2.content, targetUin: p2.target_uin, images: p2.images })),
+        comment_qzone: (p2) => run(() => core2.qzone.comment({ tid: p2.tid, content: p2.content, targetUin: p2.target_uin, images: images(p2) })),
         get_qzone_feeds: (p2) => run(() => core2.qzone.feeds({ page: p2.page, count: p2.count })),
         like_qzone: (p2) => run(() => core2.qzone.like({ tid: p2.tid, targetUin: p2.target_uin, abstime: p2.abstime, like: true })),
         unlike_qzone: (p2) => run(() => core2.qzone.like({ tid: p2.tid, targetUin: p2.target_uin, abstime: p2.abstime, like: false })),
-        set_qzone_ban: (p2) => run(() => core2.qzone.setBlack({ userId: p2.user_id, ban: p2.enable === void 0 || p2.enable === null || p2.enable === "" ? true : strictFlag(p2.enable) ?? p2.enable }))
+        set_qzone_ban: (p2) => run(() => {
+            const enable = orDefault(p2.enable, true);
+            return core2.qzone.setBlack({ userId: p2.user_id, ban: strictFlag(enable) ?? enable });
+        })
     };
 }
 var init_qzone_actions = __esm({
@@ -22964,7 +23177,7 @@ function planSteps(ev, op) {
         if (on(op.delete))
             call("delete_msg", { message_id: ev.message_id });
         if (on(op.ban) && ev.message_type === "group")
-            call("set_group_ban", { group_id: ev.group_id, user_id: ev.user_id, duration: typeof op.ban_duration === "number" ? op.ban_duration : 1800 });
+            call("set_group_ban", { group_id: ev.group_id, user_id: ev.user_id, duration: banDuration(op.ban_duration) });
         if (on(op.kick) && ev.message_type === "group")
             call("set_group_kick", { group_id: ev.group_id, user_id: ev.user_id, reject_add_request: on(op.reject_add_request) });
     }
@@ -22977,10 +23190,12 @@ function planSteps(ev, op) {
     }
     return steps;
 }
+var banDuration;
 var init_quick_operation = __esm({
     "upper/onebot/quick-operation.mjs"() {
         init_message_format();
         init_params();
+        banDuration = (v) => typeof v === "number" ? v : typeof v === "string" && /^\s*\d+\s*$/.test(v) ? Number(v) : 1800;
     }
 });
 async function readGroupSettings(transport, groupId) {
@@ -23035,7 +23250,7 @@ var init_group_settings = __esm({
         ownerRequired = () => Object.assign(new Error("NERONET_GROUP_OWNER_REQUIRED: only the group owner can change member permissions"), { code: "NERONET_GROUP_OWNER_REQUIRED" });
     }
 });
-import path49 from "node:path";
+import path50 from "node:path";
 function codeOf(e) {
     if (typeof e?.code === "string" && NERONET_CODE.test(e.code))
         return e.code;
@@ -23080,7 +23295,7 @@ function sequenceParam(value) {
 }
 function historyPage(p2) {
     const messageId = p2.message_id === void 0 || p2.message_id === null || Number(p2.message_id) === 0 ? 0 : messageIdParam(p2.message_id);
-    return { messageId, sequence: messageId ? 0 : sequenceParam(p2.message_seq), count: p2.count, reverseOrder: truthy2(p2.reverse_order ?? p2.reverseOrder ?? true) };
+    return { messageId, sequence: messageId ? 0 : sequenceParam(p2.message_seq), count: p2.count, reverseOrder: truthy2(orDefault(p2.reverse_order, orDefault(p2.reverseOrder, true))) };
 }
 function todoTarget(p2) {
     if (p2.message_id !== void 0 && p2.message_id !== null && p2.message_id !== "") {
@@ -23204,7 +23419,7 @@ function createActions(core2, { appVersion, fileUploads = () => true, supportedA
         }
     };
     const aiChatType = (p2) => {
-        const v = p2.chat_type ?? 1;
+        const v = orDefault(p2.chat_type, 1);
         if (!Number.isInteger(Number(v)) || Number(v) < 0 || Number(v) > 255)
             throw bad("chat_type must be a small number");
         return Number(v);
@@ -23452,14 +23667,14 @@ function createActions(core2, { appVersion, fileUploads = () => true, supportedA
             if (!file)
                 throw bad("file is required");
             const folder = String(p2.folder || p2.folder_id || "/");
-            return { file_id: await core2.uploadGroupFile(gid2, file, { name: String(p2.name ?? ""), folder, upload: p2.upload_file === void 0 ? true : truthy2(p2.upload_file) }) };
+            return { file_id: await core2.uploadGroupFile(gid2, file, { name: String(p2.name ?? ""), folder, upload: truthy2(orDefault(p2.upload_file, true)) }) };
         }),
         upload_private_file: async (p2) => wrap(async () => {
             const uid2 = qqId(p2.user_id, "user_id");
             const file = String(p2.file ?? "").trim();
             if (!file)
                 throw bad("file is required");
-            return { file_id: await core2.uploadPrivateFile(uid2, file, { name: String(p2.name ?? ""), upload: p2.upload_file === void 0 ? true : truthy2(p2.upload_file) }) };
+            return { file_id: await core2.uploadPrivateFile(uid2, file, { name: String(p2.name ?? ""), upload: truthy2(orDefault(p2.upload_file, true)) }) };
         }),
         get_group_list: async (p2) => wrap(async () => (await core2.directory.groups({ fresh: truthy2(p2.no_cache) })).map(groupInfo)),
         get_group_info: async (p2) => wrap(async () => {
@@ -23475,7 +23690,7 @@ function createActions(core2, { appVersion, fileUploads = () => true, supportedA
             return { can_at_all: r.canAtAll, remain_at_all_count_for_group: r.groupRemain, remain_at_all_count_for_uin: r.selfRemain };
         }),
         get_group_share_link: async (p2) => wrap(async () => ({
-            url: await core2.groupShareLink(qqId(p2.group_id, "group_id"), { needShortUrl: p2.need_short_url === void 0 ? true : truthy2(p2.need_short_url), additionalParam: textParam(p2.additional_param, "additional_param", 200) })
+            url: await core2.groupShareLink(qqId(p2.group_id, "group_id"), { needShortUrl: truthy2(orDefault(p2.need_short_url, true)), additionalParam: textParam(p2.additional_param, "additional_param", 200) })
         })),
         get_group_shut_list: async (p2) => wrap(async () => (await core2.mutedMembers(qqId(p2.group_id, "group_id"))).map((m) => ({ user_id: Number(m.uin), nickname: m.nickname, card: m.card, shut_up_time: m.shutUpUntil }))),
         get_group_honor_info: async (p2) => webAction(async () => core2.groupPages.honorInfo(qqId(p2.group_id, "group_id"), p2.type === void 0 || p2.type === null || p2.type === "" ? "all" : String(p2.type))),
@@ -23605,7 +23820,7 @@ function createActions(core2, { appVersion, fileUploads = () => true, supportedA
         }),
         get_group_todo_list: async (p2) => wrap(async () => core2.groupTodos(qqId(p2.group_id, "group_id"))),
         get_flash_file_url: async (p2) => wrap(async () => {
-            if (p2.file_index !== void 0 && p2.file_index !== null && Number(p2.file_index) !== 1)
+            if (Number(orDefault(p2.file_index, 1)) !== 1)
                 throw bad("file_index: only 1 (the main file) is supported");
             return core2.flashFileUrl(p2.fileset_id);
         }),
@@ -23676,7 +23891,7 @@ function createActions(core2, { appVersion, fileUploads = () => true, supportedA
             return null;
         }),
         set_group_whole_ban: async (p2) => wrap(async () => {
-            await core2.muteAll(qqId(p2.group_id, "group_id"), p2.enable === void 0 ? true : truthy2(p2.enable));
+            await core2.muteAll(qqId(p2.group_id, "group_id"), truthy2(orDefault(p2.enable, true)));
             return null;
         }),
         get_group_admin_settings: async (p2) => wrap(async () => core2.groupAdminSettings(qqId(p2.group_id, "group_id"))),
@@ -23726,7 +23941,7 @@ function createActions(core2, { appVersion, fileUploads = () => true, supportedA
             return null;
         }),
         set_group_admin: async (p2) => wrap(async () => {
-            await core2.setGroupAdmin(qqId(p2.group_id, "group_id"), qqId(p2.user_id, "user_id"), p2.enable === void 0 ? true : truthy2(p2.enable));
+            await core2.setGroupAdmin(qqId(p2.group_id, "group_id"), qqId(p2.user_id, "user_id"), truthy2(orDefault(p2.enable, true)));
             return null;
         }),
         set_group_card: async (p2) => wrap(async () => {
@@ -23757,7 +23972,7 @@ function createActions(core2, { appVersion, fileUploads = () => true, supportedA
         }),
         get_profile_like: async (p2) => wrap(async () => {
             const userId = p2.user_id === void 0 || p2.user_id === null || p2.user_id === "" || Number(p2.user_id) === 0 ? null : qqId(p2.user_id, "user_id");
-            const start2 = p2.start === void 0 ? 0 : Number(p2.start), count3 = p2.count === void 0 ? 10 : Number(p2.count);
+            const start2 = Number(orDefault(p2.start, 0)), count3 = Number(orDefault(p2.count, 10));
             if (!Number.isInteger(start2) || start2 < 0 || start2 > 1e4)
                 throw bad("start must be 0 to 10000");
             if (!Number.isInteger(count3) || count3 < 1 || count3 > 50)
@@ -23776,7 +23991,7 @@ function createActions(core2, { appVersion, fileUploads = () => true, supportedA
             return null;
         }),
         set_friend_add_request: async (p2) => wrap(async () => {
-            await core2.answerFriendRequest(stepParams.set_friend_add_request(p2), p2.approve === void 0 ? true : truthy2(p2.approve), p2.remark);
+            await core2.answerFriendRequest(stepParams.set_friend_add_request(p2), truthy2(orDefault(p2.approve, true)), p2.remark);
             return null;
         }),
         get_doubt_friends_add_request: async (p2) => wrap(async () => {
@@ -23786,13 +24001,13 @@ function createActions(core2, { appVersion, fileUploads = () => true, supportedA
             return core2.doubtFriendRequests(count3);
         }),
         set_doubt_friends_add_request: async (p2) => wrap(async () => {
-            await core2.answerDoubtFriendRequest(requestFlag(p2), p2.approve === void 0 ? true : truthy2(p2.approve));
+            await core2.answerDoubtFriendRequest(requestFlag(p2), truthy2(orDefault(p2.approve, true)));
             return null;
         }),
         get_group_ignore_add_request: async () => wrap(async () => (await groupSystemMessages()).join_requests.filter((r) => r.filtered)),
         set_group_add_request: async (p2) => wrap(async () => {
             const { flag, reason } = stepParams.set_group_add_request(p2);
-            await core2.answerGroupRequest(flag, p2.approve === void 0 ? true : truthy2(p2.approve), reason);
+            await core2.answerGroupRequest(flag, truthy2(orDefault(p2.approve, true)), reason);
             return null;
         }),
         get_group_system_msg: async () => wrap(groupSystemMessages),
@@ -23829,7 +24044,7 @@ function createActions(core2, { appVersion, fileUploads = () => true, supportedA
             const emoji = String(p2.emoji_id ?? "").trim();
             if (!emoji)
                 throw bad("emoji_id is required");
-            await core2.setEmojiLike(messageIdParam(p2.message_id), emoji, p2.set === void 0 ? true : truthy2(p2.set));
+            await core2.setEmojiLike(messageIdParam(p2.message_id), emoji, truthy2(orDefault(p2.set, true)));
             return null;
         }),
         set_qq_profile: async (p2) => wrap(async () => {
@@ -23894,8 +24109,7 @@ function createActions(core2, { appVersion, fileUploads = () => true, supportedA
                 throw bad("code is required");
             if (p2.group_id !== void 0 && p2.group_id !== null && p2.group_id !== "" && qqId(p2.group_id, "group_id") !== core2.reactionGroupOf(id))
                 throw bad("group_id is not the group of message_id");
-            const set = p2.is_set ?? p2.is_add;
-            await core2.setEmojiLike(id, code, set === void 0 ? true : truthy2(set));
+            await core2.setEmojiLike(id, code, truthy2(orDefault(p2.is_set, orDefault(p2.is_add, true))));
             return null;
         }),
         get_msg_emoji_likes: async (p2) => wrap(async () => (await core2.emojiLikeSummary(messageIdParam(p2.message_id))).map((e) => ({
@@ -23932,14 +24146,14 @@ function createActions(core2, { appVersion, fileUploads = () => true, supportedA
             return { marked: r.marked, unchanged: r.unchanged, failed: r.failed.map((f) => ({ type: f.kind, id: Number(f.id), reason: f.code })) };
         }),
         fetch_custom_face: async (p2) => wrap(async () => {
-            const count3 = p2.count === void 0 ? 10 : Number(p2.count);
+            const count3 = Number(orDefault(p2.count, 10));
             if (!Number.isInteger(count3) || count3 < 0)
                 throw bad("count must be a non-negative integer");
             const ids = await core2.customFaceIds(count3);
             return (p2.return_type ?? "url") === "id" ? ids : ids.map((id) => `https://p.qpic.cn/qq_expression/${core2.selfUin}/${id}/0`);
         }),
         fetch_custom_face_detail: async (p2) => wrap(async () => {
-            const count3 = p2.count === void 0 ? 48 : Number(p2.count);
+            const count3 = Number(orDefault(p2.count, 48));
             if (!Number.isInteger(count3) || count3 < 0)
                 throw bad("count must be a non-negative integer");
             return (await core2.customFaceDetails(count3)).map((d) => ({ emoji_id: d.emojiId, resId: d.emojiId, url: d.url, md5: d.md5, desc: d.desc }));
@@ -24004,7 +24218,7 @@ function createActions(core2, { appVersion, fileUploads = () => true, supportedA
             const file = streamFiles().localFile(String(p2.file ?? p2.file_path ?? ""));
             if (!file)
                 throw bad("NERONET_STREAM_INVALID: file must be a file in the stream or downloads folder");
-            return { file, name: typeof p2.name === "string" && p2.name ? p2.name : path49.basename(file), chunkSize: p2.chunk_size };
+            return { file, name: typeof p2.name === "string" && p2.name ? p2.name : path50.basename(file), chunkSize: p2.chunk_size };
         })),
         download_file_image_stream: async (p2, options) => wrap(() => download3(options, async () => {
             const file = String(p2.file || p2.file_id || "");
@@ -24211,19 +24425,19 @@ var init_actions = __esm({
         BACKGROUND_CALLS = 1e3;
     }
 });
-import fs49 from "node:fs";
-import path50 from "node:path";
+import fs48 from "node:fs";
+import path51 from "node:path";
 import { pathToFileURL } from "node:url";
 function withoutLeadingZeros(c) {
     const m = /^OidbSvcTrpcTcp\.0x([0-9a-f]{1,5})_(\d{1,5})$/.exec(c);
     return m ? `OidbSvcTrpcTcp.0x${m[1].replace(/^0+(?=.)/, "")}_${m[2].replace(/^0+(?=.)/, "")}` : null;
 }
 async function loadCustomActions(configDir, { builtIn, importModule = (url) => import(url) }) {
-    const dir = path50.join(configDir, CUSTOM_ACTION_DIR);
+    const dir = path51.join(configDir, CUSTOM_ACTION_DIR);
     const definitions = [], problems = [];
     let files = [];
     try {
-        files = fs49.readdirSync(dir, { withFileTypes: true }).filter((e) => e.isFile() && e.name.endsWith(".mjs")).map((e) => e.name).sort();
+        files = fs48.readdirSync(dir, { withFileTypes: true }).filter((e) => e.isFile() && e.name.endsWith(".mjs")).map((e) => e.name).sort();
     }
     catch (error2) {
         if (error2?.code !== "ENOENT")
@@ -24237,9 +24451,9 @@ async function loadCustomActions(configDir, { builtIn, importModule = (url) => i
     const reserved = new Set(builtIn);
     const commands = new Set();
     for (const file of files) {
-        const full = path50.join(dir, file);
+        const full = path51.join(dir, file);
         try {
-            if (fs49.statSync(full).size > CUSTOM_LIMITS.fileBytes)
+            if (fs48.statSync(full).size > CUSTOM_LIMITS.fileBytes)
                 throw new Error(`larger than ${CUSTOM_LIMITS.fileBytes} bytes`);
             const mod2 = await importModule(pathToFileURL(full).href);
             const list = Array.isArray(mod2?.default) ? mod2.default : [mod2?.default];
@@ -24343,8 +24557,8 @@ var init_custom_actions = __esm({
         customCommands = (definitions) => [...new Set(definitions.flatMap((d) => d.commands))];
     }
 });
-import fs50 from "node:fs/promises";
-import path51 from "node:path";
+import fs49 from "node:fs/promises";
+import path52 from "node:path";
 import crypto20 from "node:crypto";
 function imageMime(bytes) {
     if (bytes.length >= 8 && bytes.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10])))
@@ -24375,13 +24589,13 @@ function cdnUrl(raw) {
 }
 async function renameRetry(from, to) {
     try {
-        await fs50.rename(from, to);
+        await fs49.rename(from, to);
     }
     catch (e) {
         if (e.code !== "EPERM" && e.code !== "EBUSY" && e.code !== "EACCES")
             throw e;
         await new Promise((r) => setTimeout(r, 50));
-        await fs50.rename(from, to);
+        await fs49.rename(from, to);
     }
 }
 var IMAGE_CACHE, CDN_HOSTS, HTTP_UPGRADE_HOSTS, hash2, fail, isMd52, ImageCache;
@@ -24409,12 +24623,12 @@ var init_image_cache = __esm({
                 this.stopper.abort();
             }
             #base(md52) {
-                return path51.join(this.dir, md52.toLowerCase());
+                return path52.join(this.dir, md52.toLowerCase());
             }
             async cleanTemps() {
                 let names;
                 try {
-                    names = await fs50.readdir(this.dir);
+                    names = await fs49.readdir(this.dir);
                 }
                 catch (e) {
                     if (e.code === "ENOENT")
@@ -24424,7 +24638,7 @@ var init_image_cache = __esm({
                 let n2 = 0;
                 for (const name of names)
                     if (name.endsWith(".tmp")) {
-                        await fs50.unlink(path51.join(this.dir, name)).then(() => n2++, () => {
+                        await fs49.unlink(path52.join(this.dir, name)).then(() => n2++, () => {
                         });
                     }
                 await this.prune();
@@ -24433,7 +24647,7 @@ var init_image_cache = __esm({
             async clear() {
                 let names;
                 try {
-                    names = await fs50.readdir(this.dir);
+                    names = await fs49.readdir(this.dir);
                 }
                 catch {
                     return 0;
@@ -24442,7 +24656,7 @@ var init_image_cache = __esm({
                 for (const name of names) {
                     if (!/\.(bin|json|tmp)$/.test(name))
                         continue;
-                    await fs50.rm(path51.join(this.dir, name), { force: true }).then(() => {
+                    await fs49.rm(path52.join(this.dir, name), { force: true }).then(() => {
                         if (name.endsWith(".bin"))
                             removed++;
                     }, () => {
@@ -24453,7 +24667,7 @@ var init_image_cache = __esm({
             async prune() {
                 let names;
                 try {
-                    names = await fs50.readdir(this.dir);
+                    names = await fs49.readdir(this.dir);
                 }
                 catch {
                     return 0;
@@ -24463,8 +24677,8 @@ var init_image_cache = __esm({
                     if (!name.endsWith(".bin"))
                         continue;
                     try {
-                        const st = await fs50.stat(path51.join(this.dir, name));
-                        entries.push({ base: path51.join(this.dir, name.slice(0, -4)), size: st.size, used: st.mtimeMs });
+                        const st = await fs49.stat(path52.join(this.dir, name));
+                        entries.push({ base: path52.join(this.dir, name.slice(0, -4)), size: st.size, used: st.mtimeMs });
                     }
                     catch {
                     }
@@ -24474,7 +24688,7 @@ var init_image_cache = __esm({
                 for (const e of entries) {
                     if (total <= this.limits.maxTotalBytes)
                         break;
-                    await Promise.all([fs50.rm(e.base + ".bin", { force: true }), fs50.rm(e.base + ".json", { force: true })]).catch(() => {
+                    await Promise.all([fs49.rm(e.base + ".bin", { force: true }), fs49.rm(e.base + ".json", { force: true })]).catch(() => {
                     });
                     total -= e.size;
                     removed++;
@@ -24488,12 +24702,12 @@ var init_image_cache = __esm({
                     return null;
                 const base = this.#base(md52);
                 try {
-                    const [metaText, bytes] = await Promise.all([fs50.readFile(base + ".json", "utf8"), fs50.readFile(base + ".bin")]);
+                    const [metaText, bytes] = await Promise.all([fs49.readFile(base + ".json", "utf8"), fs49.readFile(base + ".bin")]);
                     const meta = JSON.parse(metaText);
                     if (!bytes.length || bytes.length > this.limits.maxBytes || bytes.length !== meta.bytes || hash2("md5", bytes) !== md52.toLowerCase() || hash2("sha256", bytes) !== meta.sha256 || imageMime(bytes) !== meta.mimeType)
                         throw fail("NERONET_IMAGE_CACHE_INVALID");
                     const now2 = new Date();
-                    await fs50.utimes(base + ".bin", now2, now2).catch(() => {
+                    await fs49.utimes(base + ".bin", now2, now2).catch(() => {
                     });
                     return bytes;
                 }
@@ -24502,7 +24716,7 @@ var init_image_cache = __esm({
                         return null;
                     if (e instanceof SyntaxError || e.code === "NERONET_IMAGE_CACHE_INVALID") {
                         this.log({ upperImageCacheRepair: true });
-                        await Promise.all([fs50.rm(base + ".json", { force: true }), fs50.rm(base + ".bin", { force: true })]).catch(() => {
+                        await Promise.all([fs49.rm(base + ".json", { force: true }), fs49.rm(base + ".bin", { force: true })]).catch(() => {
                         });
                         return null;
                     }
@@ -24521,9 +24735,9 @@ var init_image_cache = __esm({
                 const base = this.#base(md52), suffix = `.${crypto20.randomUUID()}.tmp`;
                 const dataTmp = base + ".bin" + suffix, metaTmp = base + ".json" + suffix;
                 try {
-                    await fs50.mkdir(this.dir, { recursive: true });
-                    await fs50.writeFile(dataTmp, bytes, { flag: "wx" });
-                    await fs50.writeFile(metaTmp, JSON.stringify({ sha256: hash2("sha256", bytes), md5: md52.toLowerCase(), bytes: bytes.length, mimeType, fetchedUtc: (new Date()).toISOString(), origin }), { flag: "wx" });
+                    await fs49.mkdir(this.dir, { recursive: true });
+                    await fs49.writeFile(dataTmp, bytes, { flag: "wx" });
+                    await fs49.writeFile(metaTmp, JSON.stringify({ sha256: hash2("sha256", bytes), md5: md52.toLowerCase(), bytes: bytes.length, mimeType, fetchedUtc: (new Date()).toISOString(), origin }), { flag: "wx" });
                     await renameRetry(dataTmp, base + ".bin");
                     await renameRetry(metaTmp, base + ".json");
                 }
@@ -24531,7 +24745,7 @@ var init_image_cache = __esm({
                     throw fail("NERONET_IMAGE_CACHE_WRITE_FAILED");
                 }
                 finally {
-                    await Promise.all([fs50.rm(dataTmp, { force: true }), fs50.rm(metaTmp, { force: true })]).catch(() => {
+                    await Promise.all([fs49.rm(dataTmp, { force: true }), fs49.rm(metaTmp, { force: true })]).catch(() => {
                     });
                 }
                 if (++this.writes % this.limits.pruneEvery === 0)
@@ -24649,7 +24863,7 @@ var init_image_cache = __esm({
     }
 });
 import crypto21 from "node:crypto";
-var SEND_MESSAGE_COMMAND, Request, Response2, SendRejectedError, MessageSender;
+var SEND_MESSAGE_COMMAND, Request, Response2, TEXT_MAX_BYTES, TOO_LONG_RESULTS, SendRejectedError, MessageSender;
 var init_outbound = __esm({
     "upper/qq/outbound.mjs"() {
         init_schema();
@@ -24657,6 +24871,8 @@ var init_outbound = __esm({
         SEND_MESSAGE_COMMAND = "MessageSvc.PbSendMsg";
         Request = wireType("send_msg.proto", "SendMessageRequest");
         Response2 = wireType("send_msg.proto", "SendMessageResponse");
+        TEXT_MAX_BYTES = 15e3;
+        TOO_LONG_RESULTS = new Set([10, 34]);
         SendRejectedError = class extends Error {
             constructor(code, detail) {
                 super(`${code}${detail ? `: ${detail}` : ""}`);
@@ -24709,7 +24925,7 @@ var init_outbound = __esm({
                     throw new SendRejectedError("NERONET_SEND_NO_RESPONSE");
                 const res = Response2.decode(reply.body);
                 if ((res.result ?? 0) !== 0)
-                    throw new SendRejectedError("NERONET_SEND_REJECTED", `result=${res.result} ${res.errMsg ?? ""}`.trim());
+                    throw new SendRejectedError("NERONET_SEND_REJECTED", `result=${res.result} ${res.errMsg ?? ""}`.trim() + (TOO_LONG_RESULTS.has(res.result) && bytes.length > TEXT_MAX_BYTES ? "（内容超过 QQ 单条消息的长度上限，请减少内容或分几次发送）" : ""));
                 const sequence = target.kind === "group" ? res.groupSequence ?? 0 : res.privateSequence ?? 0;
                 if (target.kind === "group" && sequence <= 0)
                     throw new SendRejectedError("NERONET_SEND_UNCONFIRMED", "no group sequence in the receipt; check the conversation before retrying");
@@ -24919,9 +25135,13 @@ var init_message_index = __esm({
             findId(scene, peer, sequence, tempGroupId) {
                 return this.byKey.get(identityKey({ scene, peer: String(peer), sequence, tempGroupId })) ?? null;
             }
+            learnUids(list) {
+                for (const { uin, uid: uid2 } of list)
+                    if (uin && uid2)
+                        this.uids.set(String(uin), String(uid2));
+            }
             learnUid(uin, uid2) {
-                if (uin && uid2)
-                    this.uids.set(String(uin), String(uid2));
+                this.learnUids([{ uin, uid: uid2 }]);
             }
             uidOf(uin) {
                 return this.uids.get(String(uin)) ?? null;
@@ -25189,12 +25409,12 @@ var init_directory = __esm({
     "upper/directory.mjs"() {
         init_contacts();
         Directory = class {
-            constructor(transport, { ttlMs = 5 * 6e4, failureMs = 1e4, missRefetchMs = 3e4, maxEntries = 2e3, now: now2 = Date.now, learnUid = () => {
+            constructor(transport, { ttlMs = 5 * 6e4, failureMs = 1e4, missRefetchMs = 3e4, maxEntries = 2e3, now: now2 = Date.now, learnUids = () => {
             }, fetchers = {} } = {}) {
                 this.transport = transport;
                 this.ttlMs = ttlMs;
                 this.now = now2;
-                this.learnUid = learnUid;
+                this.learnUids = learnUids;
                 this.failureMs = failureMs;
                 this.missRefetchMs = missRefetchMs;
                 this.maxEntries = maxEntries;
@@ -25273,10 +25493,7 @@ var init_directory = __esm({
                 return g ?? null;
             }
             async members(groupId, { fresh: fresh2 = false } = {}) {
-                return this.#get(`members:${groupId}`, () => this.fetch.members(String(groupId)), fresh2, (list) => {
-                    for (const m of list)
-                        this.learnUid(m.uin, m.uid);
-                });
+                return this.#get(`members:${groupId}`, () => this.fetch.members(String(groupId)), fresh2, (list) => this.learnUids(list));
             }
             async member(groupId, uin, { fresh: fresh2 = false } = {}) {
                 let m = (await this.members(groupId, { fresh: fresh2 })).find((x) => x.uin === String(uin));
@@ -25327,13 +25544,10 @@ var init_directory = __esm({
                 return hit?.value.find((x) => x.uin === String(uin)) ?? null;
             }
             async friends({ fresh: fresh2 = false } = {}) {
-                return this.#get("friends", () => this.fetch.friends(), fresh2, (list) => {
-                    for (const f of list)
-                        this.learnUid(f.uin, f.uid);
-                });
+                return this.#get("friends", () => this.fetch.friends(), fresh2, (list) => this.learnUids(list));
             }
             profile(uin, { fresh: fresh2 = false } = {}) {
-                return this.#get(`profile:${uin}`, () => this.fetch.profile(String(uin)), fresh2, (p2) => this.learnUid(p2.uin, p2.uid));
+                return this.#get(`profile:${uin}`, () => this.fetch.profile(String(uin)), fresh2, (p2) => this.learnUids([p2]));
             }
         };
     }
@@ -25956,10 +26170,10 @@ async function ntv2MediaUrl(transport, kind, scene, params) {
     const body = await invokeOidb(transport, { command: s.command, subCommand: 200, reserved: 1, request: RichMediaRequest, response: RichMediaResponse }, ntv2DownloadRequest(kind, scene, params));
     if (body.respHead?.retCode)
         throw failed3(`server refused (${body.respHead.retCode} ${body.respHead.message ?? ""})`.trim());
-    const domain = body.download?.info?.domain ?? "", path67 = body.download?.info?.urlPath ?? "";
-    if (!domain || !path67)
+    const domain = body.download?.info?.domain ?? "", path68 = body.download?.info?.urlPath ?? "";
+    if (!domain || !path68)
         throw failed3("download response has no URL");
-    return `https://${domain}${path67}${body.download?.rKeyParam ?? ""}`;
+    return `https://${domain}${path68}${body.download?.rKeyParam ?? ""}`;
 }
 async function groupFileUrl(transport, groupId, fileId, busId = 102) {
     const body = await invokeOidb(transport, { command: 1750, subCommand: 2, reserved: 1, request: GroupFileRequest, response: GroupFileResponse }, { download: { groupUin: Number(groupId), appId: 7, busId, fileId: String(fileId) } });
@@ -26408,7 +26622,7 @@ function createHighwayResponseDecoder({ maxHeaderBytes = 65536, maxBodyBytes = 8
     const fail7 = (code) => {
         throw Error("NERONET_HIGHWAY_" + code);
     };
-    const field2 = (line) => {
+    const field3 = (line) => {
         const at = line.indexOf(":");
         if (at < 1 || !/^[!#$%&'*+.^_`|~0-9A-Za-z-]+$/.test(line.slice(0, at)) || /[\x00-\x08\x0a-\x1f\x7f]/.test(line.slice(at + 1)))
             fail7("INVALID_RESPONSE");
@@ -26445,7 +26659,7 @@ function createHighwayResponseDecoder({ maxHeaderBytes = 65536, maxBodyBytes = 8
                 const status = /^HTTP\/1\.[01] (\d{3})(?: [\x20-\x7e\x80-\xff]*)?$/.exec(lines.shift());
                 if (!status)
                     fail7("INVALID_RESPONSE");
-                const fields2 = lines.map(field2), lengths = fields2.filter((x) => x[0] === "content-length").map((x) => x[1]), transfers = fields2.filter((x) => x[0] === "transfer-encoding").map((x) => x[1].toLowerCase()), code = Number(status[1]);
+                const fields2 = lines.map(field3), lengths = fields2.filter((x) => x[0] === "content-length").map((x) => x[1]), transfers = fields2.filter((x) => x[0] === "transfer-encoding").map((x) => x[1].toLowerCase()), code = Number(status[1]);
                 if (code >= 100 && code < 200) {
                     if (code === 101)
                         fail7("UNSUPPORTED_UPGRADE");
@@ -26539,7 +26753,7 @@ function createHighwayResponseDecoder({ maxHeaderBytes = 65536, maxBodyBytes = 8
                     done = true;
                     continue;
                 }
-                const [name] = field2(line);
+                const [name] = field3(line);
                 if (["content-length", "transfer-encoding", "host", "connection", "trailer"].includes(name))
                     fail7("INVALID_TRAILER");
             }
@@ -26567,9 +26781,9 @@ var init_highway_http_decoder = __esm({
     "highway-http-decoder.mjs"() {
     }
 });
-function postHighwayFrame(socket, host, path67, body, { timeoutMs = 3e4, maxHeaderBytes = 65536, maxBodyBytes = 8 * 1024 * 1024, signal } = {}) {
+function postHighwayFrame(socket, host, path68, body, { timeoutMs = 3e4, maxHeaderBytes = 65536, maxBodyBytes = 8 * 1024 * 1024, signal } = {}) {
     return new Promise((resolve2, reject) => {
-        if (![timeoutMs, maxHeaderBytes, maxBodyBytes].every((n2) => Number.isSafeInteger(n2) && n2 > 0) || /[\r\n]/.test(host + path67))
+        if (![timeoutMs, maxHeaderBytes, maxBodyBytes].every((n2) => Number.isSafeInteger(n2) && n2 > 0) || /[\r\n]/.test(host + path68))
             return reject(Error("NERONET_HIGHWAY_INVALID_EXCHANGE"));
         const decoder = createHighwayResponseDecoder({ maxHeaderBytes, maxBodyBytes });
         let done = false, responseReady = false, pendingWrites = body.length ? 2 : 1, received = 0, chunks = [], timer;
@@ -26638,7 +26852,7 @@ function postHighwayFrame(socket, host, path67, body, { timeoutMs = 3e4, maxHead
         socket.once("end", end);
         socket.once("close", end);
         signal?.addEventListener("abort", abort, { once: true });
-        const request = `POST ${path67} HTTP/1.1\r
+        const request = `POST ${path68} HTTP/1.1\r
 Host: ${host}\r
 Connection: keep-alive\r
 Accept-Encoding: identity\r
@@ -26669,8 +26883,8 @@ var init_highway_response = __esm({
         init_highway_http_decoder();
     }
 });
-import fs51 from "node:fs";
-import path52 from "node:path";
+import fs50 from "node:fs";
+import path53 from "node:path";
 import { randomUUID as randomUUID3 } from "node:crypto";
 async function reviewHighwayEndpoints(servers2) {
     const directory = process.env.NERONET_HIGHWAY_REVIEW_DIR;
@@ -26680,24 +26894,24 @@ async function reviewHighwayEndpoints(servers2) {
     if (deployment4.mode !== "lab")
         throw Error("NERONET_HIGHWAY_REVIEW_LAB_ONLY");
     assertWithin(directory, deployment4.homeRoot);
-    const policy = JSON.parse(fs51.readFileSync(path52.join(directory, "authorization.json"), "utf8").replace(/^\uFEFF/, ""));
+    const policy = JSON.parse(fs50.readFileSync(path53.join(directory, "authorization.json"), "utf8").replace(/^\uFEFF/, ""));
     const expiry = Date.parse(policy.expiresUtc);
     if (!Number.isFinite(expiry) || Date.now() >= expiry || policy.maxAttempts !== 2)
         throw Error("NERONET_HIGHWAY_REVIEW_AUTHORIZATION_INVALID");
-    const recordPath = path52.join(directory, "attempts.json");
-    const attempts = fs51.existsSync(recordPath) ? JSON.parse(fs51.readFileSync(recordPath, "utf8")) : [];
+    const recordPath = path53.join(directory, "attempts.json");
+    const attempts = fs50.existsSync(recordPath) ? JSON.parse(fs50.readFileSync(recordPath, "utf8")) : [];
     if (attempts.length >= policy.maxAttempts)
         throw Error("NERONET_HIGHWAY_REVIEW_ATTEMPT_LIMIT");
-    const id = randomUUID3(), pending = path52.join(directory, "pending.json");
+    const id = randomUUID3(), pending = path53.join(directory, "pending.json");
     const record4 = { id, utc: (new Date()).toISOString(), source: "fetchHighwaySession decoded HttpConn.0x6ff_501 response", servers: servers2.map(({ host, port: port3 }) => ({ host, port: port3 })) };
-    fs51.writeFileSync(pending, JSON.stringify(record4), { flag: "wx" });
+    fs50.writeFileSync(pending, JSON.stringify(record4), { flag: "wx" });
     attempts.push({ id, utc: record4.utc });
-    fs51.writeFileSync(recordPath, JSON.stringify(attempts));
-    const until = Math.min(expiry, Date.now() + 9e4), ack = path52.join(directory, "approved-" + id + ".json");
+    fs50.writeFileSync(recordPath, JSON.stringify(attempts));
+    const until = Math.min(expiry, Date.now() + 9e4), ack = path53.join(directory, "approved-" + id + ".json");
     try {
         while (Date.now() < until) {
-            if (fs51.existsSync(ack)) {
-                const approved = JSON.parse(fs51.readFileSync(ack, "utf8").replace(/^\uFEFF/, ""));
+            if (fs50.existsSync(ack)) {
+                const approved = JSON.parse(fs50.readFileSync(ack, "utf8").replace(/^\uFEFF/, ""));
                 if (approved.id !== id || approved.allowed !== true)
                     throw Error("NERONET_HIGHWAY_REVIEW_NOT_APPROVED");
                 return;
@@ -26707,7 +26921,7 @@ async function reviewHighwayEndpoints(servers2) {
         throw Error("NERONET_HIGHWAY_REVIEW_TIMEOUT");
     }
     finally {
-        fs51.renameSync(pending, path52.join(directory, "observed-" + id + ".json"));
+        fs50.renameSync(pending, path53.join(directory, "observed-" + id + ".json"));
     }
 }
 var init_highway_endpoint_review = __esm({
@@ -26760,7 +26974,7 @@ function buildExtend({ uKey, ipv4s = [], msgInfoBody = [] }, sha1, fileIndex = 0
         hash: { fileSha1: Array.isArray(sha1) ? sha1 : [sha1] }
     });
 }
-async function postFrame(server, path67, frame, conn, limits) {
+async function postFrame(server, path68, frame, conn, limits) {
     if (conn.socket?.errored) {
         conn.socket = null;
         throw new Error("connection lost between two chunks");
@@ -26773,7 +26987,7 @@ async function postFrame(server, path67, frame, conn, limits) {
         conn.server = server;
     }
     try {
-        return Buffer.from(await postHighwayFrame(conn.socket, server.host, path67, frame, { ...limits, signal: conn.signal }));
+        return Buffer.from(await postHighwayFrame(conn.socket, server.host, path68, frame, { ...limits, signal: conn.signal }));
     }
     catch (e) {
         conn.socket?.destroy();
@@ -26922,7 +27136,7 @@ var init_highway = __esm({
                     throw new HighwayError("source", "nothing to upload");
                 const session = await this.session();
                 await reviewHighwayEndpoints(session.servers);
-                const path67 = `/cgi-bin/httpconn?htcmd=0x6FF0087&uin=${uin}`;
+                const path68 = `/cgi-bin/httpconn?htcmd=0x6FF0087&uin=${uin}`;
                 const { servers: servers2 } = session, failed13 = new Set();
                 const attempts = () => Math.max(HIGHWAY.minAttempts, servers2.length - failed13.size + 2);
                 const patient = (server2) => failed13.size === servers2.length || this.#served.get(server2.host)?.slow;
@@ -26943,7 +27157,7 @@ var init_highway = __esm({
                     try {
                         conn.signal.throwIfAborted();
                         const frame = packFrame(head2, chunk2);
-                        body = await this.post(servers2[server], path67, frame, conn, { timeoutMs: patient(servers2[server]) ? slowTimeoutMs(frame) : HIGHWAY.chunkTimeoutMs });
+                        body = await this.post(servers2[server], path68, frame, conn, { timeoutMs: patient(servers2[server]) ? slowTimeoutMs(frame) : HIGHWAY.chunkTimeoutMs });
                     }
                     catch (e) {
                         conn.signal.throwIfAborted();
@@ -27144,13 +27358,13 @@ var init_custom_faces = __esm({
         };
     }
 });
-import fs52 from "node:fs";
+import fs51 from "node:fs";
 import os11 from "node:os";
-import path53 from "node:path";
+import path54 from "node:path";
 import { fileURLToPath as fileURLToPath2 } from "node:url";
 function setLocalFileRoots(roots2, { log = () => {
 } } = {}) {
-    configured = [...new Set((roots2 ?? []).filter((r) => typeof r === "string" && r.trim()).map((r) => path53.resolve(r)))];
+    configured = [...new Set((roots2 ?? []).filter((r) => typeof r === "string" && r.trim()).map((r) => path54.resolve(r)))];
     for (const root of new Set([...configured, ...envRoots()]))
         if (UNC.test(root))
             log({ localFileRootIgnored: root, reason: "a network path is not used; write the folder with its mapped drive letter" });
@@ -27173,7 +27387,7 @@ function localPath(source) {
         literal = literal.replace(/^[\\/]+(?=[A-Za-z]:)/, "");
     const isFile = (p2) => {
         try {
-            return path53.isAbsolute(p2) && !networkPath(p2) && fs52.statSync(p2).isFile();
+            return path54.isAbsolute(p2) && !networkPath(p2) && fs51.statSync(p2).isFile();
         }
         catch {
             return false;
@@ -27184,14 +27398,14 @@ function localPath(source) {
 function inAllowedFolder(real) {
     return localFileRoots().filter((root) => !UNC.test(root)).some((root) => {
         const r = realOr(root);
-        return r !== null && real.startsWith(r.endsWith(path53.sep) ? r : r + path53.sep);
+        return r !== null && real.startsWith(r.endsWith(path54.sep) ? r : r + path54.sep);
     });
 }
 function allowedLocalFile(file) {
     const raw = String(file ?? "");
     if (networkPath(raw))
         throw refused("network and device paths are not read");
-    if (!path53.isAbsolute(raw))
+    if (!path54.isAbsolute(raw))
         throw refused("only absolute paths are read");
     const real = realOr(raw);
     if (real === null)
@@ -27204,7 +27418,7 @@ function allowedLocalFile(file) {
 }
 function sameFile3(p2, st) {
     try {
-        const now2 = fs52.statSync(p2, { bigint: true });
+        const now2 = fs51.statSync(p2, { bigint: true });
         return now2.dev === st.dev && now2.ino === st.ino;
     }
     catch {
@@ -27215,7 +27429,7 @@ function openedPath(fd) {
     if (process.platform !== "linux")
         return null;
     try {
-        return fs52.readlinkSync(`/proc/self/fd/${fd}`);
+        return fs51.readlinkSync(`/proc/self/fd/${fd}`);
     }
     catch {
         return null;
@@ -27225,13 +27439,13 @@ function openLocalFile(file) {
     const real = allowedLocalFile(file);
     let fd;
     try {
-        fd = fs52.openSync(real, fs52.constants.O_RDONLY | (fs52.constants.O_NONBLOCK ?? 0));
+        fd = fs51.openSync(real, fs51.constants.O_RDONLY | (fs51.constants.O_NONBLOCK ?? 0));
     }
     catch (e) {
         throw notFound(e.code === "EISDIR" ? "not a file" : void 0);
     }
     try {
-        const opened = fs52.fstatSync(fd, { bigint: true });
+        const opened = fs51.fstatSync(fd, { bigint: true });
         const named = openedPath(fd);
         if (named !== null && sameFile3(named, opened)) {
             if (!inAllowedFolder(named))
@@ -27251,10 +27465,10 @@ function openLocalFile(file) {
         }
         if (!opened.isFile())
             throw notFound("not a file");
-        return { fd, path: real, stat: fs52.fstatSync(fd) };
+        return { fd, path: real, stat: fs51.fstatSync(fd) };
     }
     catch (e) {
-        fs52.closeSync(fd);
+        fs51.closeSync(fd);
         throw e;
     }
 }
@@ -27262,17 +27476,17 @@ var UNC, networkPath, configured, envRoots, realOr, refused, notFound;
 var init_local_files = __esm({
     "upper/media/local-files.mjs"() {
         UNC = /^[\\/]{2}/;
-        networkPath = (p2) => UNC.test(p2) || UNC.test(path53.normalize(p2));
+        networkPath = (p2) => UNC.test(p2) || UNC.test(path54.normalize(p2));
         configured = [];
-        envRoots = () => String(process.env.NERONET_LOCAL_FILE_ROOTS ?? "").split(path53.delimiter).map((r) => r.trim()).filter(Boolean).map((r) => path53.resolve(r));
+        envRoots = () => String(process.env.NERONET_LOCAL_FILE_ROOTS ?? "").split(path54.delimiter).map((r) => r.trim()).filter(Boolean).map((r) => path54.resolve(r));
         realOr = (p2) => {
             let real = null;
             try {
-                real = fs52.realpathSync.native(p2);
+                real = fs51.realpathSync.native(p2);
             }
             catch {
                 try {
-                    real = fs52.realpathSync(p2);
+                    real = fs51.realpathSync(p2);
                 }
                 catch {
                     return null;
@@ -27285,7 +27499,7 @@ var init_local_files = __esm({
     }
 });
 import dns from "node:dns/promises";
-import fs53 from "node:fs";
+import fs52 from "node:fs";
 import http5 from "node:http";
 import https3 from "node:https";
 import net8 from "node:net";
@@ -27370,24 +27584,31 @@ async function checkDestination(url, { lookup = (h) => dns.lookup(h, { all: true
     if (u.protocol !== "http:" && u.protocol !== "https:")
         throw refused2("only http and https");
     const anyAddress = process.env.NERONET_ALLOW_PRIVATE_DOWNLOADS === "1";
-    const host = u.hostname.replace(/^\[|\]$/g, "");
+    const host = u.hostname.replace(/^\[|\]$/g, ""), literal = net8.isIP(host) !== 0;
+    const name = host.toLowerCase().replace(/\.$/, "");
+    const local = name === "localhost" || name.endsWith(".localhost") || !name.includes(".");
     let addresses;
-    if (net8.isIP(host))
+    if (literal)
         addresses = [host];
     else {
         try {
             addresses = (await lookup(host)).map((a) => a.address);
         }
         catch {
-            const name = host.toLowerCase().replace(/\.$/, "");
-            const local = name === "localhost" || name.endsWith(".localhost") || !name.includes(".");
             if ((anyAddress || !local) && proxyFor(u, env, execArgv))
                 return null;
             throw refused2("the host cannot be resolved");
         }
     }
-    const blocked3 = anyAddress ? [] : addresses.filter((a) => blockedAddress(a));
-    if (!addresses.length || blocked3.length && !await clientAddresses(host.toLowerCase().replace(/\.$/, ""), blocked3, { clients, own: own2, lookup }))
+    let fake = () => false;
+    if (!anyAddress && !literal && !local && addresses.some(fakeAddress)) {
+        own2 ??= ownAddresses();
+        fake = (a) => fakeAddress(a) && !own2.has(plainAddress(a));
+        if (addresses.some(fake))
+            addresses = addresses.filter((a) => !fakeAddress6(a));
+    }
+    const blocked3 = anyAddress ? [] : addresses.filter((a) => blockedAddress(a) && !fake(a));
+    if (!addresses.length || blocked3.length && !await clientAddresses(name, blocked3, { clients, own: own2, lookup }))
         throw refused2("the address is in this computer or a private network");
     return addresses;
 }
@@ -27424,7 +27645,7 @@ function ownAddresses({ interfaces = os12.networkInterfaces(), routes = readRout
 }
 function readRoutes() {
     try {
-        return fs53.readFileSync("/proc/net/route", "utf8");
+        return fs52.readFileSync("/proc/net/route", "utf8");
     }
     catch {
         return "";
@@ -27513,18 +27734,25 @@ function checkedFetch(fetchImpl, options = {}) {
     f.checked = true;
     return f;
 }
-var MAX_REDIRECTS, v4, refused2, AGENTS, DECODERS;
+var MAX_REDIRECTS, v4, fakeAddress, fakeAddress6, refused2, AGENTS, DECODERS;
 var init_outbound2 = __esm({
     "upper/media/outbound.mjs"() {
         MAX_REDIRECTS = 5;
         v4 = (ip) => ip.split(".").map(Number);
+        fakeAddress = (ip) => /^198\.1[89]\./.test(plainAddress(ip));
+        fakeAddress6 = (ip) => {
+            if (!net8.isIPv6(ip))
+                return false;
+            const b = v6Bytes(ip);
+            return b[0] === 252 && b[1] === 0 && b[2] < 64;
+        };
         refused2 = (detail) => Object.assign(new Error(`NERONET_DOWNLOAD_REFUSED: ${detail}`), { code: "NERONET_DOWNLOAD_REFUSED" });
         AGENTS = { http: new http5.Agent({ keepAlive: true }), https: new https3.Agent({ keepAlive: true }) };
         DECODERS = { gzip: () => zlib4.createGunzip(), "x-gzip": () => zlib4.createGunzip(), deflate: () => zlib4.createInflate(), br: () => zlib4.createBrotliDecompress() };
     }
 });
-import fs54 from "node:fs";
-import path54 from "node:path";
+import fs53 from "node:fs";
+import path55 from "node:path";
 function pickMediaSource(data = {}) {
     const file = String(data.file ?? "").trim();
     const url = String(data.url ?? "").trim();
@@ -27561,7 +27789,7 @@ function inlinePayload(source) {
 }
 function fileNameFromUrl(url) {
     try {
-        const base = path54.posix.basename(new URL(url).pathname);
+        const base = path55.posix.basename(new URL(url).pathname);
         return /\.[A-Za-z0-9]{1,5}$/.test(base) ? baseName(decodeURIComponent(base)) : "";
     }
     catch {
@@ -27717,13 +27945,13 @@ async function loadMediaSource(source, { what = "media", maxBytes, fetchImpl = p
             throw tooLarge(what, file.stat.size, maxBytes);
         if (file.stat.size === 0)
             throw invalid8(`${what} file is empty`);
-        const bytes = fs54.readFileSync(file.fd);
+        const bytes = fs53.readFileSync(file.fd);
         if (bytes.length > maxBytes)
             throw tooLarge(what, bytes.length, maxBytes);
-        return { bytes, fileName: path54.basename(file.path) };
+        return { bytes, fileName: path55.basename(file.path) };
     }
     finally {
-        fs54.closeSync(file.fd);
+        fs53.closeSync(file.fd);
     }
 }
 var DOWNLOAD_IDLE_MS, USER_AGENT, MediaSourceError, invalid8, tooLarge, baseName;
@@ -27744,11 +27972,11 @@ var init_source = __esm({
         baseName = (name) => name.split(/[\\/]/).pop().replace(/[\x00-\x1f\x7f]/g, "").trim();
     }
 });
-import fs55 from "node:fs";
-import path55 from "node:path";
+import fs54 from "node:fs";
+import path56 from "node:path";
 import crypto25 from "node:crypto";
-function openedFile(fd, name, st = fs55.fstatSync(fd)) {
-    const readAt = (buf, at, len, pos) => new Promise((ok2, no) => fs55.read(fd, buf, at, len, pos, (e, n2) => e ? no(e) : ok2(n2)));
+function openedFile(fd, name, st = fs54.fstatSync(fd)) {
+    const readAt = (buf, at, len, pos) => new Promise((ok2, no) => fs54.read(fd, buf, at, len, pos, (e, n2) => e ? no(e) : ok2(n2)));
     return {
         size: st.size,
         name,
@@ -27764,11 +27992,11 @@ function openedFile(fd, name, st = fs55.fstatSync(fd)) {
             return buf;
         },
         async assertUnchanged() {
-            const now2 = fs55.fstatSync(fd);
+            const now2 = fs54.fstatSync(fd);
             if (now2.size !== st.size || now2.mtimeMs !== st.mtimeMs)
                 throw failed6("file source changed between hashing and upload");
         },
-        close: async () => fs55.closeSync(fd)
+        close: async () => fs54.closeSync(fd)
     };
 }
 async function openFileSource(source, { fetchImpl = pinnedFetch } = {}) {
@@ -27784,10 +28012,10 @@ async function openFileSource(source, { fetchImpl = pinnedFetch } = {}) {
                 throw Object.assign(new Error(`NERONET_MEDIA_TOO_LARGE: file ${st.size} > ${FILE_LIMITS.localBytes}`), { code: "NERONET_MEDIA_TOO_LARGE" });
         }
         catch (e) {
-            fs55.closeSync(fd);
+            fs54.closeSync(fd);
             throw e;
         }
-        return openedFile(fd, path55.basename(real), st);
+        return openedFile(fd, path56.basename(real), st);
     }
     const { bytes, fileName: fileName2, servedName } = await loadMediaSource(s, { what: "file", maxBytes: FILE_LIMITS.inlineBytes, fetchImpl });
     return { size: bytes.length, name: fileName2 || servedName || "", read: async (o, l) => bytes.subarray(o, o + l), assertUnchanged: async () => {
@@ -28453,17 +28681,17 @@ var init_http_client = __esm({
         PUBLIC_SUFFIX = new Set(["com", "cn", "net", "org", "com.cn", "net.cn", "org.cn", "gov.cn", "edu.cn"]);
         SEP = "\0";
         WebHttpError = class extends Error {
-            constructor(kind, detail, { sent = false, host = "", path: path67 = "", cause: cause2 = "" } = {}) {
+            constructor(kind, detail, { sent = false, host = "", path: path68 = "", cause: cause2 = "" } = {}) {
                 super(`${kind}: ${detail}`);
                 this.kind = kind;
                 this.sent = sent;
                 this.host = host;
-                this.path = path67;
+                this.path = path68;
                 this.causeCode = cause2;
             }
         };
         domainMatch = (host, domain) => host === domain || host.endsWith("." + domain);
-        pathMatch = (path67, cookiePath) => path67 === cookiePath || path67.startsWith(cookiePath) && (cookiePath.endsWith("/") || path67[cookiePath.length] === "/");
+        pathMatch = (path68, cookiePath) => path68 === cookiePath || path68.startsWith(cookiePath) && (cookiePath.endsWith("/") || path68[cookiePath.length] === "/");
         defaultPath = (pathname) => {
             const i = pathname.lastIndexOf("/");
             return i <= 0 ? "/" : pathname.slice(0, i);
@@ -28481,7 +28709,7 @@ var init_http_client = __esm({
                     const name = first.slice(0, eq).trim(), value = first.slice(eq + 1).trim();
                     if (!name)
                         continue;
-                    let domain = host, hostOnly = true, path67 = defaultPath(target.pathname), secure = false, expires = Infinity;
+                    let domain = host, hostOnly = true, path68 = defaultPath(target.pathname), secure = false, expires = Infinity;
                     for (const raw of parts2) {
                         const i = raw.indexOf("="), key2 = (i < 0 ? raw : raw.slice(0, i)).trim().toLowerCase(), v = i < 0 ? "" : raw.slice(i + 1).trim();
                         if (key2 === "domain" && v) {
@@ -28489,7 +28717,7 @@ var init_http_client = __esm({
                             hostOnly = false;
                         }
                         else if (key2 === "path" && v.startsWith("/"))
-                            path67 = v;
+                            path68 = v;
                         else if (key2 === "secure")
                             secure = true;
                         else if (key2 === "max-age" && /^-?\d+$/.test(v))
@@ -28508,18 +28736,18 @@ var init_http_client = __esm({
                         rejected.push({ name, reason: "secure" });
                         continue;
                     }
-                    const key = domain + SEP + path67 + SEP + name;
+                    const key = domain + SEP + path68 + SEP + name;
                     if (!value || expires <= now2) {
                         this.#cookies.delete(key);
                         continue;
                     }
-                    this.#cookies.set(key, { name, value, domain, hostOnly, path: path67, secure, expires });
+                    this.#cookies.set(key, { name, value, domain, hostOnly, path: path68, secure, expires });
                     accepted2.push(name);
                 }
                 return { accepted: accepted2, rejected };
             }
-            set({ name, value, domain, path: path67 = "/", secure = true }) {
-                this.#cookies.set(domain + SEP + path67 + SEP + name, { name, value, domain, hostOnly: false, path: path67, secure, expires: Infinity });
+            set({ name, value, domain, path: path68 = "/", secure = true }) {
+                this.#cookies.set(domain + SEP + path68 + SEP + name, { name, value, domain, hostOnly: false, path: path68, secure, expires: Infinity });
             }
             #matching(url, now2) {
                 const target = url instanceof URL ? url : new URL(url), host = target.hostname.toLowerCase();
@@ -30023,7 +30251,7 @@ var init_group_notice = __esm({
             }
             async list({ groupId, count: count3 }) {
                 const qid = groupCode(groupId);
-                const n2 = count3 === void 0 ? 20 : Number(count3);
+                const n2 = Number(orDefault(count3, 20));
                 if (!Number.isInteger(n2) || n2 < 1 || n2 > NOTICE_LIMITS.maxListCount)
                     throw bad5(`count must be 1 to ${NOTICE_LIMITS.maxListCount}`);
                 const data = await this.#call("list", NOTICE_ENDPOINTS.list, { qid, ft: "23", s: "-1", n: String(n2), i: "1", ni: "1" }, { referer: true });
@@ -30651,7 +30879,7 @@ async function renameFolder(transport, groupId, folderId, name) {
 async function deleteFile(transport, groupId, fileId) {
     result("delete", (await invokeOidb(transport, GROUP_FILE_SERVICES.deleteFile, deleteFileRequest(groupId, fileId))).delete);
 }
-async function renameFile(transport, groupId, fileId, parent, name) {
+async function renameFile2(transport, groupId, fileId, parent, name) {
     result("rename", (await invokeOidb(transport, GROUP_FILE_SERVICES.renameFile, renameFileRequest(groupId, fileId, parent, name))).rename);
 }
 async function moveFile(transport, groupId, fileId, from, to) {
@@ -31552,7 +31780,6 @@ var init_receive = __esm({
         init_group_admin();
         init_contacts();
         init_shared();
-        init_message_index();
         URL_WORK_BACKLOG = 32;
         REQUEST_PREPARE_MS = 4e3;
         TEMP_SESSION_MS = 7 * 24 * 36e5;
@@ -31608,10 +31835,7 @@ var init_receive = __esm({
                 }
                 if (ev.unsupported.length)
                     core2.log.limited("upperUnsupportedElements", { upperUnsupportedElements: ev.unsupported, kind: ev.kind });
-                if (ev.sender.uid)
-                    core2.index.learnUid(ev.sender.uin, ev.sender.uid);
-                if (ev.recipientUid)
-                    core2.index.learnUid(String(core2.selfUin), ev.recipientUid);
+                core2.learnUids([ev.sender, { uin: core2.selfUin, uid: ev.recipientUid }]);
                 if (ev.self && this.#isNotKept(ev))
                     return;
                 if (!this.#firstDelivery(ev))
@@ -31916,7 +32140,7 @@ var init_receive = __esm({
                 try {
                     const p2 = await fetchUserProfileByUid(this.core.transport, uid2);
                     if (p2.uin && p2.uin !== "0") {
-                        this.core.index.learnUid(p2.uin, uid2);
+                        this.core.learnUids([{ uin: p2.uin, uid: uid2 }]);
                         return p2.uin;
                     }
                 }
@@ -31927,7 +32151,7 @@ var init_receive = __esm({
             #uinOf(uid2, groupId) {
                 if (!uid2)
                     return "";
-                const known = this.core.index.uinOf?.(uid2);
+                const known = this.core.withStore(() => this.core.index.uinOf?.(uid2));
                 if (known)
                     return known;
                 if (groupId) {
@@ -32010,7 +32234,7 @@ var init_receive = __esm({
                     ...delivery ? { delivery } : {},
                     ...ev.tempGroupId ? { tempGroupId: ev.tempGroupId } : {}
                 };
-                const messageId = core2.isOwnerCommand(ev) ? 0 : this.#store(record4);
+                const messageId = core2.isOwnerCommand(ev) ? 0 : core2.storeMessage(record4);
                 core2.stats.messages++;
                 if (!publish)
                     return;
@@ -32044,17 +32268,6 @@ var init_receive = __esm({
                                 ...ev.backfill ? { backfill: true } : {}
                             });
                     }
-                }
-            }
-            #store(record4) {
-                const core2 = this.core;
-                try {
-                    return core2.index.remember(record4);
-                }
-                catch (error2) {
-                    core2.log.limited("storeWrite", { upperMessageStoreFailed: true, error: String(error2?.message ?? error2).slice(0, 120) });
-                    core2.memoryIndex ??= new MessageIndex({ capacity: 5e3 });
-                    return core2.memoryIndex.remember(record4);
                 }
             }
             #needsUrlWork(ev) {
@@ -32117,7 +32330,7 @@ var init_receive = __esm({
                 for (const m of ev.media ?? []) {
                     const seg = m.segment ?? ev.segments.find((s) => s.type === "image" && s.data.file === m.file);
                     const { segment, ...rest } = m;
-                    const kept = core2.index.rememberMedia?.({ ...rest, url: seg?.data.url ?? m.url, scene: ev.kind, peer: ev.kind === "group" ? ev.groupId : ev.peer, time: ev.time, self: ev.self });
+                    const kept = core2.storeMedia({ ...rest, url: seg?.data.url ?? m.url, scene: ev.kind, peer: ev.kind === "group" ? ev.groupId : ev.peer, time: ev.time, self: ev.self });
                     if (kept && kept !== m.file) {
                         if (seg)
                             seg.data.file = kept;
@@ -32146,11 +32359,11 @@ var init_receive = __esm({
                 const r = ev.reply;
                 const temp = ev.tempGroupId ? { tempGroupId: ev.tempGroupId } : {};
                 const self2 = r.senderUin === String(core2.selfUin);
-                let id = ev.kind === "group" ? core2.index.findId("group", peer, r.sequence) : core2.index.findQuoted(peer, { sequence: r.sequence, time: r.time, self: Number(r.senderUin) > 0 ? self2 : null, ...temp });
+                let id = core2.withStore(() => ev.kind === "group" ? core2.index.findId("group", peer, r.sequence) : core2.index.findQuoted(peer, { sequence: r.sequence, time: r.time, self: Number(r.senderUin) > 0 ? self2 : null, ...temp }), () => null);
                 if (id === null) {
                     const quoted = { kind: ev.kind, peer, self: self2, time: r.time, segments: r.preview ? [{ type: "text", data: { text: r.preview } }] : [] };
                     const secret = ev.kind === "private" && (core2.isOwnerCommand(quoted) || core2.isOwnerReply(quoted));
-                    id = this.#store({ scene: ev.kind, peer, ...ev.kind === "group" ? { sequence: r.sequence, random: 0 } : { sequence: 0, random: r.sequence }, time: r.time, sender: { uin: r.senderUin }, segments: secret ? [] : quoted.segments, self: self2, stub: true, ...temp });
+                    id = core2.storeMessage({ scene: ev.kind, peer, ...ev.kind === "group" ? { sequence: r.sequence, random: 0 } : { sequence: 0, random: r.sequence }, time: r.time, sender: { uin: r.senderUin }, segments: secret ? [] : quoted.segments, self: self2, stub: true, ...temp });
                 }
                 const seg = ev.segments.find((s) => s.type === "reply");
                 if (seg)
@@ -32213,9 +32426,9 @@ var init_sha1_prefix = __esm({
     }
 });
 import crypto30 from "node:crypto";
-import fs56 from "node:fs";
+import fs55 from "node:fs";
 import os13 from "node:os";
-import path56 from "node:path";
+import path57 from "node:path";
 import { promisify as promisify8 } from "node:util";
 import zlib5 from "node:zlib";
 function uploadRequest(scene, target, { requestId, businessType, uploadInfo, extBizInfo, compat, tempGroupId }) {
@@ -32287,16 +32500,16 @@ function removeStaleMediaTemps({ tmp = os13.tmpdir(), olderThanMs = 864e5, now: 
     let removed = 0;
     let names = [];
     try {
-        names = fs56.readdirSync(tmp);
+        names = fs55.readdirSync(tmp);
     }
     catch {
         return 0;
     }
     for (const name of names.filter((n2) => /^neronet-(voice|video|file)-/.test(n2))) {
-        const dir = path56.join(tmp, name);
+        const dir = path57.join(tmp, name);
         try {
-            if (now2 - fs56.statSync(dir).mtimeMs > olderThanMs) {
-                fs56.rmSync(dir, { recursive: true, force: true });
+            if (now2 - fs55.statSync(dir).mtimeMs > olderThanMs) {
+                fs55.rmSync(dir, { recursive: true, force: true });
                 removed++;
             }
         }
@@ -32306,24 +32519,24 @@ function removeStaleMediaTemps({ tmp = os13.tmpdir(), olderThanMs = 864e5, now: 
     return removed;
 }
 async function prepareVoice(bytes, { addon = audioAddon, tmp = os13.tmpdir() } = {}) {
-    const dir = fs56.mkdtempSync(path56.join(tmp, "neronet-voice-"));
+    const dir = fs55.mkdtempSync(path57.join(tmp, "neronet-voice-"));
     try {
-        const input = path56.join(dir, "in"), out = path56.join(dir, "out.silk"), wav = path56.join(dir, "wave.wav");
-        fs56.writeFileSync(input, bytes);
+        const input = path57.join(dir, "in"), out = path57.join(dir, "out.silk"), wav = path57.join(dir, "wave.wav");
+        fs55.writeFileSync(input, bytes);
         try {
             await addon.convertToNTSilkTct(input, out);
         }
         catch (e) {
             throw invalid10(`voice conversion failed: ${e?.message ?? e}`);
         }
-        const silk = fs56.readFileSync(out);
+        const silk = fs55.readFileSync(out);
         if (!silk.length)
             throw invalid10("voice is empty after SILK conversion");
         const duration = Math.max(1, Math.round(await addon.getDuration(out)));
         let wave;
         try {
             await addon.decodeAudioToFmt(out, wav, "wav");
-            const w = fs56.readFileSync(wav), data = w.indexOf("data", 12);
+            const w = fs55.readFileSync(wav), data = w.indexOf("data", 12);
             if (data > 0)
                 wave = waveform(w.subarray(data + 8, data + 8 + w.readUInt32LE(data + 4)), w.readUInt16LE(22) || 1);
         }
@@ -32332,7 +32545,7 @@ async function prepareVoice(bytes, { addon = audioAddon, tmp = os13.tmpdir() } =
         return { silk, duration, waveform: wave };
     }
     finally {
-        fs56.rmSync(dir, { recursive: true, force: true });
+        fs55.rmSync(dir, { recursive: true, force: true });
     }
 }
 function voiceRequest(scene, target, v, { tempGroupId } = {}) {
@@ -32397,7 +32610,7 @@ function placeholderCover() {
     return cover;
 }
 async function copyFromDescriptor(fd, file) {
-    const out = await fs56.promises.open(file, "wx", 384), buf = Buffer.allocUnsafe(BLOCK);
+    const out = await fs55.promises.open(file, "wx", 384), buf = Buffer.allocUnsafe(BLOCK);
     try {
         for (let off = 0, n2; (n2 = (await read2(fd, buf, 0, BLOCK, off)).bytesRead) > 0; off += n2)
             await out.writeFile(buf.subarray(0, n2));
@@ -32409,30 +32622,30 @@ async function copyFromDescriptor(fd, file) {
 async function prepareVideo(source, { thumb, addon = audioAddon } = {}) {
     let file = source.path, tmpDir = null;
     if (!file) {
-        const size = source.fd != null ? fs56.fstatSync(source.fd).size : 0;
+        const size = source.fd != null ? fs55.fstatSync(source.fd).size : 0;
         if (size > VIDEO_MAX_BYTES)
             throw Object.assign(new Error(`NERONET_MEDIA_TOO_LARGE: video ${size} > ${VIDEO_MAX_BYTES}`), { code: "NERONET_MEDIA_TOO_LARGE" });
-        tmpDir = fs56.mkdtempSync(path56.join(os13.tmpdir(), "neronet-video-"));
-        file = path56.join(tmpDir, "in.mp4");
+        tmpDir = fs55.mkdtempSync(path57.join(os13.tmpdir(), "neronet-video-"));
+        file = path57.join(tmpDir, "in.mp4");
     }
     const cleanup = () => {
         if (tmpDir)
-            fs56.rmSync(tmpDir, { recursive: true, force: true });
+            fs55.rmSync(tmpDir, { recursive: true, force: true });
     };
     try {
         if (tmpDir) {
             if (source.fd != null)
                 await copyFromDescriptor(source.fd, file);
             else
-                await fs56.promises.writeFile(file, source.bytes);
+                await fs55.promises.writeFile(file, source.bytes);
         }
-        const st = fs56.statSync(file), size = st.size;
+        const st = fs55.statSync(file), size = st.size;
         if (!size)
             throw invalid10("video is empty");
         if (size > VIDEO_MAX_BYTES)
             throw Object.assign(new Error(`NERONET_MEDIA_TOO_LARGE: video ${size} > ${VIDEO_MAX_BYTES}`), { code: "NERONET_MEDIA_TOO_LARGE" });
         const md52 = crypto30.createHash("md5"), sha1 = crypto30.createHash("sha1"), prefix = new Sha1Prefix(), sha1Blocks = [];
-        const fd = fs56.openSync(file, "r"), buf = Buffer.allocUnsafe(BLOCK);
+        const fd = fs55.openSync(file, "r"), buf = Buffer.allocUnsafe(BLOCK);
         try {
             for (let off = 0; off < size;) {
                 const want = Math.min(BLOCK, size - off);
@@ -32451,7 +32664,7 @@ async function prepareVideo(source, { thumb, addon = audioAddon } = {}) {
             }
         }
         finally {
-            fs56.closeSync(fd);
+            fs55.closeSync(fd);
         }
         const digest3 = sha1.digest();
         sha1Blocks.push(digest3);
@@ -32501,10 +32714,10 @@ function videoRequest(scene, target, v, { tempGroupId } = {}) {
     });
 }
 async function uploadVideo(transport, highway, scene, target, v, { tempGroupId } = {}) {
-    const st = fs56.statSync(v.file);
+    const st = fs55.statSync(v.file);
     if (st.size !== v.size || st.mtimeMs !== v.mtimeMs)
         throw new AvUploadError("video source changed between hashing and upload");
-    const fh = await fs56.promises.open(v.file, "r");
+    const fh = await fs55.promises.open(v.file, "r");
     try {
         const source = { size: v.size, async read(off, len) {
                 const b = Buffer.allocUnsafe(len);
@@ -32557,16 +32770,115 @@ var init_av = __esm({
         invalid10 = (m) => Object.assign(new Error(`NERONET_MEDIA_SOURCE_INVALID: ${m}`), { code: "NERONET_MEDIA_SOURCE_INVALID" });
         hashes = (b) => ({ md5: crypto30.createHash("md5").update(b).digest(), sha1: crypto30.createHash("sha1").update(b).digest() });
         randomId2 = () => crypto30.randomBytes(8).readBigUInt64BE() & 0x7fffffffffffffffn;
-        read2 = promisify8(fs56.read);
+        read2 = promisify8(fs55.read);
     }
 });
-import fs57 from "node:fs";
+function checkTextLength(segments) {
+    const bytes = textBytes(segments);
+    if (bytes > REQUEST_TEXT_BYTES)
+        throw tooLong(bytes);
+}
+function fitting(text4, room) {
+    let index = 0, bytes = 0;
+    for (const char of text4) {
+        bytes += bytesOf(char);
+        if (bytes > room)
+            break;
+        index += char.length;
+    }
+    return index;
+}
+function cutAt(text4, room, from, hard) {
+    const end = fitting(text4, room), window2 = text4.slice(0, end);
+    const least = Math.max(/^\s*/.exec(window2)[0].length, Math.floor(end * from));
+    const line = window2.lastIndexOf("\n") + 1;
+    let sentence = 0;
+    for (const m of window2.matchAll(SENTENCE_END)) {
+        const after = m.index + m[0].length;
+        if (!CONTINUES.test(text4.slice(after, after + 2)))
+            sentence = after;
+    }
+    const places = [line, sentence].filter((i) => i > least);
+    let cut2 = places.find((i) => i > end / 2) ?? places[0] ?? 0;
+    if (!cut2 && hard)
+        cut2 = (end < text4.length ? graphemes.segment(text4.slice(0, end + 2)).containing(end).index : end) || end;
+    if (cut2)
+        cut2 += /^\s*/.exec(text4.slice(cut2, cut2 + BLANK_TAIL))[0].length;
+    return cut2;
+}
+function cutMessage(segments, mentions, { max, from }) {
+    if (textBytes(segments, mentions) <= max)
+        return [segments];
+    const parts2 = [[]];
+    let used = 0;
+    const next = () => {
+        parts2.push([]);
+        used = 0;
+    };
+    for (const seg of segments.filter((s) => s.type !== "reply")) {
+        if (seg.type !== "text") {
+            const weight = weightOf(seg, mentions);
+            if (used && used + weight > max)
+                next();
+            parts2.at(-1).push(seg);
+            used += weight;
+            continue;
+        }
+        const piece = (text4) => parts2.at(-1).push({ ...seg, data: { ...seg.data, text: text4 } });
+        let rest = String(seg.data?.text ?? ""), left = bytesOf(rest);
+        while (used + left > max) {
+            const room = max - used, cut2 = cutAt(rest, room, from, !used || from > 0 || room > max / 2);
+            if (cut2) {
+                piece(rest.slice(0, cut2));
+                left -= bytesOf(rest.slice(0, cut2));
+            }
+            rest = rest.slice(cut2);
+            if (rest)
+                next();
+            else
+                used = max;
+        }
+        if (rest) {
+            piece(rest);
+            used += left;
+        }
+    }
+    parts2[0].unshift(...segments.filter((s) => s.type === "reply"));
+    return parts2;
+}
+function textParts(runs, mentions) {
+    for (const way of WAYS) {
+        const messages = runs.flatMap((run) => cutMessage(run, mentions, way));
+        if (messages.length - runs.length < TEXT_MAX_PARTS)
+            return messages;
+    }
+    throw tooLong(runs.reduce((n2, run) => n2 + textBytes(run, mentions), 0));
+}
+var TEXT_MAX_PARTS, REQUEST_TEXT_BYTES, WAYS, BLANK_TAIL, graphemes, bytesOf, SENTENCE_END, CONTINUES, weightOf, textBytes, tooLong;
+var init_text_parts = __esm({
+    "upper/core/text-parts.mjs"() {
+        init_elements();
+        init_outbound();
+        TEXT_MAX_PARTS = 10;
+        REQUEST_TEXT_BYTES = TEXT_MAX_PARTS * TEXT_MAX_BYTES;
+        WAYS = [{ max: TEXT_MAX_BYTES, from: 0 }, { max: TEXT_MAX_BYTES + 1e3, from: 0.97 }];
+        BLANK_TAIL = 500;
+        graphemes = new Intl.Segmenter(void 0, { granularity: "grapheme" });
+        bytesOf = (text4) => Buffer.byteLength(text4);
+        SENTENCE_END = /[。！？；…]+[”’」』）】》]*|\s+/gu;
+        CONTINUES = /^[\p{Grapheme_Extend}\p{Mc}\p{Emoji_Modifier}\u200d]/u;
+        weightOf = (seg, mentions) => seg.type === "text" ? bytesOf(String(seg.data?.text ?? "")) : seg.type === "at" ? bytesOf(mentionText(seg, mentions)) : 0;
+        textBytes = (segments, mentions) => segments.reduce((n2, s) => n2 + weightOf(s, mentions), 0);
+        tooLong = (bytes) => Object.assign(new Error(`NERONET_REQUEST_TOO_LARGE: 文字太长（${bytes} 字节，上限约 ${REQUEST_TEXT_BYTES} 字节，即 ${REQUEST_TEXT_BYTES / 3e4} 万个汉字），没有发送；请减少文字，或改发文件、合并转发`), { code: "NERONET_REQUEST_TOO_LARGE" });
+    }
+});
+import fs56 from "node:fs";
 import os14 from "node:os";
-import path57 from "node:path";
+import path58 from "node:path";
 async function downloadedFile(url, { name, size = 0, fetchImpl, tmp = os14.tmpdir() }) {
     if (!/^https?:\/\//i.test(url ?? ""))
         throw failed11("QQ gives no download address for this file");
-    const dir = fs57.mkdtempSync(path57.join(tmp, "neronet-file-"));
+    const dir = fs56.mkdtempSync(path58.join(tmp, "neronet-file-"));
     let fd = null, timer;
     const idle2 = new AbortController();
     const alive2 = () => {
@@ -32576,15 +32888,15 @@ async function downloadedFile(url, { name, size = 0, fetchImpl, tmp = os14.tmpdi
     };
     const clean = () => {
         if (fd !== null)
-            fs57.closeSync(fd);
-        fs57.rmSync(dir, { recursive: true, force: true });
+            fs56.closeSync(fd);
+        fs56.rmSync(dir, { recursive: true, force: true });
     };
     try {
         alive2();
         const response = await fetchImpl(url, { signal: idle2.signal });
         if (!response.ok || !response.body)
             throw failed11(`download HTTP ${response.status}`);
-        fd = fs57.openSync(path57.join(dir, "file"), "wx+", 384);
+        fd = fs56.openSync(path58.join(dir, "file"), "wx+", 384);
         let total = 0;
         for await (const chunk2 of response.body) {
             alive2();
@@ -32592,7 +32904,7 @@ async function downloadedFile(url, { name, size = 0, fetchImpl, tmp = os14.tmpdi
             if (total > FILE_LIMITS.localBytes)
                 throw Object.assign(new Error(`NERONET_MEDIA_TOO_LARGE: file > ${FILE_LIMITS.localBytes}`), { code: "NERONET_MEDIA_TOO_LARGE" });
             for (let at = 0; at < chunk2.length;)
-                at += await new Promise((ok2, no) => fs57.write(fd, chunk2, at, chunk2.length - at, null, (e, n2) => e ? no(e) : ok2(n2)));
+                at += await new Promise((ok2, no) => fs56.write(fd, chunk2, at, chunk2.length - at, null, (e, n2) => e ? no(e) : ok2(n2)));
         }
         if (!total || size > 0 && total !== size)
             throw failed11(`downloaded ${total} bytes, expected ${size || "some"}`);
@@ -32615,19 +32927,19 @@ var init_file_copy = __esm({
     }
 });
 function musicRequest(data = {}) {
-    const type = field(data.type, "type", 32).toLowerCase();
+    const type = field2(data.type, "type", 32).toLowerCase();
     if (!type)
         throw error("NERONET_SEGMENT_INVALID", "music type is required");
     if (!/^[a-z0-9-]+$/.test(type))
         throw error("NERONET_SEGMENT_INVALID", "music type must be letters, digits or -");
     const pick2 = (...names) => names.map((k) => data[k]).find(given2);
-    const id = field(data.id, "id", 64);
+    const id = field2(data.id, "id", 64);
     if (type === "custom" || !id && [data.url, data.jumpUrl, data.audio, data.musicUrl, data.title].some(given2)) {
         const custom = {
             url: link(pick2("url", "jumpUrl"), "url"),
             audio: link(pick2("audio", "musicUrl"), "audio"),
-            title: field(data.title, "title", 512),
-            singer: field(pick2("content", "singer", "desc"), "content", 512),
+            title: field2(data.title, "title", 512),
+            singer: field2(pick2("content", "singer", "desc"), "content", 512),
             image: link(pick2("image", "preview"), "image")
         };
         for (const k of ["url", "audio", "title"])
@@ -32675,7 +32987,7 @@ async function signMusic(data, { url, fetchImpl = fetch, timeoutMs = SIGN_TIMEOU
         throw error("NERONET_MUSIC_SIGN_FAILED", "signing service answer is not a card (no app field)");
     return JSON.stringify(card);
 }
-var SIGN_TIMEOUT_MS, MAX_ANSWER_BYTES, error, given2, field, link;
+var SIGN_TIMEOUT_MS, MAX_ANSWER_BYTES, error, given2, field2, link;
 var init_music = __esm({
     "upper/media/music.mjs"() {
         init_source();
@@ -32683,7 +32995,7 @@ var init_music = __esm({
         MAX_ANSWER_BYTES = 256 * 1024;
         error = (code, detail) => Object.assign(new Error(`${code}: ${detail}`), { code });
         given2 = (v) => v !== void 0 && v !== null && String(v).trim() !== "";
-        field = (v, name, max) => {
+        field2 = (v, name, max) => {
             if (v === void 0 || v === null)
                 return "";
             if (typeof v !== "string" && typeof v !== "number")
@@ -32694,15 +33006,15 @@ var init_music = __esm({
             return s;
         };
         link = (v, name) => {
-            const s = field(v, name, 2048);
+            const s = field2(v, name, 2048);
             if (s && !/^https?:\/\/[^\s]+$/i.test(s))
                 throw error("NERONET_SEGMENT_INVALID", `music ${name} must be an http(s) address`);
             return s;
         };
     }
 });
-import fs58 from "node:fs";
-import path58 from "node:path";
+import fs57 from "node:fs";
+import path59 from "node:path";
 import crypto31 from "node:crypto";
 function partialSend(error2, sent) {
     if (!sent)
@@ -32783,6 +33095,7 @@ var init_send = __esm({
         init_source();
         init_local_files();
         init_shared();
+        init_text_parts();
         init_file_copy();
         init_music();
         init_faces();
@@ -32793,7 +33106,7 @@ var init_send = __esm({
         GROUP_FILE_LOOKS_MS = [3e3, 5e3, 8e3, 12e3];
         GROUP_FILE_LOOK_WAIT_MS = 3e3;
         NOT_IN_GROUP = /-26150\b/;
-        NO_ANSWER = /^NERONET_REPLY_TIMEOUT/;
+        NO_ANSWER = /^NERONET_REPLY_TIMEOUT|NERONET_REQUEST_OUTCOME_UNKNOWN/;
         GROUP_FILE_CONFIRM_MS = 1e4;
         QQ_URL = /^https?:\/\/(?:[\w-]+\.)*(?:qq\.com|qq\.com\.cn|qpic\.cn)(?::\d+)?\//i;
         FRIEND_LIST_WAIT_MS = 3e3;
@@ -32810,6 +33123,24 @@ var init_send = __esm({
             constructor(core2) {
                 this.core = core2;
             }
+            #groups = new Map();
+            async #together(target, count3, work) {
+                const key = `${target.kind}:${target.id}`, before = this.#groups.get(key);
+                const turn = before ? before.then(work) : work();
+                if (count3 < 2)
+                    return turn;
+                const end = turn.then(() => {
+                }, () => {
+                });
+                this.#groups.set(key, end);
+                try {
+                    return await turn;
+                }
+                finally {
+                    if (this.#groups.get(key) === end)
+                        this.#groups.delete(key);
+                }
+            }
             async message(target, segments, options = {}) {
                 const progress = { sent: 0, keep: options.keep !== false };
                 try {
@@ -32821,6 +33152,7 @@ var init_send = __esm({
             }
             async #message(target, segments, progress) {
                 const core2 = this.core;
+                checkTextLength(segments);
                 if (target.kind === "private")
                     target = await this.#privateTarget(target, segments);
                 const files = segments.filter((s) => s.type === "file");
@@ -32978,7 +33310,7 @@ var init_send = __esm({
             async #mediaSource(target, seg) {
                 const core2 = this.core, given3 = pickMediaSource(seg.data ?? {});
                 const find = (name) => {
-                    const m = name && !/[\\/:]/.test(name) && !fs58.existsSync(name) ? core2.index.findMedia?.(name) : null;
+                    const m = name && !/[\\/:]/.test(name) && !fs57.existsSync(name) ? core2.index.findMedia?.(name) : null;
                     return m && (m.type || "image") === seg.type ? m : null;
                 };
                 if (seg.type === "image") {
@@ -33019,13 +33351,13 @@ var init_send = __esm({
                 }
                 const local = /^(base64:\/\/|data:|https?:\/\/)/i.test(source) ? "" : localPath(source);
                 let prepared;
-                if (local && path58.isAbsolute(local)) {
+                if (local && path59.isAbsolute(local)) {
                     const opened = openLocalFile(local);
                     try {
                         prepared = await prepareVideo({ fd: opened.fd }, { thumb });
                     }
                     finally {
-                        fs58.closeSync(opened.fd);
+                        fs57.closeSync(opened.fd);
                     }
                 }
                 else
@@ -33136,7 +33468,7 @@ var init_send = __esm({
                     }
                     else {
                         info = await core2.files.group(peer, plan.src, { name: plan.name });
-                        core2.index.rememberMedia?.({ type: "file", file: info.fileId, fileId: info.fileId, fileName: info.fileName, fileSize: info.fileSize, md5Hex: hexOf2(info.md5), scene: "group", peer, time });
+                        core2.storeMedia({ type: "file", file: info.fileId, fileId: info.fileId, fileName: info.fileName, fileSize: info.fileSize, md5Hex: hexOf2(info.md5), scene: "group", peer, time });
                     }
                     const byId = !!plan.fileId;
                     const echo = await this.postGroupFile(peer, info.fileId, byId ? { waitMs: GROUP_FILE_CONFIRM_MS } : {});
@@ -33145,7 +33477,7 @@ var init_send = __esm({
                     progress.sent++;
                     if (echo?.messageId)
                         return { messageId: echo.messageId, sequence: core2.index.get(echo.messageId)?.sequence ?? 0, time };
-                    const messageId = core2.index.remember({ scene: "group", peer, sequence: 0, random: crypto31.randomInt(1, 2147483647), time, sender: { uin: core2.selfUin }, segments: [fileSegment(info)], self: true });
+                    const messageId = core2.storeMessage({ scene: "group", peer, sequence: 0, random: crypto31.randomInt(1, 2147483647), time, sender: { uin: core2.selfUin }, segments: [fileSegment(info)], self: true });
                     return { messageId, sequence: 0, time };
                 }
                 const r = await this.privateFile(peer, plan, { progress });
@@ -33171,22 +33503,26 @@ var init_send = __esm({
                             await src.close().catch(() => {
                             });
                     }
-                    core2.index.rememberMedia?.({ type: "file", file: r.fileId, fileId: r.fileId, fileHash: r.fileHash, fileName: r.fileName, fileSize: r.fileSize, md5Hex: hexOf2(r.md5), scene: "private", peer: uin, time: Math.floor(Date.now() / 1e3), self: true });
+                    core2.storeMedia({ type: "file", file: r.fileId, fileId: r.fileId, fileHash: r.fileHash, fileName: r.fileName, fileSize: r.fileSize, md5Hex: hexOf2(r.md5), scene: "private", peer: uin, time: Math.floor(Date.now() / 1e3), self: true });
                 }
                 if (!upload)
                     return { fileId: r.fileId };
                 const receipt = await core2.files.sendPrivateFile(peerUid, r);
                 progress.sent++;
-                const messageId = core2.index.remember({ scene: "private", peer: uin, sequence: receipt.sequence, clientSequence: receipt.clientSequence, random: receipt.random, time: receipt.time, sender: { uin: core2.selfUin }, segments: [fileSegment(r)], self: true });
+                const messageId = core2.storeMessage({ scene: "private", peer: uin, sequence: receipt.sequence, clientSequence: receipt.clientSequence, random: receipt.random, time: receipt.time, sender: { uin: core2.selfUin }, segments: [fileSegment(r)], self: true });
                 return { fileId: r.fileId, messageId, sequence: receipt.sequence, time: receipt.time };
             }
             async #sendRuns(target, segments, progress) {
                 const resolved2 = await this.#resolve(target, segments);
                 if (!resolved2.segments.length)
                     throw Object.assign(new Error("NERONET_SEGMENT_INVALID: nothing is left to send"), { code: "NERONET_SEGMENT_INVALID" });
-                let last = null;
-                for (const run of videoRuns(resolved2.segments, ALONE_IN_MESSAGE))
-                    last = await this.#sendResolved(target, { ...resolved2, segments: run }, progress);
+                const messages = textParts(videoRuns(resolved2.segments, ALONE_IN_MESSAGE), resolved2.mentions);
+                const last = await this.#together(target, messages.length, async () => {
+                    let sent = null;
+                    for (const part of messages)
+                        sent = await this.#sendResolved(target, { ...resolved2, segments: part }, progress);
+                    return sent;
+                });
                 return { ...last, degraded: resolved2.degraded };
             }
             async #sendResolved(target, resolved2, progress) {
@@ -33197,24 +33533,19 @@ var init_send = __esm({
                 if (receipt.serverTime)
                     core2.noteServerTime(receipt.serverTime);
                 if (!progress.keep) {
-                    try {
-                        core2.index.remember({
-                            scene: target.kind,
-                            peer: String(target.id),
-                            sequence: receipt.sequence,
-                            clientSequence: receipt.clientSequence,
-                            random: receipt.random,
-                            time: receipt.time,
-                            sender: { uin: core2.selfUin },
-                            segments: [],
-                            self: true,
-                            delivery: "hidden",
-                            ...target.tempGroupId ? { tempGroupId: String(target.tempGroupId) } : {}
-                        });
-                    }
-                    catch (e) {
-                        core2.log.limited("storeHidden", { upperMessageStoreFailed: true, error: String(e?.message ?? e).slice(0, 120) });
-                    }
+                    core2.storeMessage({
+                        scene: target.kind,
+                        peer: String(target.id),
+                        sequence: receipt.sequence,
+                        clientSequence: receipt.clientSequence,
+                        random: receipt.random,
+                        time: receipt.time,
+                        sender: { uin: core2.selfUin },
+                        segments: [],
+                        self: true,
+                        delivery: "hidden",
+                        ...target.tempGroupId ? { tempGroupId: String(target.tempGroupId) } : {}
+                    });
                     return { messageId: 0, sequence: receipt.sequence, time: receipt.time };
                 }
                 await this.#retainImages(segments.map((s) => resolved2.uploaded.get(s)).filter(Boolean));
@@ -33223,13 +33554,13 @@ var init_send = __esm({
                     if (!u)
                         return storedSegment(seg);
                     if (seg.type === "record" || seg.type === "video") {
-                        core2.index.rememberMedia?.({ ...u.stored, scene: target.kind, peer: String(target.id), time: receipt.time });
+                        core2.storeMedia({ ...u.stored, scene: target.kind, peer: String(target.id), time: receipt.time });
                         return { type: seg.type, data: { file: u.stored.file, url: "" } };
                     }
-                    core2.index.rememberMedia?.({ ...u.stored, scene: target.kind, time: receipt.time });
+                    core2.storeMedia({ ...u.stored, scene: target.kind, time: receipt.time });
                     return { type: "image", data: { file: u.stored.file, url: core2.rkeys.signCached(u.stored.url, target.kind === "group") ?? u.stored.url, sub_type: u.stored.subType, summary: u.stored.summary } };
                 });
-                const messageId = core2.index.remember({
+                const messageId = core2.storeMessage({
                     scene: target.kind,
                     peer: String(target.id),
                     sequence: receipt.sequence,
@@ -33365,7 +33696,7 @@ var init_send = __esm({
                     if (!elems.length)
                         throw invalidForward(`forward node of ${node.userUin} has no content`);
                     for (const m of media2)
-                        core2.index.rememberMedia?.({ ...m, time: Math.floor(Date.now() / 1e3) });
+                        core2.storeMedia({ ...m, time: Math.floor(Date.now() / 1e3) });
                     for (const u of resolved2.uploaded.values())
                         if (u?.bytes && u.stored?.type === "image" && core2.images && u.bytes.length <= core2.images.limits.maxBytes)
                             uploadedImages.push({ stored: { type: "image", md5Hex: u.stored.md5Hex }, bytes: u.bytes });
@@ -33396,10 +33727,10 @@ var init_send = __esm({
                     news: meta.news?.length ? meta.news : topNews(views),
                     tSum: nodes.length
                 });
-                const receipt = await core2.sender.send(target, [seg], { mentions: new Map(), reply: null, cards: new Map([[seg, card]]) });
+                const receipt = await this.#together(target, 1, () => core2.sender.send(target, [seg], { mentions: new Map(), reply: null, cards: new Map([[seg, card]]) }));
                 if (receipt.serverTime)
                     core2.noteServerTime(receipt.serverTime);
-                const messageId = core2.index.remember({ scene: target.kind, peer: String(target.id), sequence: receipt.sequence, clientSequence: receipt.clientSequence, random: receipt.random, time: receipt.time, sender: { uin: core2.selfUin }, segments: [seg], self: true });
+                const messageId = core2.storeMessage({ scene: target.kind, peer: String(target.id), sequence: receipt.sequence, clientSequence: receipt.clientSequence, random: receipt.random, time: receipt.time, sender: { uin: core2.selfUin }, segments: [seg], self: true });
                 return { resId, messageId, degraded };
             }
         };
@@ -33413,8 +33744,8 @@ var init_send = __esm({
         PREVIEW = { face: "[表情]", image: "[图片]", record: "[语音]", video: "[视频]", file: "[文件]", json: "[JSON消息]", xml: "[XML消息]", forward: "[聊天记录]", poke: "[窗口抖动]", flash_file: "[闪传文件]" };
     }
 });
-import fs59 from "node:fs";
-import path59 from "node:path";
+import fs58 from "node:fs";
+import path60 from "node:path";
 import crypto32 from "node:crypto";
 import { EventEmitter as EventEmitter2 } from "node:events";
 function ofFriend(userId, events, log) {
@@ -33554,7 +33885,7 @@ var init_core = __esm({
                 this.backfillAnchors = new Map();
                 this.downloads = downloads;
                 this.sender = new MessageSender(transport);
-                this.directory = directory ?? new Directory(transport, { learnUid: (uin, uid2) => this.index.learnUid(uin, uid2) });
+                this.directory = directory ?? new Directory(transport, { learnUids: (list) => this.learnUids(list) });
                 const pacer = new RequestPacer();
                 this.history = new GroupHistory(transport, { selfUin: () => this.selfUin, pacer });
                 this.friendHistory = new FriendHistory(transport, { selfUin: () => this.selfUin, pacer });
@@ -33844,7 +34175,7 @@ var init_core = __esm({
                 const uid2 = this.index.uidOf(uin) || (await this.directory.profile(uin).catch(() => ({}))).uid || await this.#selfUidFromRoster(uin);
                 if (uid2) {
                     this.selfUidCache = uid2;
-                    this.index.learnUid(uin, uid2);
+                    this.learnUids([{ uin, uid: uid2 }]);
                 }
                 return uid2;
             }
@@ -33876,7 +34207,7 @@ var init_core = __esm({
                     }
                     for (const m of node.media ?? []) {
                         const seg = node.segments.find((s) => s.data?.file === m.file && (s.type === m.type || s.type === "image" && !m.type));
-                        const kept = this.index.rememberMedia?.({ ...m, url: seg?.data.url ?? m.url, scene: node.scene, peer: `forward:${resId}`, time: node.time });
+                        const kept = this.storeMedia({ ...m, url: seg?.data.url ?? m.url, scene: node.scene, peer: `forward:${resId}`, time: node.time });
                         if (kept && kept !== m.file && seg)
                             seg.data.file = kept;
                     }
@@ -33991,7 +34322,7 @@ var init_core = __esm({
                     await src.close().catch(() => {
                     });
                 }
-                this.index.rememberMedia?.({ type: "file", file: r.fileId, fileId: r.fileId, fileName: r.fileName, fileSize: r.fileSize, md5Hex: hexOf2(r.md5), scene: "group", peer: String(groupId), time: Math.floor(Date.now() / 1e3) });
+                this.storeMedia({ type: "file", file: r.fileId, fileId: r.fileId, fileName: r.fileName, fileSize: r.fileSize, md5Hex: hexOf2(r.md5), scene: "group", peer: String(groupId), time: Math.floor(Date.now() / 1e3) });
                 if (upload)
                     await this.sending.postGroupFile(String(groupId), r.fileId);
                 return r.fileId;
@@ -34060,15 +34391,15 @@ var init_core = __esm({
                 if (this.downloads) {
                     let names = [];
                     try {
-                        names = fs59.readdirSync(this.downloads);
+                        names = fs58.readdirSync(this.downloads);
                     }
                     catch {
                     }
                     for (const name of names.slice(0, 1e4)) {
-                        const p2 = path59.join(this.downloads, name);
+                        const p2 = path60.join(this.downloads, name);
                         try {
-                            if (fs59.statSync(p2).isFile()) {
-                                fs59.rmSync(p2, { force: true });
+                            if (fs58.statSync(p2).isFile()) {
+                                fs58.rmSync(p2, { force: true });
                                 downloads++;
                             }
                         }
@@ -34096,6 +34427,32 @@ var init_core = __esm({
             }
             getMessage(messageId) {
                 return this.index.get(messageId);
+            }
+            withStore(work, otherwise = () => {
+            }) {
+                try {
+                    try {
+                        return work();
+                    }
+                    catch (error2) {
+                        if (!this.index.repair?.(error2))
+                            throw error2;
+                        return work();
+                    }
+                }
+                catch (error2) {
+                    this.log.limited("storeWrite", { upperMessageStoreFailed: true, error: String(error2?.message ?? error2).slice(0, 120) });
+                    return otherwise();
+                }
+            }
+            storeMessage(record4) {
+                return this.withStore(() => this.index.remember(record4), () => (this.memoryIndex ??= new MessageIndex({ capacity: 5e3 })).remember(record4));
+            }
+            storeMedia(media2) {
+                return this.withStore(() => this.index.rememberMedia?.(media2), () => String(media2.file ?? ""));
+            }
+            learnUids(list) {
+                this.withStore(() => this.index.learnUids(list));
             }
             async recall(messageId) {
                 const record4 = this.index.get(messageId);
@@ -34132,7 +34489,7 @@ var init_core = __esm({
                                 if (ev.reply)
                                     this.receiver.linkReply(ev);
                                 this.receiver.signImages(ev);
-                                const id = this.index.remember({ scene: "group", peer: groupId, sequence: ev.sequence, random: ev.random, time: ev.time, sender: ev.sender, segments: ev.segments, self: ev.self });
+                                const id = this.storeMessage({ scene: "group", peer: groupId, sequence: ev.sequence, random: ev.random, time: ev.time, sender: ev.sender, segments: ev.segments, self: ev.self });
                                 return { ...ev, messageId: id };
                             });
                             for (const ev of out)
@@ -34206,7 +34563,7 @@ var init_core = __esm({
                     if (ev.reply)
                         this.receiver.linkReply(ev);
                     this.receiver.signImages(ev);
-                    const id = this.index.remember({ scene: "private", peer: ev.peer, sequence: ev.sequence, clientSequence: ev.clientSequence ?? 0, random: ev.random, time: ev.time, sender: ev.sender, segments: ev.segments, self: ev.self });
+                    const id = this.storeMessage({ scene: "private", peer: ev.peer, sequence: ev.sequence, clientSequence: ev.clientSequence ?? 0, random: ev.random, time: ev.time, sender: ev.sender, segments: ev.segments, self: ev.self });
                     return { ...ev, messageId: id };
                 });
                 for (const ev of out)
@@ -34237,15 +34594,17 @@ var init_core = __esm({
                         void this.discardGroupFile(groupId, fileId);
                 if (!cameOnline || !this.backfillSettings || this.closed)
                     return;
-                const recent = [...this.index.recentPeers("group", BACKFILL_GROUPS).map((peer) => ["group", peer]), ...this.index.recentPeers("private", BACKFILL_FRIENDS).map((peer) => ["private", peer])];
-                for (const [scene, peer] of recent) {
-                    const key = `${scene}:${peer}`;
-                    if (this.backfillAnchors.has(key))
-                        continue;
-                    const after = this.index.deliveredUpTo(scene, peer, Math.floor(Date.now() / 1e3) - this.backfillSettings.minutes * 60);
-                    if (after > 0)
-                        this.backfillAnchors.set(key, { scene, peer, after });
-                }
+                this.withStore(() => {
+                    const recent = [...this.index.recentPeers("group", BACKFILL_GROUPS).map((peer) => ["group", peer]), ...this.index.recentPeers("private", BACKFILL_FRIENDS).map((peer) => ["private", peer])];
+                    for (const [scene, peer] of recent) {
+                        const key = `${scene}:${peer}`;
+                        if (this.backfillAnchors.has(key))
+                            continue;
+                        const after = this.index.deliveredUpTo(scene, peer, Math.floor(Date.now() / 1e3) - this.backfillSettings.minutes * 60);
+                        if (after > 0)
+                            this.backfillAnchors.set(key, { scene, peer, after });
+                    }
+                });
                 while (this.backfillAnchors.size > BACKFILL_MAX_WAITING)
                     this.backfillAnchors.delete(this.backfillAnchors.keys().next().value);
                 this.#scheduleBackfill();
@@ -34790,18 +35149,18 @@ var init_core = __esm({
                 if (!bytes.length)
                     throw bad8("the content is empty");
                 const fileName2 = plainFileName(name) || crypto32.createHash("sha256").update(bytes).digest("hex").slice(0, 32);
-                fs59.mkdirSync(this.downloads, { recursive: true });
+                fs58.mkdirSync(this.downloads, { recursive: true });
                 const cutoff = Date.now() - 24 * 36e5;
-                const target = path59.join(this.downloads, fileName2), tmp = `${target}.${process.pid}.tmp`;
+                const target = path60.join(this.downloads, fileName2), tmp = `${target}.${process.pid}.tmp`;
                 const kept = [];
-                for (const entry of fs59.readdirSync(this.downloads).slice(0, 1e4)) {
-                    const p2 = path59.join(this.downloads, entry);
+                for (const entry of fs58.readdirSync(this.downloads).slice(0, 1e4)) {
+                    const p2 = path60.join(this.downloads, entry);
                     try {
-                        const st = fs59.statSync(p2);
+                        const st = fs58.statSync(p2);
                         if (!st.isFile())
                             continue;
                         if (st.mtimeMs < cutoff)
-                            fs59.rmSync(p2, { force: true });
+                            fs58.rmSync(p2, { force: true });
                         else if (p2 !== target)
                             kept.push({ p: p2, size: st.size, at: st.mtimeMs });
                     }
@@ -34814,13 +35173,13 @@ var init_core = __esm({
                     const f = kept.shift();
                     used -= f.size;
                     try {
-                        fs59.rmSync(f.p, { force: true });
+                        fs58.rmSync(f.p, { force: true });
                     }
                     catch {
                     }
                 }
-                fs59.writeFileSync(tmp, bytes);
-                fs59.renameSync(tmp, target);
+                fs58.writeFileSync(tmp, bytes);
+                fs58.renameSync(tmp, target);
                 return target;
             }
             async voiceText(messageId) {
@@ -34898,7 +35257,7 @@ var init_core = __esm({
             }
             renameGroupFile(groupId, fileId, parent, name) {
                 this.#requireOnline();
-                return renameFile(this.transport, String(groupId), fileId, parent, name);
+                return renameFile2(this.transport, String(groupId), fileId, parent, name);
             }
             moveGroupFile(groupId, fileId, from, to) {
                 this.#requireOnline();
@@ -34913,7 +35272,7 @@ var init_core = __esm({
                 return (await this.groupPages.essenceList(gid2)).map((e) => {
                     let id = this.index.findId("group", gid2, e.sequence);
                     if (id === null)
-                        id = this.index.remember({
+                        id = this.storeMessage({
                             scene: "group",
                             peer: gid2,
                             sequence: e.sequence,
@@ -35135,9 +35494,9 @@ var init_presets = __esm({
         PRESET_LABELS = Object.freeze({ bark: "Bark（iPhone）", serverchan: "Server酱（微信）" });
     }
 });
-import fs60 from "node:fs";
+import fs59 from "node:fs";
 import os15 from "node:os";
-import path60 from "node:path";
+import path61 from "node:path";
 import crypto33 from "node:crypto";
 function parseCommand(segments) {
     if (!Array.isArray(segments) || segments.length !== 1 || segments[0]?.type !== "text")
@@ -35154,11 +35513,11 @@ function parseCommand(segments) {
     return { word: m[1].replace(END, ""), args: (m[2] ?? "").trim().split(/\s+/).filter(Boolean) };
 }
 function hostRequests(dir) {
-    const file = (name) => path60.join(dir, name);
+    const file = (name) => path61.join(dir, name);
     return {
         available: () => {
             try {
-                return !!dir && fs60.statSync(dir).isDirectory();
+                return !!dir && fs59.statSync(dir).isDirectory();
             }
             catch {
                 return false;
@@ -35166,12 +35525,12 @@ function hostRequests(dir) {
         },
         write: (name, value) => {
             const tmp = file(`${name}.tmp`);
-            fs60.writeFileSync(tmp, JSON.stringify(value) + "\n", { mode: 384 });
-            fs60.renameSync(tmp, file(name));
+            fs59.writeFileSync(tmp, JSON.stringify(value) + "\n", { mode: 384 });
+            fs59.renameSync(tmp, file(name));
         },
         read: (name) => {
             try {
-                return JSON.parse(fs60.readFileSync(file(name), "utf8"));
+                return JSON.parse(fs59.readFileSync(file(name), "utf8"));
             }
             catch {
                 return null;
@@ -35179,7 +35538,7 @@ function hostRequests(dir) {
         },
         remove: (name) => {
             try {
-                fs60.rmSync(file(name), { force: true });
+                fs59.rmSync(file(name), { force: true });
             }
             catch {
             }
@@ -36535,7 +36894,7 @@ var require_sender = __commonJS({
             }
             static frame(data, options) {
                 let mask;
-                let merge = false;
+                let merge2 = false;
                 let offset = 2;
                 let skipMasking = false;
                 if (options.mask) {
@@ -36571,7 +36930,7 @@ var require_sender = __commonJS({
                 }
                 else {
                     dataLength = data.length;
-                    merge = options.mask && options.readOnly && !skipMasking;
+                    merge2 = options.mask && options.readOnly && !skipMasking;
                 }
                 let payloadLength = dataLength;
                 if (dataLength >= 65536) {
@@ -36582,7 +36941,7 @@ var require_sender = __commonJS({
                     offset += 2;
                     payloadLength = 126;
                 }
-                const target = Buffer.allocUnsafe(merge ? dataLength + offset : offset);
+                const target = Buffer.allocUnsafe(merge2 ? dataLength + offset : offset);
                 target[0] = options.fin ? options.opcode | 128 : options.opcode;
                 if (options.rsv1)
                     target[0] |= 64;
@@ -36603,7 +36962,7 @@ var require_sender = __commonJS({
                 target[offset - 1] = mask[3];
                 if (skipMasking)
                     return [target, data];
-                if (merge) {
+                if (merge2) {
                     applyMask(data, mask, target, offset, dataLength);
                     return [target];
                 }
@@ -37046,7 +37405,7 @@ var require_extension = __commonJS({
             else
                 dest[name].push(elem);
         }
-        function parse(header2) {
+        function parse2(header2) {
             const offers = Object.create(null);
             let params = Object.create(null);
             let mustUnescape = false;
@@ -37221,7 +37580,7 @@ var require_extension = __commonJS({
                 }).join(", ");
             }).join(", ");
         }
-        module2.exports = { format: format2, parse };
+        module2.exports = { format: format2, parse: parse2 };
     }
 });
 var require_websocket = __commonJS({
@@ -37241,7 +37600,7 @@ var require_websocket = __commonJS({
         var { isBlob } = require_validation();
         var { BINARY_TYPES, EMPTY_BUFFER, GUID, kForOnEventAttribute, kListener, kStatusCode, kWebSocket, NOOP } = require_constants();
         var { EventTarget: { addEventListener, removeEventListener } } = require_event_target();
-        var { format: format2, parse } = require_extension();
+        var { format: format2, parse: parse2 } = require_extension();
         var { toBuffer } = require_buffer_util();
         var closeTimeout = 30 * 1e3;
         var kAborted = Symbol("kAborted");
@@ -37801,7 +38160,7 @@ var require_websocket = __commonJS({
                     }
                     let extensions;
                     try {
-                        extensions = parse(secWebSocketExtensions);
+                        extensions = parse2(secWebSocketExtensions);
                     }
                     catch (err2) {
                         const message2 = "Invalid Sec-WebSocket-Extensions header";
@@ -38104,7 +38463,7 @@ var require_subprotocol = __commonJS({
     "vendor/ws/lib/subprotocol.js"(exports2, module2) {
         "use strict";
         var { tokenChars } = require_validation();
-        function parse(header2) {
+        function parse2(header2) {
             const protocols = new Set();
             let start2 = -1;
             let end = -1;
@@ -38146,7 +38505,7 @@ var require_subprotocol = __commonJS({
             protocols.add(protocol);
             return protocols;
         }
-        module2.exports = { parse };
+        module2.exports = { parse: parse2 };
     }
 });
 var require_websocket_server = __commonJS({
@@ -38786,7 +39145,7 @@ function tooLargeResponse(bytes, echo) {
         status: "failed",
         retcode: 1400,
         data: null,
-        wording: `NERONET_REQUEST_TOO_LARGE: ${bytes} bytes, at most ${MAX_REQUEST_BYTES}; send large media as a URL or a path`,
+        wording: `NERONET_REQUEST_TOO_LARGE: 请求太大（${bytes} 字节，上限 ${MAX_REQUEST_BYTES} 字节），较大的媒体请改用网址、本地路径或 upload_file_stream`,
         ...echo !== void 0 ? { echo } : {}
     };
 }
@@ -38823,12 +39182,12 @@ var init_request_limit = __esm({
         isPayloadTooLarge = (e) => e?.code === "WS_ERR_UNSUPPORTED_MESSAGE_LENGTH";
     }
 });
-import fs61 from "node:fs";
-import path61 from "node:path";
+import fs60 from "node:fs";
+import path62 from "node:path";
 import crypto35 from "node:crypto";
 import { pipeline as pipeline3 } from "node:stream/promises";
 function retentionOf(p2, L) {
-    return p2.file_retention === void 0 ? L.retentionMs : Math.min(L.maxRetentionMs, Math.max(L.minRetentionMs, integer(p2.file_retention, "file_retention")));
+    return optional(p2.file_retention, (v) => Math.min(L.maxRetentionMs, Math.max(L.minRetentionMs, integer(v, "file_retention"))), L.retentionMs);
 }
 function sendOnSocket(ws, obj2) {
     return new Promise((resolve2, reject) => {
@@ -38847,7 +39206,7 @@ async function dispatchOverWs(dispatch, req, send2) {
     const res = await dispatch(req?.action, req?.params, req?.echo, { stream });
     return streamed ? { ...res, stream: STREAM_MARK } : res;
 }
-var MiB4, STREAM_LIMITS, STREAM_MARK, ID, invalid11, failed12, plainName, BASE64, integer, StreamFiles;
+var MiB4, STREAM_LIMITS, STREAM_MARK, ID, invalid11, failed12, plainName, BASE64, integer, optional, StreamFiles;
 var init_stream_files = __esm({
     "upper/onebot/stream-files.mjs"() {
         init_file_name();
@@ -38879,10 +39238,11 @@ var init_stream_files = __esm({
                 throw invalid11(what);
             return n2;
         };
+        optional = (v, read3, fallback = null) => orDefault(v, null) === null ? fallback : read3(v);
         StreamFiles = class {
             constructor({ dir, roots: roots2 = [], now: now2 = Date.now, limits = {} }) {
-                this.dir = path61.resolve(dir);
-                this.roots = [this.dir, ...roots2.filter(Boolean).map((r) => path61.resolve(r))];
+                this.dir = path62.resolve(dir);
+                this.roots = [this.dir, ...roots2.filter(Boolean).map((r) => path62.resolve(r))];
                 this.now = now2;
                 this.L = { ...STREAM_LIMITS, ...limits };
                 this.uploads = new Map();
@@ -38898,14 +39258,14 @@ var init_stream_files = __esm({
                 this.finished.clear();
                 let names = [];
                 try {
-                    names = fs61.readdirSync(this.dir);
+                    names = fs60.readdirSync(this.dir);
                 }
                 catch {
                 }
                 let failedCount = 0;
                 for (const name of names) {
                     try {
-                        fs61.rmSync(path61.join(this.dir, name), { recursive: true, force: true });
+                        fs60.rmSync(path62.join(this.dir, name), { recursive: true, force: true });
                         removed++;
                     }
                     catch {
@@ -38926,7 +39286,7 @@ var init_stream_files = __esm({
                 for (const [id, u] of this.uploads)
                     if (this.now() - u.lastAt > this.L.idleMs) {
                         this.uploads.delete(id);
-                        fs61.rmSync(u.part, { recursive: true, force: true });
+                        fs60.rmSync(u.part, { recursive: true, force: true });
                     }
             }
             async upload(p2) {
@@ -38940,7 +39300,7 @@ var init_stream_files = __esm({
                         throw failed12(`upload ${id} is being completed`);
                     if (u2) {
                         this.uploads.delete(id);
-                        fs61.rmSync(u2.part, { recursive: true, force: true });
+                        fs60.rmSync(u2.part, { recursive: true, force: true });
                     }
                     return { type: "reset", stream_id: id };
                 }
@@ -38954,11 +39314,11 @@ var init_stream_files = __esm({
                     if (this.uploads.size >= this.L.streams)
                         throw failed12(`at most ${this.L.streams} uploads at the same time`);
                     const total = integer(p2.total_chunks, "total_chunks is required for a new stream", { min: 1, max: this.L.chunks });
-                    const size = p2.file_size === void 0 ? null : integer(p2.file_size, "file_size", { max: this.L.fileBytes });
-                    const sha2 = p2.expected_sha256 === void 0 ? null : String(p2.expected_sha256).toLowerCase();
+                    const size = optional(p2.file_size, (v) => integer(v, "file_size", { max: this.L.fileBytes }));
+                    const sha2 = optional(p2.expected_sha256, (v) => String(v).toLowerCase());
                     if (sha2 !== null && !/^[0-9a-f]{64}$/.test(sha2))
                         throw invalid11("expected_sha256");
-                    fresh2 = { id, total, size, sha: sha2, name: plainName(p2.filename, id), chunks: new Map(), bytes: 0, lastAt: this.now(), part: path61.join(this.dir, "upload", id) };
+                    fresh2 = { id, total, size, sha: sha2, name: plainName(p2.filename, id), chunks: new Map(), bytes: 0, lastAt: this.now(), part: path62.join(this.dir, "upload", id) };
                 }
                 const target = u ?? fresh2;
                 let chunk2 = null;
@@ -38979,7 +39339,7 @@ var init_stream_files = __esm({
                 if (truthy2(p2.is_complete))
                     retentionOf(p2, this.L);
                 if (fresh2) {
-                    fs61.mkdirSync(fresh2.part, { recursive: true });
+                    fs60.mkdirSync(fresh2.part, { recursive: true });
                     this.uploads.set(id, u = fresh2);
                 }
                 u.lastAt = this.now();
@@ -38991,7 +39351,7 @@ var init_stream_files = __esm({
                     const { index, bytes } = chunk2;
                     u.bytes += bytes.length - (u.chunks.get(index) ?? 0);
                     u.chunks.set(index, bytes.length);
-                    fs61.writeFileSync(path61.join(u.part, String(index)), bytes);
+                    fs60.writeFileSync(path62.join(u.part, String(index)), bytes);
                     status = "chunk_received";
                 }
                 if (!truthy2(p2.is_complete))
@@ -39002,8 +39362,8 @@ var init_stream_files = __esm({
                 if (u.chunks.size !== u.total)
                     throw invalid11(`${u.total - u.chunks.size} of ${u.total} chunks are missing`);
                 const retention = retentionOf(p2, this.L);
-                const folder = path61.join(this.dir, "files", u.id);
-                const file = path61.join(folder, u.name), hash3 = crypto35.createHash("sha256");
+                const folder = path62.join(this.dir, "files", u.id);
+                const file = path62.join(folder, u.name), hash3 = crypto35.createHash("sha256");
                 this.retention ??= new Map();
                 const earlier = this.retention.get(u.id);
                 if (earlier) {
@@ -39015,11 +39375,11 @@ var init_stream_files = __esm({
                 u.completing = true;
                 let out = null;
                 try {
-                    fs61.rmSync(folder, { recursive: true, force: true });
-                    fs61.mkdirSync(folder, { recursive: true });
-                    out = await fs61.promises.open(file, "w");
+                    fs60.rmSync(folder, { recursive: true, force: true });
+                    fs60.mkdirSync(folder, { recursive: true });
+                    out = await fs60.promises.open(file, "w");
                     for (let i = 0; i < u.total; i++) {
-                        const chunk2 = await fs61.promises.readFile(path61.join(u.part, String(i)));
+                        const chunk2 = await fs60.promises.readFile(path62.join(u.part, String(i)));
                         hash3.update(chunk2);
                         await out.write(chunk2);
                     }
@@ -39029,17 +39389,17 @@ var init_stream_files = __esm({
                 catch (e) {
                     await out?.close().catch(() => {
                     });
-                    fs61.rmSync(folder, { recursive: true, force: true });
+                    fs60.rmSync(folder, { recursive: true, force: true });
                     throw failed12(`writing the file: ${e.code ?? e.message}`);
                 }
                 finally {
                     u.completing = false;
                 }
                 this.uploads.delete(u.id);
-                fs61.rmSync(u.part, { recursive: true, force: true });
+                fs60.rmSync(u.part, { recursive: true, force: true });
                 const sha256 = hash3.digest("hex");
                 const reject = (what) => {
-                    fs61.rmSync(folder, { recursive: true, force: true });
+                    fs60.rmSync(folder, { recursive: true, force: true });
                     throw invalid11(what);
                 };
                 if (u.size !== null && u.bytes !== u.size)
@@ -39052,7 +39412,7 @@ var init_stream_files = __esm({
                         this.retention.delete(u.id);
                         this.finished.delete(u.id);
                     }
-                    fs61.rmSync(folder, { recursive: true, force: true });
+                    fs60.rmSync(folder, { recursive: true, force: true });
                 }, retention);
                 t.unref?.();
                 this.timers.add(t);
@@ -39062,11 +39422,11 @@ var init_stream_files = __esm({
             }
             localFile(name) {
                 const raw = localPath(name);
-                if (/^[\\/]{2}/.test(raw) || /^[\\/]{2}/.test(path61.normalize(raw)))
+                if (/^[\\/]{2}/.test(raw) || /^[\\/]{2}/.test(path62.normalize(raw)))
                     return null;
                 let real;
                 try {
-                    real = fs61.realpathSync(path61.resolve(raw));
+                    real = fs60.realpathSync(path62.resolve(raw));
                 }
                 catch {
                     return null;
@@ -39074,18 +39434,18 @@ var init_stream_files = __esm({
                 const key = (p2) => process.platform === "win32" ? p2.toLowerCase() : p2;
                 const inside = this.roots.some((root) => {
                     try {
-                        const r = fs61.realpathSync(root);
-                        return key(real).startsWith(key(r + path61.sep));
+                        const r = fs60.realpathSync(root);
+                        return key(real).startsWith(key(r + path62.sep));
                     }
                     catch {
                         return false;
                     }
                 });
-                return inside && fs61.statSync(real).isFile() ? real : null;
+                return inside && fs60.statSync(real).isFile() ? real : null;
             }
             async download(send2, { file, bytes, name, chunkSize }) {
-                const size = bytes ? bytes.length : fs61.statSync(file).size;
-                const chunk2 = chunkSize === void 0 ? this.L.downloadChunk : integer(chunkSize, "chunk_size", { min: 1024, max: this.L.maxDownloadChunk });
+                const size = bytes ? bytes.length : fs60.statSync(file).size;
+                const chunk2 = optional(chunkSize, (v) => integer(v, "chunk_size", { min: 1024, max: this.L.maxDownloadChunk }), this.L.downloadChunk);
                 await send2({ type: "stream", data_type: "file_info", file_name: name, file_size: size, chunk_size: chunk2 });
                 let index = 0, sent = 0;
                 const emit = async (part) => {
@@ -39096,7 +39456,7 @@ var init_stream_files = __esm({
                     for (let at = 0; at < bytes.length; at += chunk2)
                         await emit(bytes.subarray(at, at + chunk2));
                 else
-                    await pipeline3(fs61.createReadStream(file, { highWaterMark: chunk2 }), async (source) => {
+                    await pipeline3(fs60.createReadStream(file, { highWaterMark: chunk2 }), async (source) => {
                         for await (const part of source)
                             await emit(part);
                     });
@@ -39305,15 +39665,15 @@ function messageParams(called, params, autoEscape = params.auto_escape) {
     }
     return out;
 }
-var isObj6, isSegment, listOf, READ, FORWARD2, MESSAGE;
+var isObj7, isSegment, listOf, READ, FORWARD2, MESSAGE;
 var init_text_params = __esm({
     "upper/onebot/text-params.mjs"() {
         init_action_docs();
         init_params();
-        isObj6 = (v) => !!v && typeof v === "object" && !Array.isArray(v);
-        isSegment = (v) => isObj6(v) && typeof v.type === "string" && /^[a-z][a-z0-9_]*$/.test(v.type) && isObj6(v.data) && Object.keys(v).every((k) => k === "type" || k === "data");
+        isObj7 = (v) => !!v && typeof v === "object" && !Array.isArray(v);
+        isSegment = (v) => isObj7(v) && typeof v.type === "string" && /^[a-z][a-z0-9_]*$/.test(v.type) && isObj7(v.data) && Object.keys(v).every((k) => k === "type" || k === "data");
         listOf = (test) => (v) => Array.isArray(v) && v.length > 0 && v.every(test);
-        READ = { message: (v) => isSegment(v) || listOf(isSegment)(v), messages: listOf(isObj6) };
+        READ = { message: (v) => isSegment(v) || listOf(isSegment)(v), messages: listOf(isObj7) };
         FORWARD2 = new Set(ACTION_DOCS.filter((d) => d.params.some((x) => x.name === "messages")).map((d) => d.name));
         MESSAGE = new Set([...FORWARD2, ...ACTION_DOCS.filter((d) => d.params.some((x) => x.type === "message")).map((d) => d.name)]);
     }
@@ -39923,14 +40283,14 @@ var init_servers = __esm({
         };
     }
 });
-import fs62 from "node:fs";
-import path62 from "node:path";
+import fs61 from "node:fs";
+import path63 from "node:path";
 import crypto37 from "node:crypto";
 function localToken(configDir) {
-    const file = path62.join(configDir, "local-token");
-    if (!fs62.existsSync(file))
-        fs62.writeFileSync(file, crypto37.randomBytes(32).toString("base64url"), { flag: "wx", mode: 384 });
-    let token = fs62.readFileSync(file, "utf8").trim();
+    const file = path63.join(configDir, "local-token");
+    if (!fs61.existsSync(file))
+        fs61.writeFileSync(file, crypto37.randomBytes(32).toString("base64url"), { flag: "wx", mode: 384 });
+    let token = fs61.readFileSync(file, "utf8").trim();
     if (!token) {
         token = crypto37.randomBytes(32).toString("base64url");
         writeFileAtomic(file, token, { mode: 384 });
@@ -40017,12 +40377,12 @@ function loadOrCreateOneBotConfig(configDir, uin, env = process.env, { ports = D
         damaged = r.error;
     if (damaged !== null) {
         const kept = `onebot_${uin}.json.damaged-${(new Date()).toISOString().replace(/[:.]/g, "-")}`;
-        fs62.renameSync(file, path62.join(configDir, kept));
+        fs61.renameSync(file, path63.join(configDir, kept));
         notes.push(`onebot_${uin}.json 已损坏（${damaged.slice(0, 80)}），已改名保留为 ${kept}；现在使用默认的 OneBot 配置（HTTP ${ports.http}、WebSocket ${ports.ws}），请在管理界面重新设置`);
     }
     if (r.state === "missing" || damaged !== null) {
         config = defaultOneBotConfig(localToken(configDir), ports);
-        fs62.writeFileSync(file, JSON.stringify(config, null, 2) + "\n", { flag: "wx", mode: 384 });
+        fs61.writeFileSync(file, JSON.stringify(config, null, 2) + "\n", { flag: "wx", mode: 384 });
         created = true;
         for (const [what, key] of [["HTTP", "http"], ["WebSocket", "ws"]]) {
             if (ports[key] !== DEFAULT_ONEBOT_PORTS[key])
@@ -40030,7 +40390,7 @@ function loadOrCreateOneBotConfig(configDir, uin, env = process.env, { ports = D
         }
     }
     checkNetworks(config);
-    if (config.mode !== void 0 && config.mode !== "snapshot" && fs62.existsSync(path62.join(configDir, "onebot.json")))
+    if (config.mode !== void 0 && config.mode !== "snapshot" && fs61.existsSync(path63.join(configDir, "onebot.json")))
         notes.push("global config/onebot.json overlay is not applied by the independent upper layer");
     applyPortOverrides(config, env);
     return { config, created, notes };
@@ -40042,39 +40402,158 @@ var init_config2 = __esm({
         init_atomic_file();
         init_free_port();
         DEFAULT_ONEBOT_PORTS = Object.freeze({ http: 3e3, ws: 3001 });
-        oneBotConfigFile = (configDir, uin) => path62.join(configDir, `onebot_${uin}.json`);
+        oneBotConfigFile = (configDir, uin) => path63.join(configDir, `onebot_${uin}.json`);
     }
 });
-import fs63 from "node:fs";
-import path63 from "node:path";
+import fs62 from "node:fs";
+import path64 from "node:path";
 import crypto38 from "node:crypto";
 import { DatabaseSync } from "node:sqlite";
-var MAX_ID, SCHEMA_VERSION, PRUNE_EVERY, PRUNE_BYTES, tempGroupOf, SqliteMessageStore;
+function openMessageStore(file, notify = () => {
+}) {
+    try {
+        return new SqliteMessageStore(file, { onRepair: notify });
+    }
+    catch (e) {
+        if (!isDamage(e))
+            throw e;
+        notify(replaceDamaged(file, e).note);
+        return new SqliteMessageStore(file, { onRepair: notify });
+    }
+}
+function moveStore(from, to) {
+    removeStore(to);
+    renameFile(from, to);
+    for (const suffix of FILES3.slice(1)) {
+        try {
+            renameFile(from + suffix, to + suffix);
+        }
+        catch {
+        }
+    }
+}
+function replaceDamaged(file, error2, { usable = false } = {}) {
+    const copy = `${file}.rebuilding`, kept = `${file}.damaged-${(new Date()).toISOString().replace(/[:.]/g, "-")}`;
+    let messages = 0;
+    try {
+        try {
+            removeStore(copy);
+            messages = copyReadable(file, copy);
+        }
+        catch (e) {
+            if (usable && !isDamage(e))
+                throw e;
+        }
+        moveStore(file, kept);
+        if (messages) {
+            try {
+                moveStore(copy, file);
+            }
+            catch (e) {
+                moveStore(kept, file);
+                throw e;
+            }
+        }
+    }
+    finally {
+        try {
+            removeStore(copy);
+        }
+        catch {
+        }
+    }
+    const what = `消息库已损坏（${reasonOf(error2)}），原文件已改名保留为 ${path64.basename(kept)}`;
+    return { kept, note: messages ? `${what}；已重建消息库，保留了 ${messages} 条消息` : `${what}，并已新建消息库；之前的 message_id 不再可用` };
+}
+function copyReadable(from, to) {
+    const source = new DatabaseSync(from);
+    let store = null;
+    try {
+        store = new SqliteMessageStore(to);
+        const { db } = store;
+        db.exec("PRAGMA journal_mode = OFF");
+        db.exec("BEGIN");
+        const meta = copyTable(source, db, "meta", "REPLACE");
+        for (const table of ["users", "media", "messages"])
+            copyTable(source, db, table, "IGNORE");
+        const { n: n2, last } = db.prepare("SELECT COUNT(*) AS n, MAX(message_id) AS last FROM messages").get();
+        if (!meta && n2)
+            db.prepare("INSERT OR REPLACE INTO meta(key, value) VALUES ('next_id', ?)").run(String(last >= MAX_ID ? 1 : last + 1));
+        db.exec("COMMIT");
+        return n2;
+    }
+    finally {
+        source.close();
+        store?.close();
+    }
+}
+function copyTable(source, db, table, onConflict) {
+    const names = (of) => of.prepare(`PRAGMA table_info(${table})`).all().map((c) => c.name);
+    const own2 = names(db), columns = names(source).filter((c) => own2.includes(c));
+    if (!columns.length)
+        return false;
+    const insert = db.prepare(`INSERT OR ${onConflict} INTO ${table}(${columns.join(", ")}) VALUES (${columns.map(() => "?").join(", ")})`);
+    for (const order of ["ASC", "DESC"]) {
+        const read3 = source.prepare(`SELECT ${columns.join(", ")} FROM ${table} NOT INDEXED ORDER BY rowid ${order}`);
+        read3.setReadBigInts(true);
+        try {
+            for (const row of read3.iterate())
+                insert.run(...Object.values(row));
+            return order === "ASC";
+        }
+        catch (e) {
+            if (!isDamage(e))
+                throw e;
+        }
+    }
+    return false;
+}
+var MAX_ID, SCHEMA_VERSION, PRUNE_EVERY, PRUNE_BYTES, SEEN_REFRESH_S, isDamage, FILES3, tempGroupOf, SqliteMessageStore, reasonOf, removeStore;
 var init_message_store = __esm({
     "upper/store/message-store.mjs"() {
         init_message_index();
         init_elements();
+        init_atomic_file();
         MAX_ID = MAX_MESSAGE_ID;
         SCHEMA_VERSION = 1;
         PRUNE_EVERY = 100;
         PRUNE_BYTES = 8 * 1024 * 1024;
+        SEEN_REFRESH_S = 24 * 3600;
+        isDamage = (error2) => [11, 26].includes(error2?.errcode & 255);
+        FILES3 = ["", "-wal", "-shm"];
         tempGroupOf = (key) => /^private:[^:]+:t(\d+):/.exec(String(key ?? ""))?.[1];
         SqliteMessageStore = class {
-            constructor(file, { maxRows = 2e5, maxBytes = 512 * 1024 * 1024, firstId } = {}) {
+            constructor(file, { maxRows = 2e5, maxBytes = 512 * 1024 * 1024, firstId, onRepair = () => {
+            } } = {}) {
                 if (file !== ":memory:")
-                    fs63.mkdirSync(path63.dirname(file), { recursive: true });
-                this.db = new DatabaseSync(file);
-                if (file !== ":memory:" && process.platform !== "win32") {
-                    try {
-                        fs63.chmodSync(file, 384);
-                    }
-                    catch {
-                    }
-                }
+                    fs62.mkdirSync(path64.dirname(file), { recursive: true });
+                this.file = file;
+                this.onRepair = onRepair;
+                this.repaired = false;
                 this.maxRows = maxRows;
                 this.maxBytes = maxBytes;
                 this.writes = 0;
                 this.bytesSincePrune = 0;
+                this.#open(firstId);
+            }
+            #open(firstId) {
+                this.db = new DatabaseSync(this.file);
+                try {
+                    this.#prepare(firstId);
+                }
+                catch (e) {
+                    this.close();
+                    throw e;
+                }
+            }
+            #prepare(firstId) {
+                if (this.file !== ":memory:" && process.platform !== "win32") {
+                    try {
+                        fs62.chmodSync(this.file, 384);
+                    }
+                    catch {
+                    }
+                }
                 this.db.exec(`
       PRAGMA journal_mode = WAL;
       PRAGMA synchronous = NORMAL;
@@ -40122,7 +40601,7 @@ var init_message_store = __esm({
                     byId: this.db.prepare("SELECT * FROM messages WHERE message_id = ?"),
                     insert: this.db.prepare(`INSERT OR REPLACE INTO messages(message_id, scene, peer, sequence, client_sequence, random, time, sender_uin, sender_json, self, segments_json, identity_key, stub, delivery)
                                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`),
-                    uidGet: this.db.prepare("SELECT uid FROM users WHERE uin = ?"),
+                    uidGet: this.db.prepare("SELECT uid, seen FROM users WHERE uin = ?"),
                     uinGet: this.db.prepare("SELECT uin FROM users WHERE uid = ? ORDER BY seen DESC LIMIT 1"),
                     byClientSeq: this.db.prepare("SELECT message_id FROM messages WHERE scene = ? AND peer = ? AND client_sequence = ? AND (? IS NULL OR self = ?) ORDER BY time DESC, rowid DESC LIMIT 1"),
                     quoted: this.db.prepare(`SELECT message_id, client_sequence, time, self, delivery, identity_key FROM messages WHERE identity_key = ? AND stub = 0
@@ -40163,6 +40642,52 @@ var init_message_store = __esm({
             #setMeta(key, value) {
                 this.db.prepare("INSERT OR REPLACE INTO meta(key, value) VALUES (?, ?)").run(key, value);
             }
+            #transaction(work) {
+                this.db.exec("BEGIN IMMEDIATE");
+                try {
+                    const result2 = work();
+                    this.db.exec("COMMIT");
+                    return result2;
+                }
+                catch (e) {
+                    if (this.db.isTransaction)
+                        this.db.exec("ROLLBACK");
+                    throw e;
+                }
+            }
+            repair(error2) {
+                if (!isDamage(error2) || this.repaired || this.file === ":memory:")
+                    return false;
+                this.repaired = true;
+                this.close();
+                let replaced = null, note = "";
+                try {
+                    replaced = replaceDamaged(this.file, error2, { usable: true });
+                    note = replaced.note;
+                }
+                catch {
+                }
+                try {
+                    try {
+                        this.#open();
+                    }
+                    catch (e) {
+                        if (!replaced)
+                            throw e;
+                        note = "";
+                        moveStore(replaced.kept, this.file);
+                        this.#open();
+                    }
+                }
+                catch (e) {
+                    this.file = ":memory:";
+                    this.#open();
+                    note = `消息库已损坏，现在无法打开（${reasonOf(e)}）；本次运行的消息只保存在内存里，重启 NeroNet 后会再次尝试打开`;
+                }
+                if (note)
+                    this.onRepair(note);
+                return true;
+            }
             remember(record4) {
                 const peer = String(record4.peer), sequence = Number(record4.sequence) || 0;
                 const key = identityKey({ ...record4, peer });
@@ -40176,18 +40701,12 @@ var init_message_store = __esm({
                     return Number(found.message_id);
                 }
                 const segments = JSON.stringify(record4.segments ?? []);
-                let id;
-                this.db.exec("BEGIN IMMEDIATE");
-                try {
-                    id = Number(this.#meta("next_id"));
-                    this.#setMeta("next_id", String(id >= MAX_ID ? 1 : id + 1));
-                    this.sql.insert.run(id, record4.scene, peer, sequence, Number(record4.clientSequence) || 0, Number(record4.random) || 0, Number(record4.time) || 0, String(record4.sender?.uin ?? ""), JSON.stringify(record4.sender ?? {}), record4.self ? 1 : 0, segments, key, record4.stub ? 1 : 0, deliveryOf(void 0, record4));
-                    this.db.exec("COMMIT");
-                }
-                catch (e) {
-                    this.db.exec("ROLLBACK");
-                    throw e;
-                }
+                const id = this.#transaction(() => {
+                    const id2 = Number(this.#meta("next_id"));
+                    this.#setMeta("next_id", String(id2 >= MAX_ID ? 1 : id2 + 1));
+                    this.sql.insert.run(id2, record4.scene, peer, sequence, Number(record4.clientSequence) || 0, Number(record4.random) || 0, Number(record4.time) || 0, String(record4.sender?.uin ?? ""), JSON.stringify(record4.sender ?? {}), record4.self ? 1 : 0, segments, key, record4.stub ? 1 : 0, deliveryOf(void 0, record4));
+                    return id2;
+                });
                 this.#wrote(segments.length);
                 return id;
             }
@@ -40274,8 +40793,7 @@ var init_message_store = __esm({
                 const remove = this.db.prepare("DELETE FROM messages WHERE message_id = ?");
                 let deleted = 0, checkpointError;
                 try {
-                    this.db.exec("BEGIN IMMEDIATE");
-                    try {
+                    this.#transaction(() => {
                         for (const peer of peers) {
                             const list = rows.all(scene, String(peer)).map((r) => this.#row(r));
                             const flags = drop(list.map((m) => ({ kind: m.scene, peer: m.peer, self: m.self, time: m.time, segments: m.segments })));
@@ -40287,12 +40805,7 @@ var init_message_store = __esm({
                             });
                         }
                         this.#setMeta(name, String(Math.floor(Date.now() / 1e3)));
-                        this.db.exec("COMMIT");
-                    }
-                    catch (e) {
-                        this.db.exec("ROLLBACK");
-                        throw e;
-                    }
+                    });
                 }
                 finally {
                     try {
@@ -40345,9 +40858,20 @@ var init_message_store = __esm({
                 const r = this.sql.byKey.get(identityKey({ scene, peer: String(peer), sequence, tempGroupId }));
                 return r ? Number(r.message_id) : null;
             }
+            learnUids(list) {
+                const now2 = Math.floor(Date.now() / 1e3);
+                const changed = list.filter(({ uin, uid: uid2 }) => {
+                    const known = uin && uid2 ? this.sql.uidGet.get(String(uin)) : null;
+                    return uin && uid2 && !(known?.uid === String(uid2) && now2 - Number(known.seen) < SEEN_REFRESH_S);
+                });
+                if (changed.length)
+                    this.#transaction(() => {
+                        for (const { uin, uid: uid2 } of changed)
+                            this.sql.uidSet.run(String(uin), String(uid2), now2);
+                    });
+            }
             learnUid(uin, uid2) {
-                if (uin && uid2)
-                    this.sql.uidSet.run(String(uin), String(uid2), Math.floor(Date.now() / 1e3));
+                this.learnUids([{ uin, uid: uid2 }]);
             }
             uidOf(uin) {
                 return this.sql.uidGet.get(String(uin))?.uid ?? null;
@@ -40372,13 +40896,18 @@ var init_message_store = __esm({
                     this.db.close();
             }
         };
+        reasonOf = (error2) => String(error2?.message ?? error2).slice(0, 80);
+        removeStore = (file) => {
+            for (const suffix of FILES3)
+                fs62.rmSync(file + suffix, { force: true });
+        };
     }
 });
-import fs64 from "node:fs";
+import fs63 from "node:fs";
 function savedPause(file, record4 = () => {
 }) {
     try {
-        return fs64.existsSync(file) && JSON.parse(fs64.readFileSync(file, "utf8")).paused === true;
+        return fs63.existsSync(file) && JSON.parse(fs63.readFileSync(file, "utf8")).paused === true;
     }
     catch (e) {
         record4({ runtimeControlUnreadable: true, error: String(e?.message ?? e).slice(0, 120) });
@@ -40490,12 +41019,12 @@ var RECEIVE_WATCH, NO_ANSWER2;
 var init_receive_watch = __esm({
     "upper/receive-watch.mjs"() {
         RECEIVE_WATCH = Object.freeze({ quietMs: 10 * 6e4, checkMs: 6e4, failuresToAct: 2 });
-        NO_ANSWER2 = /NERONET_REPLY_TIMEOUT|NERONET_NATIVE_WRITE_FAILED|NERONET_REQUEST_CAPACITY|NERONET_EXECUTOR_BUSY/;
+        NO_ANSWER2 = /NERONET_REPLY_TIMEOUT|NERONET_NATIVE_WRITE_FAILED|NERONET_REQUEST_CAPACITY|NERONET_EXECUTOR_BUSY|NERONET_MAIN_CONTEXT_OTHER_THREAD|NERONET_SESSION_STATE_UNREADABLE|NERONET_REQUEST_NOT_DISPATCHED|NERONET_REQUEST_OUTCOME_UNKNOWN/;
     }
 });
 var gateway_exports = {};
-import fs65 from "node:fs";
-import path64 from "node:path";
+import fs64 from "node:fs";
+import path65 from "node:path";
 import http7 from "node:http";
 async function stop(reason) {
     closing2 = true;
@@ -40552,7 +41081,7 @@ function createOwnerCommands({ configDir, startedAt, send: send2 }) {
         host: process.env.NERONET_HOST_REQUESTS ? hostRequests(process.env.NERONET_HOST_REQUESTS) : null,
         webuiPassword: () => {
             try {
-                return fs65.readFileSync(path64.join(home3, "webui-initial-password.txt"), "utf8").trim() || null;
+                return fs64.readFileSync(path65.join(home3, "webui-initial-password.txt"), "utf8").trim() || null;
             }
             catch {
                 return null;
@@ -40580,7 +41109,7 @@ function adapterStatuses() {
     });
 }
 async function startGatewayManagement({ configDir, runtimeConfig, policy, customDocs = [], readRuntime }) {
-    const controlPath = path64.join(home3, "runtime-control.json");
+    const controlPath = path65.join(home3, "runtime-control.json");
     const info = () => ({
         pid,
         name: "QQ",
@@ -40602,7 +41131,7 @@ async function startGatewayManagement({ configDir, runtimeConfig, policy, custom
         const previous = client.businessPaused;
         client.setBusinessPaused(paused);
         try {
-            fs65.writeFileSync(controlPath, JSON.stringify({ paused }) + "\n");
+            fs64.writeFileSync(controlPath, JSON.stringify({ paused }) + "\n");
         }
         catch (e) {
             client.setBusinessPaused(previous);
@@ -40661,7 +41190,7 @@ async function startGatewayManagement({ configDir, runtimeConfig, policy, custom
                 debugObservers.add(fn);
                 return () => debugObservers.delete(fn);
             },
-            uploadDir: path64.join(home3, "data", "upper", "tmp", "webui-upload")
+            uploadDir: path65.join(home3, "data", "upper", "tmp", "webui-upload")
         },
         onebotApply: (uin, saved) => onebotApply(uin, saved)
     });
@@ -40669,25 +41198,6 @@ async function startGatewayManagement({ configDir, runtimeConfig, policy, custom
     if (client.isLoggedIn)
         notifications.handleOnline(String(client.uin), core?.nickname, pid);
     return started.management;
-}
-function openMessageStore(file, notify) {
-    try {
-        return new SqliteMessageStore(file);
-    }
-    catch (e) {
-        if (!/not a database|malformed|SQLITE_CORRUPT|SQLITE_NOTADB/i.test(`${e?.code ?? ""} ${e?.message ?? ""}`))
-            throw e;
-        const stamp2 = (new Date()).toISOString().replace(/[:.]/g, "-");
-        for (const suffix of ["", "-wal", "-shm"]) {
-            try {
-                fs65.renameSync(file + suffix, `${file}.damaged-${stamp2}${suffix}`);
-            }
-            catch {
-            }
-        }
-        notify(`消息库已损坏（${String(e?.message ?? e).slice(0, 80)}），已改名保留为 messages.sqlite.damaged-${stamp2} 并新建；之前的 message_id 不再可用`);
-        return new SqliteMessageStore(file);
-    }
 }
 var pidArg, homeArg2, generationStop, epochArg, qqStartedArg, pid, generationInfo, home3, deployment3, MILESTONE, CLIENT_NOTICE, metadataLog3, record3, bound, client, startupNotices, receiveWatcher, streams, core, servers, health, management3, managementError, logger, logFiles, notifications, onebotApply, debugObservers, debugInvoke, stopTimer, closing2, networkReady, lifecycle, onSigint, onSigterm, checkStop, accountMismatch, transportFault, notificationStoreOfRun;
 var init_gateway = __esm({
@@ -40741,13 +41251,13 @@ var init_gateway = __esm({
         generationInfo = { epoch: /^\d{1,9}$/.test(epochArg ?? "") ? Number(epochArg) : null, qqStarted: /^[\dT:.\-Z+]{10,40}$/.test(qqStartedArg ?? "") ? qqStartedArg : null };
         if (!Number.isSafeInteger(pid) || pid < 1 || !homeArg2)
             throw Error("Usage: upper/gateway QQ_PID INDEPENDENT_HOME");
-        home3 = path64.resolve(homeArg2);
+        home3 = path65.resolve(homeArg2);
         deployment3 = validateDeploymentPaths(loadDeploymentProfile(), { home: home3 });
-        fs65.mkdirSync(home3, { recursive: true });
+        fs64.mkdirSync(home3, { recursive: true });
         process.chdir(home3);
         MILESTONE = /^(applicationStarted|stopped|oneBotConfigReloaded|businessPaused|oneBotReverseConnected|oneBotHttpPostRecovered|networkState)$/;
         CLIENT_NOTICE = /^(actionRejected|oneBotRequestTooLarge|upperSegmentsDegraded|upperImageLinkFallback)$/;
-        metadataLog3 = new BoundedJsonl(path64.join(home3, "gateway-metadata.jsonl"), { onFailure: (error2) => {
+        metadataLog3 = new BoundedJsonl(path65.join(home3, "gateway-metadata.jsonl"), { onFailure: (error2) => {
                 try {
                     logger?.emit("warn", "Upper", void 0, [`gateway-metadata.jsonl write failed: ${String(error2?.code ?? error2?.message ?? error2).slice(0, 120)}`]);
                 }
@@ -40833,7 +41343,7 @@ var init_gateway = __esm({
             void stop("SIGTERM");
         };
         checkStop = () => {
-            if (fs65.existsSync(path64.join(home3, "STOP")) || generationStop && fs65.existsSync(path64.join(home3, generationStop)))
+            if (fs64.existsSync(path65.join(home3, "STOP")) || generationStop && fs64.existsSync(path65.join(home3, generationStop)))
                 void stop("STOP");
         };
         process.on("SIGINT", onSigint);
@@ -40884,6 +41394,10 @@ var init_gateway = __esm({
             if (notifications && client.uin)
                 notifications[client.isLoggedIn ? "handleOnline" : "handleOffline"](String(client.uin), core?.nickname, pid);
         });
+        client.on("pushes-lost", ({ queueFull, unreadable }) => {
+            record3({ pushesLost: queueFull + unreadable, queueFull, unreadable });
+            logger?.scope("Gateway", Number(client.uin)).warn("有 %d 条 QQ 推送没有收到（队列已满 %d，无法读取 %d），其中可能有消息", queueFull + unreadable, queueFull, unreadable);
+        });
         client.on("packet", (packet) => {
             if (core && !closing2 && !client.businessPaused)
                 core.handlePacket(packet);
@@ -40894,13 +41408,13 @@ var init_gateway = __esm({
             lifecycle.checkpoint();
             if (!bound)
                 writeAccountBinding(home3, { uin: client.uin, enrolledPid: pid });
-            const configDir = path64.join(home3, "config");
-            fs65.mkdirSync(configDir, { recursive: true });
+            const configDir = path65.join(home3, "config");
+            fs64.mkdirSync(configDir, { recursive: true });
             const runtimeConfig = new RuntimeConfig(configDir);
             await runtimeConfig.createIfMissing();
             const runtime = runtimeConfig.effective();
             logger = createLogger({ scrub: (text4) => secrets.scrub(text4), file: logFiles = new FileTransport({
-                    directory: process.env.NERONET_LOG_DIR || path64.join(home3, "logs"),
+                    directory: process.env.NERONET_LOG_DIR || path65.join(home3, "logs"),
                     maxTotalMb: runtime.logMaxTotalMb,
                     retainDays: runtime.logRetainDays,
                     perUinEnabled: runtime.logPerUin,
@@ -40908,7 +41422,7 @@ var init_gateway = __esm({
                 }) });
             const log = logger.scope("Gateway", Number(client.uin));
             log.info("independent upper starting for pid %d", pid);
-            const { config, created: configCreated, notes: configNotes } = loadOrCreateOneBotConfig(configDir, client.uin, process.env, fs65.existsSync(oneBotConfigFile(configDir, client.uin)) ? {} : { ports: await freeOneBotPorts() });
+            const { config, created: configCreated, notes: configNotes } = loadOrCreateOneBotConfig(configDir, client.uin, process.env, fs64.existsSync(oneBotConfigFile(configDir, client.uin)) ? {} : { ports: await freeOneBotPorts() });
             record3({ oneBotConfig: configCreated ? "created" : "existing", notes: configNotes });
             for (const note of configNotes)
                 if (/已损坏|已被占用/.test(note)) {
@@ -40931,17 +41445,18 @@ var init_gateway = __esm({
             lifecycle.checkpoint();
             const captureDir = process.env.NERONET_UPPER_CAPTURE_DIR;
             let captured = 0;
-            const capture = captureDir && path64.isAbsolute(captureDir) && fs65.existsSync(captureDir) ? (body, reason) => {
+            const capture = captureDir && path65.isAbsolute(captureDir) && fs64.existsSync(captureDir) ? (body, reason) => {
                 if (captured < 50)
-                    fs65.writeFileSync(path64.join(captureDir, `${Date.now()}-${++captured}-${reason}.bin`), body);
+                    fs64.writeFileSync(path65.join(captureDir, `${Date.now()}-${++captured}-${reason}.bin`), body);
             } : null;
             if (capture)
                 record3({ upperCaptureEnabled: true });
-            const index = openMessageStore(path64.join(home3, "data", "upper", "messages.sqlite"), (note) => {
+            const index = openMessageStore(path65.join(home3, "data", "upper", "messages.sqlite"), (note) => {
                 startupNotices.push(note);
+                log.warn(note);
                 record3({ messageStoreReplaced: true, note });
             });
-            const images = new ImageCache({ dir: path64.join(home3, "data", "neronet-images"), log: (e) => record3(e) });
+            const images = new ImageCache({ dir: path65.join(home3, "data", "neronet-images"), log: (e) => record3(e) });
             try {
                 const removed = await images.cleanTemps();
                 if (removed)
@@ -40958,17 +41473,17 @@ var init_gateway = __esm({
             catch {
             }
             const globalSettings = new GlobalSettings(configDir).load();
-            core = new UpperCore(client, { index, log: record3, capture, images, downloads: path64.join(home3, "data", "downloads"), musicSignUrl: globalSettings.musicSignUrl });
+            core = new UpperCore(client, { index, log: record3, capture, images, downloads: path65.join(home3, "data", "downloads"), musicSignUrl: globalSettings.musicSignUrl });
             core.strictSegments = config.messages?.strictSegments === true;
             core.configureBackfill(backfillSettings(config), { start: true });
             core.offlineWaitSeconds = offlineWaitSeconds(config);
             const enabled = (name) => policy.actions instanceof Set ? policy.actions.has(name) : [...policy.actions].includes(name);
             let policyDispatch = null;
-            streams = new StreamFiles({ dir: path64.join(home3, "data", "stream"), roots: [path64.join(home3, "data", "downloads")] });
+            streams = new StreamFiles({ dir: path65.join(home3, "data", "stream"), roots: [path65.join(home3, "data", "downloads")] });
             setLocalFileRoots([
-                path64.join(home3, "data", "stream"),
-                path64.join(home3, "data", "downloads"),
-                path64.join(home3, "data", "upper", "tmp", "webui-upload"),
+                path65.join(home3, "data", "stream"),
+                path65.join(home3, "data", "downloads"),
+                path65.join(home3, "data", "upper", "tmp", "webui-upload"),
                 ...globalSettings.localFileRoots
             ], { log: record3 });
             const actions = createActions(core, {
@@ -41171,13 +41686,14 @@ var launcher_exports = {};
 __export(launcher_exports, {
     LaunchError: () => LaunchError,
     MIN_GLIBC: () => MIN_GLIBC,
-    aclPrincipals: () => aclPrincipals,
+    aclTrustees: () => aclTrustees,
     checkRuntime: () => checkRuntime,
     limitToThisUser: () => limitToThisUser,
     main: () => main10,
     managementLines: () => managementLines,
     parseLaunchArgs: () => parseLaunchArgs,
     portableHome: () => portableHome,
+    report: () => report3,
     runningSupervisor: () => runningSupervisor,
     savedLoginNotice: () => savedLoginNotice,
     shutdownEvidence: () => shutdownEvidence,
@@ -41187,11 +41703,11 @@ __export(launcher_exports, {
     takeStartLock: () => takeStartLock,
     waitReady: () => waitReady
 });
-import fs66 from "node:fs";
+import fs65 from "node:fs";
 import os16 from "node:os";
-import path65 from "node:path";
+import path66 from "node:path";
 import http8 from "node:http";
-import { spawn as spawn8, execFile as execFile10 } from "node:child_process";
+import { spawn as spawn9, execFile as execFile10 } from "node:child_process";
 import { randomUUID as randomUUID4 } from "node:crypto";
 function parseLaunchArgs(args) {
     const o = { botPid: 0, adminPid: 0, wait: 90, force: false }, seen = new Set();
@@ -41341,7 +41857,7 @@ function readiness2() {
 }
 function startupResult(home4, runId3) {
     try {
-        const value = readJson3(path65.join(home4, "startup-result.json"));
+        const value = readJson3(path66.join(home4, "startup-result.json"));
         return value?.schema === 1 && value.runId === runId3 && Array.isArray(value.text) ? value : null;
     }
     catch {
@@ -41351,7 +41867,7 @@ function startupResult(home4, runId3) {
 function gatewayRecords(home4, tail = 30) {
     let lines = [];
     try {
-        lines = fs66.readFileSync(path65.join(home4, "gateway-metadata.jsonl"), "utf8").trim().split("\n").slice(-tail);
+        lines = fs65.readFileSync(path66.join(home4, "gateway-metadata.jsonl"), "utf8").trim().split("\n").slice(-tail);
     }
     catch {
         return [];
@@ -41369,33 +41885,31 @@ function gatewayStartFailure(home4) {
     const last = gatewayRecords(home4).reverse().find((r) => r.startupFailed || r.applicationStarted);
     return last?.startupFailed && Date.now() - Date.parse(last.utc) < 6e4 ? `${last.errorCode ?? ""} ${last.detail ?? ""}`.trim() : null;
 }
-function waitingLine(home4, runId3, result2) {
+function waitingLines(home4, runId3, result2) {
     const run = records(home4, 60).filter((r) => r.runId === runId3);
     const rejected = [...run].reverse().find((r) => r.startupRejected);
-    if (rejected?.reason === "NERONET_NATIVE_BUILD_MISMATCH_RESTART_QQ")
-        return `等待中：${BUILD_MISMATCH2}`;
     if (rejected?.reason === "account-mismatch")
-        return "等待中：这个 QQ 登录的不是数据目录绑定的机器人账号，已跳过它。请登录机器人账号";
+        return ["等待中：这个 QQ 登录的不是数据目录绑定的机器人账号，已跳过它。请登录机器人账号"];
     const last = [...run].reverse().find((r) => r.waiting || r.gatewayStarted || r.reattachScheduled || r.reconnectScheduled);
     if ((last?.reattachScheduled || last?.reconnectScheduled) && gatewayStartFailure(home4))
-        return `还没有就绪：网关启动失败（${gatewayStartFailure(home4)}），正在稍后重试`;
-    const waiting2 = last?.waiting;
+        return [`还没有就绪：网关启动失败（${gatewayStartFailure(home4)}），正在稍后重试`];
+    const waiting2 = last && !waitOver(result2, last) ? last.waiting : null;
     if (waiting2 && USER_WAITS.has(waiting2) && WAITING[waiting2])
-        return WAITING[waiting2];
+        return [WAITING[waiting2]];
     if (result2?.text?.length)
-        return `还没有就绪：${(WAITING_STATES.includes(result2.state) ? result2.text : result2.text.slice(0, 1)).join("\n  ")}`;
+        return [`还没有就绪：${result2.text[0]}`, ...result2.text.slice(1)];
     if (waiting2)
-        return WAITING[waiting2] ?? `正在启动：${waiting2}`;
-    return "正在启动，还没有就绪";
+        return [WAITING[waiting2] ?? `正在启动：${waiting2}`];
+    return ["正在启动，还没有就绪"];
 }
-function userWait(home4, runId3) {
+function userWait(home4, runId3, result2) {
     const last = [...records(home4, 60)].reverse().find((r) => r.runId === runId3 && (r.waiting || r.gatewayStarted || r.nativeStart));
-    return last?.waiting && USER_WAITS.has(last.waiting) ? last.waiting : null;
+    return last?.waiting && !waitOver(result2, last) && USER_WAITS.has(last.waiting) ? last.waiting : null;
 }
 async function waitReady({ home: home4, runId: runId3, pid: pid2, seconds: seconds3, print = () => {
 } }) {
     const deadline = Date.now() + seconds3 * 1e3, identifyDeadline = Date.now() + 66e4;
-    let shown = false, result2 = null, lastLine2 = "";
+    let shown = false, result2 = null, lastText = "", lastFailure = [];
     for (;;) {
         await sleep6(1500);
         if (!pidRunning(pid2))
@@ -41415,15 +41929,20 @@ async function waitReady({ home: home4, runId: runId3, pid: pid2, seconds: secon
             print("正在识别当前 QQ。第一次遇到一个 QQ 版本时需要一些时间，请稍候 ...");
             shown = true;
         }
-        const line = waitingLine(home4, runId3, result2);
-        if (line !== lastLine2 && !/^正在启动，还没有就绪$/.test(line)) {
-            print(line);
-            lastLine2 = line;
-        }
-        if (userWait(home4, runId3))
-            return { state: "starting", result: result2 };
-        if (result2 && (result2.state === "guarded" || result2.state === "attach-failed" && result2.retry !== "automatic"))
+        const lines = waitingLines(home4, runId3, result2), text4 = lines.join("\n  "), waits = userWait(home4, runId3, result2);
+        if (!waits && result2 && (result2.state === "guarded" || result2.state === "attach-failed" && result2.retry !== "automatic"))
             return { state: "failed", result: result2 };
+        if (text4 !== lastText && text4 !== "正在启动，还没有就绪") {
+            const failed13 = result2?.state === "attach-failed", repeated = failed13 && lines[0] === lastFailure[0];
+            const fresh2 = repeated ? lines.filter((line) => !lastFailure.includes(line)) : lines;
+            if (fresh2.length)
+                print(fresh2.join("\n  "));
+            lastText = text4;
+            if (failed13)
+                lastFailure = lines;
+        }
+        if (waits)
+            return { state: "starting", result: result2 };
         if (Date.now() >= deadline && !(identifying && Date.now() < identifyDeadline))
             return { state: "starting", result: result2 };
     }
@@ -41433,10 +41952,10 @@ function managementLines(home4, runId3, env = process.env, { waiting: waiting2 =
     const since = run.length ? Date.parse(run[0].utc) : Infinity;
     const events = [...run, ...gatewayRecords(home4, 200).filter((r) => Date.parse(r.utc) >= since)].filter((r) => MANAGEMENT_EVENTS.some((k) => r[k])).sort((a, b) => Date.parse(a.utc) - Date.parse(b.utc));
     const last = events.at(-1);
-    const configFile = path65.join(home4, "config", "runtime.json");
+    const configFile = path66.join(home4, "config", "runtime.json");
     let config = { webuiHost: "127.0.0.1", webuiPort: 5099, webuiTls: { enabled: false } };
     try {
-        config = { ...new RuntimeConfig(path65.dirname(configFile), env).saved(), ...runtimeEnvOverrides(env) };
+        config = { ...new RuntimeConfig(path66.dirname(configFile), env).saved(), ...runtimeEnvOverrides(env) };
     }
     catch {
     }
@@ -41459,7 +41978,7 @@ function savedLoginNotice(home4, qqArguments2 = [], env = process.env) {
     const dir = qqDataDirectory(qqArguments2, env);
     let names = [];
     try {
-        names = fs66.readdirSync(dir);
+        names = fs65.readdirSync(dir);
     }
     catch {
     }
@@ -41496,33 +42015,33 @@ async function ensureDisplay(print, home4) {
 function tidyDataFolder(home4) {
     let names = [];
     try {
-        names = fs66.readdirSync(home4);
+        names = fs65.readdirSync(home4);
     }
     catch {
         return;
     }
     const size = (n2) => {
         try {
-            return fs66.statSync(path65.join(home4, n2)).size;
+            return fs65.statSync(path66.join(home4, n2)).size;
         }
         catch {
             return -1;
         }
     };
     for (const n2 of names.filter((n3) => /^STOP-completed-|^gateway-stop-/.test(n3)))
-        fs66.rmSync(path65.join(home4, n2), { force: true });
+        fs65.rmSync(path66.join(home4, n2), { force: true });
     const logs = names.filter((n2) => /^supervisor-\d{8}-\d{6}\.(out|err)\.log$/.test(n2)).sort();
     for (const n2 of logs.filter((n3) => size(n3) === 0))
-        fs66.rmSync(path65.join(home4, n2), { force: true });
+        fs65.rmSync(path66.join(home4, n2), { force: true });
     for (const n2 of logs.filter((n3) => size(n3) > 0).slice(0, -10))
-        fs66.rmSync(path65.join(home4, n2), { force: true });
+        fs65.rmSync(path66.join(home4, n2), { force: true });
 }
 async function protectDataFolder(home4, print) {
     if (!onWindows) {
         try {
-            const st = fs66.lstatSync(home4);
+            const st = fs65.lstatSync(home4);
             if (st.isDirectory() && st.uid === process.getuid?.() && st.mode & 63)
-                fs66.chmodSync(home4, 448);
+                fs65.chmodSync(home4, 448);
         }
         catch {
         }
@@ -41530,36 +42049,66 @@ async function protectDataFolder(home4, print) {
     }
     await limitToThisUser(home4, print, `提示：没能把数据目录 ${home4} 设为只有当前用户可以访问。多人使用的电脑上，请把 NeroNet 解压到自己的用户目录中。`);
 }
-function aclPrincipals(listing, dir) {
-    const out = [];
-    for (let line of String(listing ?? "").split(/\r?\n/)) {
-        if (line.toLowerCase().startsWith(dir.toLowerCase()))
-            line = line.slice(dir.length);
-        const at = line.indexOf(":(");
-        if (at > 0)
-            out.push(line.slice(0, at).trim());
-    }
-    return out;
+function aclTrustees(sddl) {
+    if (/NO_ACCESS_CONTROL/.test(sddl))
+        return ["WD"];
+    return [...sddl.matchAll(/\((?:A|OA|XA|ZA);[^;()]*;[^;()]*;[^;()]*;[^;()]*;([^;()]+)/g)].map((m) => m[1]);
 }
-async function limitToThisUser(dir, print, hint) {
-    const sys32 = path65.join(process.env.SystemRoot ?? "C:\\Windows", "System32");
-    const run = (exe, args) => new Promise((resolve2) => execFile10(path65.join(sys32, exe), args, { windowsHide: true, timeout: 6e4 }, (error2, stdout) => resolve2(error2 ? null : String(stdout))));
-    const who = /^"([^"]+)","(S-1-[0-9-]+)"/.exec((await run("whoami.exe", ["/user", "/fo", "csv", "/nh"]) ?? "").trim());
-    if (!who) {
+async function userFolders(run) {
+    const command2 = `$v=(Get-ItemProperty 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\User Shell Folders').PSObject.Properties | Where-Object {$_.Name -notlike 'PS*'} | ForEach-Object {[string]$_.Value}; [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes(($v -join "\`n")))`;
+    const text4 = await run("WindowsPowerShell\\v1.0\\powershell.exe", ["-NoProfile", "-NonInteractive", "-Command", command2]);
+    return Buffer.from((text4 ?? "").trim(), "base64").toString("utf8").split("\n");
+}
+async function sharedFolder(dir, run) {
+    const real = realOrSame(dir);
+    if (path66.dirname(real) === real)
+        return true;
+    const { env } = process, places = [os16.homedir(), env.PUBLIC, env.OneDrive, env.SystemRoot, env.ProgramFiles, env["ProgramFiles(x86)"], env.ProgramData, ...await userFolders(run)];
+    return places.filter((p2) => p2 && path66.isAbsolute(p2)).some((p2) => {
+        const inside = path66.relative(real, realOrSame(p2));
+        return !path66.isAbsolute(inside) && inside.split(path66.sep)[0] !== "..";
+    });
+}
+async function limitToThisUser(dir, print, hint, { run = system32 } = {}) {
+    const sid = /"(S-1-[0-9-]+)"\s*$/.exec(await run("whoami.exe", ["/user", "/fo", "csv", "/nh"]) ?? "")?.[1];
+    if (!sid) {
         print(hint);
         return;
     }
-    const [, name, sid] = who;
-    const allowed = new Set([name, sid, "NT AUTHORITY\\SYSTEM", "S-1-5-18", "BUILTIN\\Administrators", "S-1-5-32-544"].map((x) => x.toLowerCase()));
-    const foreign = async () => aclPrincipals(await run("icacls.exe", [dir]), dir).filter((p2) => !allowed.has(p2.toLowerCase()));
-    let others = await foreign();
-    if (!others.length)
+    const allowed = new Set([sid, "SY", "S-1-5-18", "BA", "S-1-5-32-544", ...sid.endsWith("-500") ? ["LA"] : []]);
+    const limited = async () => {
+        let work = null;
+        try {
+            work = fs65.mkdtempSync(path66.join(os16.tmpdir(), "neronet-acl-"));
+            const file = path66.join(work, "acl.txt");
+            if (await run("icacls.exe", [dir, "/save", file, "/Q"]) === null)
+                return null;
+            const text4 = fs65.readFileSync(file, "utf16le");
+            return aclTrustees(text4.slice(text4.indexOf("\n") + 1)).every((who) => allowed.has(who));
+        }
+        catch {
+            return null;
+        }
+        finally {
+            if (work)
+                fs65.rmSync(work, { recursive: true, force: true });
+        }
+    };
+    const already = await limited();
+    if (already)
         return;
-    const done = await run("icacls.exe", [dir, "/inheritance:r", "/grant:r", `*${sid}:(OI)(CI)F`, "*S-1-5-18:(OI)(CI)F", "*S-1-5-32-544:(OI)(CI)F", "/Q"]);
-    others = done === null ? others : await foreign();
-    for (const p2 of others)
-        await run("icacls.exe", [dir, "/remove", p2, "/Q"]);
-    if (done === null || others.length && (await foreign()).length)
+    if (!/:\(/.test(await run("icacls.exe", [dir]) ?? ""))
+        return;
+    if (await sharedFolder(dir, run)) {
+        if (already === false)
+            print(hint);
+        return;
+    }
+    const limit = () => run("icacls.exe", [dir, "/inheritance:r", "/grant:r", `*${sid}:(OI)(CI)F`, "*S-1-5-18:(OI)(CI)F", "*S-1-5-32-544:(OI)(CI)F", "/Q"]);
+    let done = await limit() !== null;
+    if (done && await limited() === false)
+        done = await run("icacls.exe", [dir, "/reset", "/Q"]) !== null && await limit() !== null && await limited() !== false;
+    if (!done)
         print(hint);
 }
 function portableHome(root, { folders = dataFolders(root), check = unwritable } = {}) {
@@ -41572,10 +42121,10 @@ function portableHome(root, { folders = dataFolders(root), check = unwritable } 
 }
 async function takeStartLock(home4, { waitMs = 0, print = () => {
 } } = {}) {
-    const lock = path65.join(home4, "start.lock"), since = Date.now();
+    const lock = path66.join(home4, "start.lock"), since = Date.now();
     const read3 = () => {
         try {
-            return fs66.readFileSync(lock, "utf8");
+            return fs65.readFileSync(lock, "utf8");
         }
         catch {
             return null;
@@ -41583,12 +42132,12 @@ async function takeStartLock(home4, { waitMs = 0, print = () => {
     };
     const removeIf = (text4) => {
         if (text4 !== null && read3() === text4)
-            fs66.rmSync(lock, { force: true });
+            fs65.rmSync(lock, { force: true });
     };
     const take = () => {
         const text4 = JSON.stringify({ pid: process.pid, utc: (new Date()).toISOString() });
         try {
-            fs66.writeFileSync(lock, text4, { flag: "wx" });
+            fs65.writeFileSync(lock, text4, { flag: "wx" });
             return () => removeIf(text4);
         }
         catch (e) {
@@ -41610,7 +42159,7 @@ async function takeStartLock(home4, { waitMs = 0, print = () => {
         }
         const live = holder ? holder.pid !== process.pid && pidRunning(holder.pid) && Date.now() - Date.parse(holder.utc) < 12e4 : text4 !== null && (() => {
             try {
-                return Date.now() - fs66.statSync(lock).mtimeMs < 5e3;
+                return Date.now() - fs65.statSync(lock).mtimeMs < 5e3;
             }
             catch {
                 return false;
@@ -41634,23 +42183,23 @@ async function startNeroNet(o, { print = console.log, root = packageRoot, app = 
     const note = checkRuntime();
     if (note)
         print(note);
-    if (fs66.existsSync(path65.join(root, ".install-incomplete"))) {
+    if (fs65.existsSync(path66.join(root, ".install-incomplete"))) {
         const saved = (() => {
             try {
-                return fs66.readdirSync(path65.join(root, "data", "upgrade")).filter((n2) => n2.startsWith("previous-")).sort().at(-1);
+                return fs65.readdirSync(path66.join(root, "data", "upgrade")).filter((n2) => n2.startsWith("previous-")).sort().at(-1);
             }
             catch {
                 return null;
             }
         })();
-        fail5(saved ? `这个目录的升级没有完成（升级时被中断）。之前版本的文件在 ${path65.join(root, "data", "upgrade", saved)}：把其中的文件全部复制回 ${root}（覆盖同名文件）并删除 .install-incomplete 即可恢复；也可以把新版本重新解压到新目录，再把 data 复制过去。` : "这个目录的安装没有完成，请重新安装到一个新目录");
+        fail5(saved ? `这个目录的升级没有完成（升级时被中断）。之前版本的文件在 ${path66.join(root, "data", "upgrade", saved)}：把其中的文件全部复制回 ${root}（覆盖同名文件）并删除 .install-incomplete 即可恢复；也可以把新版本重新解压到新目录，再把 data 复制过去。` : "这个目录的安装没有完成，请重新安装到一个新目录");
     }
     if (!onWindows && process.getuid?.() === 0 && !underPRoot())
         print("提示：正在以 root 身份运行，数据目录和 QQ 的登录信息会属于 root；QQ 以 --no-sandbox 启动。");
     const portable = !o.profile && !o.home ? portableHome(root) : null;
     if (portable?.fallback)
         print(`提示：${portable.fallback.from} 无法写入（${portable.fallback.reason}），数据目录改用 ${portable.home}。`);
-    const nativeDir = path65.resolve(o.native ?? (root === packageRoot ? nativeDirectory : path65.join(root, "native")));
+    const nativeDir = path66.resolve(o.native ?? (root === packageRoot ? nativeDirectory : path66.join(root, "native")));
     let profileFile = o.profile ?? process.env.NERONET_DEPLOYMENT_PROFILE ?? null, home4 = o.home ?? null, pending = null;
     if (!profileFile) {
         if (home4)
@@ -41677,8 +42226,8 @@ async function startNeroNet(o, { print = console.log, root = packageRoot, app = 
     }
     else if (!home4)
         fail5(`使用 ${onWindows ? "-DeploymentProfile 时需要用 -HomeDirectory" : "--profile 时需要用 --home"} 指定数据目录`);
-    profileFile = path65.resolve(profileFile);
-    home4 = path65.resolve(home4);
+    profileFile = path66.resolve(profileFile);
+    home4 = path66.resolve(home4);
     let profile;
     try {
         profile = loadDeploymentProfile({ file: profileFile });
@@ -41718,7 +42267,7 @@ async function startNeroNet(o, { print = console.log, root = packageRoot, app = 
     }
     if (!check?.passed)
         fail5("文件校验没有通过：包内文件或 Native 组件与清单不一致。没有启动任何程序，请重新下载或解压");
-    fs66.mkdirSync(home4, { recursive: true, ...onWindows ? {} : { mode: 448 } });
+    fs65.mkdirSync(home4, { recursive: true, ...onWindows ? {} : { mode: 448 } });
     await protectDataFolder(home4, print);
     const release = await takeStartLock(home4, { waitMs: interactive ? 0 : START_LOCK_WAIT_MS, print });
     try {
@@ -41736,21 +42285,21 @@ async function startNeroNet(o, { print = console.log, root = packageRoot, app = 
         if (running2) {
             let held = null;
             try {
-                held = readJson3(path65.join(home4, "startup-result.json"));
+                held = readJson3(path66.join(home4, "startup-result.json"));
             }
             catch {
             }
             if (held?.schema === 1 && held.state === "attach-failed" && ["manual", "automatic"].includes(held.retry) && held.runId) {
-                fs66.writeFileSync(path65.join(home4, "RETRY"), "retry requested by start");
+                fs65.writeFileSync(path66.join(home4, "RETRY"), "retry requested by start");
                 print("NeroNet 已经在运行，正在让它重新接入 QQ ...");
-                for (let i = 0; i < 20 && fs66.existsSync(path65.join(home4, "RETRY")); i++)
+                for (let i = 0; i < 20 && fs65.existsSync(path66.join(home4, "RETRY")); i++)
                     await sleep6(500);
                 return report3({ home: home4, runId: held.runId, pid: running2.pid, botPid, selection: selection2, profileFile, wait: o.wait, print, errorLog: "" });
             }
             print(`NeroNet 已经在运行，不需要再次启动${held?.text?.[0] ? `（当前状态：${String(held.text[0]).replace(/[。.]$/, "")}）` : ""}。要重新启动，请先运行 ${onWindows ? "stop.bat" : "./stop.sh"}`);
             return { state: "already-running", home: home4, pid: running2.pid };
         }
-        fs66.rmSync(path65.join(home4, "STOP"), { force: true });
+        fs65.rmSync(path66.join(home4, "STOP"), { force: true });
         tidyDataFolder(home4);
         if (!onWindows) {
             for (const notice of [savedLoginNotice(home4, profile.qqArguments), sharedMemoryNotice()])
@@ -41765,13 +42314,13 @@ async function startNeroNet(o, { print = console.log, root = packageRoot, app = 
         }
         const runId3 = randomUUID4(), stamp2 = (new Date()).toISOString().replace(/[-:]/g, "").replace("T", "-").slice(0, 15);
         if (portable?.fallback)
-            new BoundedJsonl(path65.join(home4, "supervisor-metadata.jsonl")).append({ utc: (new Date()).toISOString(), runId: runId3, dataFolderFallback: portable.fallback });
-        const outLog = path65.join(home4, `supervisor-${stamp2}.out.log`), errorLog = path65.join(home4, `supervisor-${stamp2}.err.log`);
+            new BoundedJsonl(path66.join(home4, "supervisor-metadata.jsonl")).append({ utc: (new Date()).toISOString(), runId: runId3, dataFolderFallback: portable.fallback });
+        const outLog = path66.join(home4, `supervisor-${stamp2}.out.log`), errorLog = path66.join(home4, `supervisor-${stamp2}.err.log`);
         const args = onWindows ? [app, "supervisor", String(botPid), ...o.adminPid ? [String(o.adminPid)] : [], home4] : [app, "supervisor", home4];
-        const out = fs66.openSync(outLog, "a"), err2 = fs66.openSync(errorLog, "a");
+        const out = fs65.openSync(outLog, "a"), err2 = fs65.openSync(errorLog, "a");
         let child;
         try {
-            child = spawn8(nodePath, args, {
+            child = spawn9(nodePath, args, {
                 cwd: root,
                 detached: true,
                 windowsHide: true,
@@ -41780,8 +42329,8 @@ async function startNeroNet(o, { print = console.log, root = packageRoot, app = 
             });
         }
         finally {
-            fs66.closeSync(out);
-            fs66.closeSync(err2);
+            fs65.closeSync(out);
+            fs65.closeSync(err2);
         }
         child.unref();
         await sleep6(500);
@@ -41807,7 +42356,7 @@ async function report3({ home: home4, runId: runId3, pid: pid2, botPid, selectio
         const last = [...ownRun].reverse().find((r) => r.supervisorFailed);
         const tail = (() => {
             try {
-                return fs66.readFileSync(errorLog, "utf8").trim().split("\n").slice(-6).join(" ");
+                return fs65.readFileSync(errorLog, "utf8").trim().split("\n").slice(-6).join(" ");
             }
             catch {
                 return "";
@@ -41825,7 +42374,8 @@ async function report3({ home: home4, runId: runId3, pid: pid2, botPid, selectio
         print(`  NeroNet 在后台继续运行。状态页：http://127.0.0.1:5100/status ；要停止请运行 ${stopHint}。`);
         return { state, home: home4, runId: runId3, pid: pid2 };
     }
-    const status = state === "ready" ? "已就绪" : waitingLine(home4, runId3, result2);
+    const waiting2 = waitingLines(home4, runId3, result2);
+    const status = state === "ready" ? "已就绪" : result2?.state === "attach-failed" ? waiting2[0] : waiting2.join("\n  ");
     const boot = (() => {
         try {
             return bootstrapState(home4);
@@ -41895,14 +42445,14 @@ function shutdownEvidence(rows, { runId: runId3 = null, since = 0 } = {}) {
     return { attached: true, nativeDrained: !!drain?.closed, targetAlreadyExited: !closed.targetExists };
 }
 async function stopNeroNet(o, { print = console.log, root = packageRoot } = {}) {
-    let home4 = o.home ? path65.resolve(o.home) : null;
+    let home4 = o.home ? path66.resolve(o.home) : null;
     for (const dir of home4 ? [] : dataFolders(root))
         if (await runningSupervisor(dir)) {
             home4 = dir;
             break;
         }
     home4 ??= findDataFolder(root);
-    if (!fs66.existsSync(activeFile(home4))) {
+    if (!fs65.existsSync(activeFile(home4))) {
         print(`NeroNet 没有在运行（这个数据目录没有启动记录：${home4}）。`);
         return { stopped: false };
     }
@@ -41912,7 +42462,7 @@ async function stopNeroNet(o, { print = console.log, root = packageRoot } = {}) 
         return { stopped: false };
     }
     const since = Date.parse(running2.utc ?? "") || Date.now();
-    fs66.writeFileSync(path65.join(home4, "STOP"), "Operator requested normal application shutdown");
+    fs65.writeFileSync(path66.join(home4, "STOP"), "Operator requested normal application shutdown");
     const until = Date.now() + 4e4;
     while (Date.now() < until && await runningSupervisor(home4))
         await sleep6(250);
@@ -41935,10 +42485,10 @@ ${action}失败：${message2}`);
     if (!onWindows && process.getuid?.() === 0)
         return;
     try {
-        const dir = path65.join(root, "data");
-        fs66.mkdirSync(dir, { recursive: true });
-        const file = path65.join(dir, "launcher-failure.log");
-        fs66.appendFileSync(file, [`utc: ${(new Date()).toISOString()}`, `action: ${action}`, `message: ${message2}`, `system: ${os16.platform()} ${os16.release()} ${os16.arch()}`, `node: ${process.version}`, "", ""].join("\n"));
+        const dir = path66.join(root, "data");
+        fs65.mkdirSync(dir, { recursive: true });
+        const file = path66.join(dir, "launcher-failure.log");
+        fs65.appendFileSync(file, [`utc: ${(new Date()).toISOString()}`, `action: ${action}`, `message: ${message2}`, `system: ${os16.platform()} ${os16.release()} ${os16.arch()}`, `node: ${process.version}`, "", ""].join("\n"));
         console.error(`详细记录：${file}`);
     }
     catch {
@@ -41958,7 +42508,7 @@ async function main10(command2, args = process.argv.slice(3)) {
         process.exitCode = 1;
     }
 }
-var onWindows, sleep6, readJson3, LaunchError, fail5, OPTION_NAMES, USAGE, glibcVersion, MIN_GLIBC, activeFile, realOrSame, samePath, supervisorDetached, records, BUILD_MISMATCH2, WAITING, USER_WAITS, MANAGEMENT_EVENTS, START_LOCK_WAIT_MS;
+var onWindows, sleep6, readJson3, LaunchError, fail5, OPTION_NAMES, USAGE, glibcVersion, MIN_GLIBC, activeFile, realOrSame, samePath, supervisorDetached, records, WAITING, USER_WAITS, waitOver, MANAGEMENT_EVENTS, system32, START_LOCK_WAIT_MS;
 var init_launcher = __esm({
     "launcher.mjs"() {
         init_standby_server();
@@ -41972,7 +42522,6 @@ var init_launcher = __esm({
         init_environment();
         init_display();
         init_failure_texts();
-        init_startup_failure();
         init_account_binding();
         init_runtime_config();
         init_bootstrap_password();
@@ -41983,7 +42532,7 @@ var init_launcher = __esm({
         init_data_folder();
         onWindows = process.platform === "win32";
         sleep6 = (ms) => new Promise((resolve2) => setTimeout(resolve2, ms));
-        readJson3 = (file) => JSON.parse(fs66.readFileSync(file, "utf8").replace(/^\uFEFF/, ""));
+        readJson3 = (file) => JSON.parse(fs65.readFileSync(file, "utf8").replace(/^\uFEFF/, ""));
         LaunchError = class extends Error {
         };
         fail5 = (message2) => {
@@ -42013,13 +42562,13 @@ var init_launcher = __esm({
             }
         };
         MIN_GLIBC = [2, 35];
-        activeFile = (home4) => path65.join(home4, "active-supervisor.json");
+        activeFile = (home4) => path66.join(home4, "active-supervisor.json");
         realOrSame = (p2) => {
             try {
-                return fs66.realpathSync(p2);
+                return onWindows ? fs65.realpathSync.native(p2) : fs65.realpathSync(p2);
             }
             catch {
-                return path65.resolve(p2);
+                return path66.resolve(p2);
             }
         };
         samePath = (a, b) => onWindows ? realOrSame(a).toLowerCase() === realOrSame(b).toLowerCase() : realOrSame(a) === realOrSame(b);
@@ -42028,7 +42577,7 @@ var init_launcher = __esm({
             const names = tail === Infinity ? ["supervisor-metadata.2.jsonl", "supervisor-metadata.1.jsonl", "supervisor-metadata.jsonl"] : ["supervisor-metadata.jsonl"];
             const lines = names.flatMap((name) => {
                 try {
-                    return fs66.readFileSync(path65.join(home4, name), "utf8").trim().split("\n");
+                    return fs65.readFileSync(path66.join(home4, name), "utf8").trim().split("\n");
                 }
                 catch {
                     return [];
@@ -42043,7 +42592,6 @@ var init_launcher = __esm({
                 }
             }).filter(Boolean);
         };
-        BUILD_MISMATCH2 = "这个 QQ 里还留着另一个版本或另一个文件夹里的 NeroNet 组件，不能直接接入。请正常退出机器人 QQ 再重新登录；重新登录后 NeroNet 会自动接入";
         WAITING = {
             "account-login": onWindows ? "正在启动：等待 QQ 完成登录" : "正在启动：等待 QQ 完成登录（请在 QQ 窗口里登录机器人账号）",
             "waiting-for-bot": "等待中：没有找到机器人 QQ。请现在打开 QQ 并登录机器人账号，NeroNet 会自动接入",
@@ -42056,7 +42604,9 @@ var init_launcher = __esm({
             "administrator-generation-changed": "等待中：用 -AdminPid 排除的 QQ 已经退出或重新启动。请运行 stop.bat，再用新的进程号重新运行 start.bat"
         };
         USER_WAITS = new Set(["waiting-for-bot", "ambiguous-bot-process", "choose-bot-account", "other-accounts-only", "binding-unreadable", "other-build-loaded", "administrator-generation-changed"]);
+        waitOver = (result2, last) => result2?.state === "guarded" || Boolean(result2) && result2.state !== "waiting-for-bot" && Date.parse(result2.utc) >= Date.parse(last.utc);
         MANAGEMENT_EVENTS = ["standbyManagementStarted", "standbyManagementFailed", "applicationStarted", "managementStarted", "managementStartFailed"];
+        system32 = (exe, args) => new Promise((resolve2) => execFile10(path66.join(process.env.SystemRoot ?? "C:\\Windows", "System32", exe), args, { windowsHide: true, timeout: 6e4 }, (error2, stdout) => resolve2(error2 ? null : String(stdout))));
         START_LOCK_WAIT_MS = 18e4;
     }
 });
@@ -42067,9 +42617,9 @@ __export(upgrade_exports, {
     parseUpgradeArgs: () => parseUpgradeArgs,
     upgradeNeroNet: () => upgradeNeroNet
 });
-import fs67 from "node:fs";
-import path66 from "node:path";
-import { execFile as execFile11, spawn as spawn9 } from "node:child_process";
+import fs66 from "node:fs";
+import path67 from "node:path";
+import { execFile as execFile11, spawn as spawn10 } from "node:child_process";
 import { promisify as promisify9 } from "node:util";
 import { pipeline as pipeline4 } from "node:stream/promises";
 import readline from "node:readline/promises";
@@ -42105,16 +42655,16 @@ function parseUpgradeArgs(args) {
     return o;
 }
 function packageFolder(dir) {
-    if (fs67.existsSync(path66.join(dir, SUMS_FILE)))
+    if (fs66.existsSync(path67.join(dir, SUMS_FILE)))
         return dir;
-    const inner = fs67.readdirSync(dir, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => path66.join(dir, e.name)).filter((d) => fs67.existsSync(path66.join(d, SUMS_FILE)));
+    const inner = fs66.readdirSync(dir, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => path67.join(dir, e.name)).filter((d) => fs66.existsSync(path67.join(d, SUMS_FILE)));
     if (inner.length !== 1)
         fail6("没有在这个包里找到 NeroNet（缺少 SHA256SUMS.txt）。请使用发布页上的完整包");
     return inner[0];
 }
 async function extract(archive, into) {
-    fs67.mkdirSync(into, { recursive: true });
-    const tar = onWindows2 ? path66.join(process.env.SystemRoot ?? "C:\\Windows", "System32", "tar.exe") : "tar";
+    fs66.mkdirSync(into, { recursive: true });
+    const tar = onWindows2 ? path67.join(process.env.SystemRoot ?? "C:\\Windows", "System32", "tar.exe") : "tar";
     try {
         await exec7(tar, ["-xf", archive, "-C", into], { windowsHide: true, timeout: 6e5, maxBuffer: 1 << 20 });
     }
@@ -42123,7 +42673,7 @@ async function extract(archive, into) {
     }
 }
 async function runNew(root, args, nodePath) {
-    return exec7(nodePath, [path66.join(root, "app", "index.mjs"), ...args], { windowsHide: true, timeout: 3e5, maxBuffer: 1 << 22, env: productEnvironment() });
+    return exec7(nodePath, [path67.join(root, "app", "index.mjs"), ...args], { windowsHide: true, timeout: 3e5, maxBuffer: 1 << 22, env: productEnvironment() });
 }
 function terminalConfirm() {
     if (!process.stdin.isTTY || !process.stdout.isTTY)
@@ -42140,25 +42690,25 @@ function terminalConfirm() {
 }
 async function copyHashed(archive, copy) {
     const hash3 = crypto39.createHash("sha256");
-    fs67.mkdirSync(path66.dirname(copy), { recursive: true });
-    await pipeline4(fs67.createReadStream(archive), new Transform3({ transform(chunk2, _e, done) {
+    fs66.mkdirSync(path67.dirname(copy), { recursive: true });
+    await pipeline4(fs66.createReadStream(archive), new Transform3({ transform(chunk2, _e, done) {
             hash3.update(chunk2);
             done(null, chunk2);
-        } }), fs67.createWriteStream(copy, { flags: "wx" }));
+        } }), fs66.createWriteStream(copy, { flags: "wx" }));
     return hash3.digest("hex");
 }
 async function checkReleaseSignature(archive, copy, print, { publicKey, fetchSums, confirm }) {
-    let sums = path66.join(path66.dirname(archive), SUMS_FILE), sig = sums + ".minisig";
-    if (!fs67.existsSync(sums) || !fs67.existsSync(sig)) {
-        const version = /^NeroNet-(\d+\.\d+\.\d+)(?=[-.])/i.exec(path66.basename(archive))?.[1];
-        const into = path66.join(path66.dirname(copy), "..", "signature");
+    let sums = path67.join(path67.dirname(archive), SUMS_FILE), sig = sums + ".minisig";
+    if (!fs66.existsSync(sums) || !fs66.existsSync(sig)) {
+        const version = /^NeroNet-(\d+\.\d+\.\d+)(?=[-.])/i.exec(path67.basename(archive))?.[1];
+        const into = path67.join(path67.dirname(copy), "..", "signature");
         let why = "包名里没有版本号";
         if (version) {
             print(`包旁边没有 SHA256SUMS.txt 和 SHA256SUMS.txt.minisig，正在从发布页下载 ${version} 的这两个文件 ...`);
             try {
-                fs67.mkdirSync(into, { recursive: true });
+                fs66.mkdirSync(into, { recursive: true });
                 await fetchSums(version, into);
-                sums = path66.join(into, SUMS_FILE);
+                sums = path67.join(into, SUMS_FILE);
                 sig = sums + ".minisig";
                 why = null;
             }
@@ -42177,8 +42727,8 @@ async function checkReleaseSignature(archive, copy, print, { publicKey, fetchSum
             return {};
         }
     }
-    const text4 = fs67.readFileSync(sums);
-    const checked = verifySignature(text4, fs67.readFileSync(sig, "utf8"), publicKey);
+    const text4 = fs66.readFileSync(sums);
+    const checked = verifySignature(text4, fs66.readFileSync(sig, "utf8"), publicKey);
     if (!checked.valid)
         fail6(`发布签名核对没有通过（${checked.reason}）：这个包不是 NeroNet 的正式发布，或文件被改动。已停止，没有做任何改动`);
     const hash3 = await copyHashed(archive, copy);
@@ -42187,44 +42737,44 @@ async function checkReleaseSignature(archive, copy, print, { publicKey, fetchSum
     print("已核对发布签名。");
     return { signedVersion: /(?:^|\t)version:(\d+\.\d+\.\d+)/.exec(checked.trustedComment)?.[1] };
 }
-function moveOne(source, target, rename = fs67.renameSync) {
+function moveOne(source, target, rename = fs66.renameSync) {
     try {
         rename(source, target);
     }
     catch (e) {
         if (e?.code !== "EXDEV")
             throw e;
-        fs67.copyFileSync(source, target);
+        fs66.copyFileSync(source, target);
         try {
-            fs67.chmodSync(target, fs67.statSync(source).mode & 511);
+            fs66.chmodSync(target, fs66.statSync(source).mode & 511);
         }
         catch {
         }
         try {
-            fs67.rmSync(source);
+            fs66.rmSync(source);
         }
         catch (removing) {
-            fs67.rmSync(target, { force: true });
+            fs66.rmSync(target, { force: true });
             throw removing;
         }
     }
 }
-function moveFiles(rels, from, to, rename = fs67.renameSync) {
+function moveFiles(rels, from, to, rename = fs66.renameSync) {
     const moved = [];
     try {
         for (const rel of rels) {
-            const source = path66.join(from, rel);
-            if (!fs67.existsSync(source))
+            const source = path67.join(from, rel);
+            if (!fs66.existsSync(source))
                 continue;
-            fs67.mkdirSync(path66.dirname(path66.join(to, rel)), { recursive: true });
-            moveOne(source, path66.join(to, rel), rename);
+            fs66.mkdirSync(path67.dirname(path67.join(to, rel)), { recursive: true });
+            moveOne(source, path67.join(to, rel), rename);
             moved.push(rel);
         }
     }
     catch (e) {
         for (const rel of moved.reverse()) {
             try {
-                moveOne(path66.join(to, rel), path66.join(from, rel), rename);
+                moveOne(path67.join(to, rel), path67.join(from, rel), rename);
             }
             catch {
             }
@@ -42234,10 +42784,10 @@ function moveFiles(rels, from, to, rename = fs67.renameSync) {
     return moved;
 }
 function startPackage(root, o, nodePath, print) {
-    const own2 = path66.join(root, onWindows2 ? "node.exe" : "node");
-    const args = [path66.join(root, "app", "index.mjs"), "start", "--wait", String(o.wait), ...o.profile ? ["--profile", o.profile, "--home", o.home] : []];
+    const own2 = path67.join(root, onWindows2 ? "node.exe" : "node");
+    const args = [path67.join(root, "app", "index.mjs"), "start", "--wait", String(o.wait), ...o.profile ? ["--profile", o.profile, "--home", o.home] : []];
     return new Promise((resolve2) => {
-        const child = spawn9(fs67.existsSync(own2) ? own2 : nodePath, args, { cwd: root, windowsHide: true, stdio: ["ignore", "pipe", "pipe"], env: productEnvironment() });
+        const child = spawn10(fs66.existsSync(own2) ? own2 : nodePath, args, { cwd: root, windowsHide: true, stdio: ["ignore", "pipe", "pipe"], env: productEnvironment() });
         const out = (chunk2) => {
             for (const line of String(chunk2).split(/\r?\n/))
                 if (line.trim())
@@ -42249,28 +42799,28 @@ function startPackage(root, o, nodePath, print) {
         child.on("exit", (code) => resolve2(code ?? 1));
     });
 }
-async function upgradeNeroNet(o, { print = console.log, root = packageRoot, nodePath = process.execPath, current: current3 = product_default.version, running: running2 = runningSupervisor, stop: stop2 = stopNeroNet, rename = fs67.renameSync, publicKey = release_key_default.publicKey, fetchSums = (version, into) => downloadSums({ version, into, idleMs: SUMS_IDLE_MS }), confirm = terminalConfirm() } = {}) {
-    const home4 = path66.resolve(o.home ?? findDataFolder(root));
-    const work = path66.join(home4, "upgrade");
-    fs67.mkdirSync(work, { recursive: true });
-    for (const n2 of fs67.readdirSync(work).filter((n3) => n3.startsWith("incoming-")))
-        removeQuietly(path66.join(work, n2));
-    const from = path66.resolve(o.from);
-    if (!fs67.existsSync(from))
+async function upgradeNeroNet(o, { print = console.log, root = packageRoot, nodePath = process.execPath, current: current3 = product_default.version, running: running2 = runningSupervisor, stop: stop2 = stopNeroNet, rename = fs66.renameSync, publicKey = release_key_default.publicKey, fetchSums = (version, into) => downloadSums({ version, into, idleMs: SUMS_IDLE_MS }), confirm = terminalConfirm() } = {}) {
+    const home4 = path67.resolve(o.home ?? findDataFolder(root));
+    const work = path67.join(home4, "upgrade");
+    fs66.mkdirSync(work, { recursive: true });
+    for (const n2 of fs66.readdirSync(work).filter((n3) => n3.startsWith("incoming-")))
+        removeQuietly(path67.join(work, n2));
+    const from = path67.resolve(o.from);
+    if (!fs66.existsSync(from))
         fail6(`没有找到新版本的包：${from}`);
     let incoming = null, next, release = {};
-    if (fs67.statSync(from).isDirectory()) {
+    if (fs66.statSync(from).isDirectory()) {
         next = packageFolder(from);
         print("注意：从解压后的文件夹升级，无法核对发布签名。请只使用从 NeroNet 发布页下载的包。");
     }
     else {
-        incoming = path66.join(work, `incoming-${Date.now()}`);
-        const copy = path66.join(incoming, "package", path66.basename(from));
+        incoming = path67.join(work, `incoming-${Date.now()}`);
+        const copy = path67.join(incoming, "package", path67.basename(from));
         try {
             release = await checkReleaseSignature(from, copy, print, { publicKey, fetchSums, confirm });
             print("正在解压新版本 ...");
-            await extract(copy, path66.join(incoming, "files"));
-            next = packageFolder(path66.join(incoming, "files"));
+            await extract(copy, path67.join(incoming, "files"));
+            next = packageFolder(path67.join(incoming, "files"));
         }
         catch (e) {
             removeQuietly(incoming);
@@ -42279,18 +42829,18 @@ async function upgradeNeroNet(o, { print = console.log, root = packageRoot, node
     }
     try {
         let putBack2 = function (added, saved) {
-            const aside = path66.join(work, `failed-${version}-${Date.now()}`);
+            const aside = path67.join(work, `failed-${version}-${Date.now()}`);
             for (const rel of added) {
-                const file = path66.join(root, rel);
-                if (!fs67.existsSync(file))
+                const file = path67.join(root, rel);
+                if (!fs66.existsSync(file))
                     continue;
                 try {
-                    fs67.rmSync(file, { force: true });
+                    fs66.rmSync(file, { force: true });
                 }
                 catch {
                     try {
-                        fs67.mkdirSync(path66.dirname(path66.join(aside, rel)), { recursive: true });
-                        rename(file, path66.join(aside, rel));
+                        fs66.mkdirSync(path67.dirname(path67.join(aside, rel)), { recursive: true });
+                        rename(file, path67.join(aside, rel));
                     }
                     catch {
                     }
@@ -42299,8 +42849,8 @@ async function upgradeNeroNet(o, { print = console.log, root = packageRoot, node
             const left2 = [];
             for (const rel of saved) {
                 try {
-                    fs67.mkdirSync(path66.dirname(path66.join(root, rel)), { recursive: true });
-                    moveOne(path66.join(previous, rel), path66.join(root, rel), rename);
+                    fs66.mkdirSync(path67.dirname(path67.join(root, rel)), { recursive: true });
+                    moveOne(path67.join(previous, rel), path67.join(root, rel), rename);
                 }
                 catch {
                     left2.push(rel);
@@ -42308,7 +42858,7 @@ async function upgradeNeroNet(o, { print = console.log, root = packageRoot, node
             }
             return left2;
         };
-        if (path66.resolve(next).toLowerCase() === path66.resolve(root).toLowerCase())
+        if (path67.resolve(next).toLowerCase() === path67.resolve(root).toLowerCase())
             fail6("新版本的包不能就是当前目录");
         let version;
         try {
@@ -42346,38 +42896,38 @@ async function upgradeNeroNet(o, { print = console.log, root = packageRoot, node
                 await stop2({ home: o.home ?? void 0 }, { print: (t) => print(`  ${t}`), root });
             }
             catch (e) {
-                fs67.rmSync(path66.join(home4, "STOP"), { force: true });
+                fs66.rmSync(path67.join(home4, "STOP"), { force: true });
                 const still = !!await running2(home4);
                 const back2 = still ? 0 : await startPackage(root, o, nodePath, print);
                 fail6(`NeroNet 没有在规定时间内停止，没有做任何改动${still ? "，NeroNet 继续运行" : back2 === 0 ? "，已重新启动" : "，重新启动也没有成功，请查看上面的提示"}。（${e.message}）`);
             }
         }
         const restart = async () => wasRunning ? await startPackage(root, o, nodePath, print) === 0 ? "并重新启动" : "，但没有启动成功，请查看上面的提示" : "";
-        const older = fs67.readdirSync(work).filter((n2) => n2.startsWith("previous-") && !path66.resolve(next).toLowerCase().startsWith(path66.join(work, n2).toLowerCase()));
-        let previous = path66.join(work, `previous-${current3}`);
-        if (fs67.existsSync(previous))
-            previous = path66.join(work, `previous-${current3}-${Date.now()}`);
-        fs67.writeFileSync(path66.join(root, MARKER), "An upgrade is replacing the program files; do not start this folder now.");
+        const older = fs66.readdirSync(work).filter((n2) => n2.startsWith("previous-") && !path67.resolve(next).toLowerCase().startsWith(path67.join(work, n2).toLowerCase()));
+        let previous = path67.join(work, `previous-${current3}`);
+        if (fs66.existsSync(previous))
+            previous = path67.join(work, `previous-${current3}-${Date.now()}`);
+        fs66.writeFileSync(path67.join(root, MARKER), "An upgrade is replacing the program files; do not start this folder now.");
         let moved;
         try {
             moved = moveFiles(oldFiles, root, previous, rename);
         }
         catch (e) {
-            fs67.rmSync(path66.join(root, MARKER), { force: true });
+            fs66.rmSync(path67.join(root, MARKER), { force: true });
             fail6(`无法移开当前版本的文件（${e.code ?? e.message}），没有做任何改动${await restart()}`);
         }
         const copied = [];
         try {
             for (const rel of newFiles) {
-                fs67.mkdirSync(path66.dirname(path66.join(root, rel)), { recursive: true });
-                fs67.copyFileSync(path66.join(next, rel), path66.join(root, rel));
+                fs66.mkdirSync(path67.dirname(path67.join(root, rel)), { recursive: true });
+                fs66.copyFileSync(path67.join(next, rel), path67.join(root, rel));
                 copied.push(rel);
             }
             if (!onWindows2)
                 for (const rel of newFiles) {
                     try {
-                        if (fs67.statSync(path66.join(next, rel)).mode & 73)
-                            fs67.chmodSync(path66.join(root, rel), 493);
+                        if (fs66.statSync(path67.join(next, rel)).mode & 73)
+                            fs66.chmodSync(path67.join(root, rel), 493);
                     }
                     catch {
                     }
@@ -42387,18 +42937,18 @@ async function upgradeNeroNet(o, { print = console.log, root = packageRoot, node
             const left2 = putBack2(copied, moved);
             if (left2.length)
                 fail6(`复制新版本的文件失败（${e.code ?? e.message}），恢复 ${current3} 时有 ${left2.length} 个文件没能放回（例如 ${left2[0]}）。之前版本的文件在 ${previous}`);
-            fs67.rmSync(path66.join(root, MARKER), { force: true });
+            fs66.rmSync(path67.join(root, MARKER), { force: true });
             fail6(`复制新版本的文件失败（${e.code ?? e.message}），已恢复 ${current3}${await restart()}`);
         }
-        fs67.rmSync(path66.join(root, MARKER), { force: true });
+        fs66.rmSync(path67.join(root, MARKER), { force: true });
         print(`已换成 ${version}，正在启动 ...`);
         if (await startPackage(root, o, nodePath, print) === 0) {
-            if (path66.resolve(next).toLowerCase().startsWith(work.toLowerCase() + path66.sep))
+            if (path67.resolve(next).toLowerCase().startsWith(work.toLowerCase() + path67.sep))
                 removeQuietly(next);
             for (const old of older)
-                removeQuietly(path66.join(work, old));
-            const downloads = path66.join(work, "download");
-            if (path66.resolve(from).toLowerCase().startsWith(downloads.toLowerCase() + path66.sep))
+                removeQuietly(path67.join(work, old));
+            const downloads = path67.join(work, "download");
+            if (path67.resolve(from).toLowerCase().startsWith(downloads.toLowerCase() + path67.sep))
                 removeQuietly(downloads);
             print(`已${verb} ${version}。之前版本的文件保存在 ${previous}。确认没有问题后可以删除；其中的组件文件要等机器人 QQ 退出一次之后才能删除。`);
             print("提示：文件夹的名字不会随升级改变，以 NeroNet 显示的版本号为准。");
@@ -42414,11 +42964,11 @@ async function upgradeNeroNet(o, { print = console.log, root = packageRoot, node
                 fail6(`${version} 没有启动成功，并且没能停止，没有恢复 ${current3}。请运行停止命令后重新升级；之前版本的文件在 ${previous}`);
             }
         }
-        fs67.writeFileSync(path66.join(root, MARKER), "Restoring the previous version.");
+        fs66.writeFileSync(path67.join(root, MARKER), "Restoring the previous version.");
         const left = putBack2(newFiles, moved);
         if (left.length)
             fail6(`${version} 没有启动成功；恢复 ${current3} 时有 ${left.length} 个文件没能放回（例如 ${left[0]}，可能仍被 QQ 或其他程序占用）。退出机器人 QQ 后，把 ${previous} 里的文件复制回 ${root} 并删除 .install-incomplete。`);
-        fs67.rmSync(path66.join(root, MARKER), { force: true });
+        fs66.rmSync(path67.join(root, MARKER), { force: true });
         removeQuietly(previous);
         const back = await startPackage(root, o, nodePath, print);
         fail6(`${version} 没有启动成功，已恢复 ${current3}${back === 0 ? "并重新启动" : "，但它也没有启动成功，请查看上面的提示"}`);
@@ -42474,12 +43024,12 @@ var init_upgrade = __esm({
         MARKER = ".install-incomplete";
         removeQuietly = (dir) => {
             try {
-                fs67.rmSync(dir, { recursive: true, force: true });
+                fs66.rmSync(dir, { recursive: true, force: true });
             }
             catch {
             }
         };
-        listed = (root) => parseSums(fs67.readFileSync(path66.join(root, SUMS_FILE), "utf8")).map((r) => r.path);
+        listed = (root) => parseSums(fs66.readFileSync(path67.join(root, SUMS_FILE), "utf8")).map((r) => r.path);
         safeRelative = (rel) => !rel.split("/").includes("..") && !/^data(\/|$)/i.test(rel);
         confirms = (answer2) => /^(继续|y|yes)$/i.test(String(answer2).trim());
         SUMS_IDLE_MS = 15e3;

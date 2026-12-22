@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "product": "NeroNet",
-  "release": "2.3.0",
-  "basedOn": "2.2.2",
+  "release": "2.3.3",
+  "basedOn": "2.3.0",
   "controlAbi": 9,
-  "sourceCommit": "dc5cff5f8fa65544dbb57e3c7829a8e7c5de8415",
-  "sourceIdentity": "c38c28446aae469a25fcabab53231ecbaac14b85e0030953237e7f24d4d602f0",
-  "ruleId": "6668b848dfdf7f91f0502cf990635057ae2b3d07eeacc1c197c1229f72797c7d",
+  "sourceCommit": "949cde909a233acff87560d7f9b52c35667814fe",
+  "sourceIdentity": "80cb31b04e1db45c80eb53b934e7cfa1ef60e5852ab9a0cf3940708c1e70c670",
+  "ruleId": "b885fede5026087aa4fba101f32e37e27f772d689f5cd50342f8cb04914e59fa",
   "compiler": "MSVC 14.44.35207 x64",
   "windowsSdk": "10.0.26100.0",
   "compileFlags": [
@@ -26,19 +26,20 @@
     "childLocator": false
   },
   "changes": [
-    "Separate output limits for pushes and replies; requests over the size limit refused at the header",
-    "Discovery: interface tables checked by object and value; module snapshot retried; PE errors named",
-    "Command policy without the removed flash upload and album comment commands"
+    "A request body may be up to 1 MiB (was 8 KiB).",
+    "Bursts of pushes are written without pauses, 1024 places; lost pushes are reported.",
+    "The locator keeps the first service family when the second one cannot be proven.",
+    "Requests QQ refused, dropped or failed are answered at once."
   ],
   "artifacts": [
     {
       "name": "neronet_native_host.exe",
-      "sha256": "67809a53555786533255bf27cc3a7caf795ef90677e845acc50021dd6bf58331",
+      "sha256": "5c4ef6e20f2a6afb116dfa662131d7a69ffdd3213d645f6f3c4f401af12a509c",
       "sameAsPrevious": false
     },
     {
       "name": "neronet_live_binding.dll",
-      "sha256": "bb4aa2ba43890ad0e348cc5a7f2edf365c32cd2dd5b0458fda66371c6fde1d37",
+      "sha256": "5d6dfe9e0101c46beb2250e8104a04c37cfe6edee4a9532778cfefcf129614fe",
       "sameAsPrevious": false
     },
     {

@@ -1,6 +1,6 @@
 // Connect a NeroNet installation to an adapted qq-bridge in one step.
 //
-//   node connect-qqbridge.mjs --home <NeroNet data directory>
+//   node connect-qqbridge.mjs [--home <NeroNet data directory>]   without it: the data folder start uses
 //        --bridge <qq-bridge directory (adapted with apply-adapter.mjs)>
 //        [--uin <bot QQ>] [--check] [--show-token]
 //
@@ -17,6 +17,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import net from 'node:net';
 import {fileURLToPath} from 'node:url';
+import {packageDataFolder} from '../data-folder.mjs';
 
 const readJson=file=>{const text=fs.readFileSync(file,'utf8').replace(/^﻿/,'');try{return JSON.parse(text);}catch{throw Error(`${file} 不是有效的 JSON`);}};
 const stamp=()=>new Date().toISOString().replace(/[-:]/g,'').replace(/\..*/,'');
@@ -33,6 +34,7 @@ export function parseArgs(argv){
   else if(a==='--check')out.check=true;else if(a==='--show-token')out.showToken=true;
   else throw Error('不认识的参数 '+a);
  }
+ out.home??=packageDataFolder();
  if(!out.home)throw Error('需要用 --home 指定 NeroNet 的数据目录');
  if(!out.bridge)throw Error('需要用 --bridge 指定 qq-bridge 的目录');
  if(out.uin!==undefined&&!/^\d{5,12}$/.test(out.uin))throw Error('--uin 后面需要填写 QQ 号');

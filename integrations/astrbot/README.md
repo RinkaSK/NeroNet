@@ -1,6 +1,6 @@
 # NeroNet × AstrBot 接入指南
 
-适用版本：NeroNet 2.3.2（Windows 版；Linux 版的说明在 Linux 包里）；AstrBot 4.x。
+适用版本：NeroNet 2.3.3（Windows 版；Linux 版的说明在 Linux 包里）；AstrBot 4.x。
 
 本目录的文件：本指南、`connect-astrbot.bat`（双击运行）、`Connect-AstrBot.ps1`（一步配置脚本）和它调用的 `connect-astrbot.mjs`。
 
@@ -181,7 +181,7 @@ QQ 空间的动作（`send_qzone_msg`、`delete_qzone_msg`、`get_qzone_msg_list
 
 - **QQ 版本**：NeroNet 支持的 QQ 版本见 `docs\KNOWN_LIMITS.md`。
 - **插件**：AstrBot 插件市场有一千多个插件，无法逐个保证兼容。需要管理动作或非标准动作的插件，按第 6 节处理。
-- **管理动作**：群管理、请求处理和群公告动作需要开启 `group-admin`、`requests`、`group-notice` 档案后才能供插件使用（见第 6 节）。
+- **管理动作**：群管理、请求处理、发布和删除群公告的动作需要开启 `group-admin`、`requests`、`group-notice` 档案后才能供插件使用（见第 6 节）。
 - **QQ 空间插件**：自己读取 Cookie（`get_cookies`、`get_credentials`）再访问空间的插件，例如自动点赞类插件，需要开启 `web-credentials` 档案；开启后插件拿到的凭据等同于机器人账号的网页登录态。
 - **大模型工具调用**：「撤回」「戳一戳」这类由大模型自己决定调用的工具，是否真的执行取决于所用模型。小模型可能只用文字回答「已撤回」而没有实际调用，这与 NeroNet 无关。
 - **合并转发**：

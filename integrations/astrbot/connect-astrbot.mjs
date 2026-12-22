@@ -1,6 +1,6 @@
 // Connect a NeroNet installation to AstrBot in one step.
 //
-//   node connect-astrbot.mjs --home <NeroNet data directory>
+//   node connect-astrbot.mjs [--home <NeroNet data directory>]   without it: the data folder start uses
 //        [--astrbot-data <AstrBot data directory>]   same machine: also writes AstrBot's platform entry
 //        [--url ws://127.0.0.1:6199/ws]              where AstrBot's aiocqhttp adapter listens; otherwise the saved address is kept
 //        [--default-url <ws://...>]                  the address when NeroNet has no connection yet (the Docker installer);
@@ -25,6 +25,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import {fileURLToPath} from 'node:url';
+import {packageDataFolder} from '../data-folder.mjs';
 
 export const CLIENT_NAME='astrbot', PLATFORM_ID='neronet', DEFAULT_PORT=6199;
 
@@ -48,6 +49,7 @@ export function parseArgs(argv){
   else if(a==='--show-token')out.showToken=true;else if(a==='--admin')out.admin=next();
   else if(a==='--dashboard-password-file')out.dashboardPasswordFile=next();else if(a==='--callback-api-base')out.callbackApiBase=next();else throw Error('不认识的参数 '+a);
  }
+ out.home??=packageDataFolder();
  if(!out.home)throw Error('需要用 --home 指定 NeroNet 的数据目录');
  for(const [name,value] of [['--url',out.url],['--default-url',out.defaultUrl]])if(value!==undefined&&!wsUrl(value))throw Error(name+' 必须是 ws:// 或 wss:// 地址');
  if(out.token!==undefined&&(out.token.length<16||/\s/.test(out.token)))throw Error('--token 至少 16 个字符，不能有空格');

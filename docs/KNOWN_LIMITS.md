@@ -1,6 +1,6 @@
 # NeroNet 已知限制
 
-适用版本：2.3.2（Windows 版）。Linux（x64 / ARM64）和 Docker 的差别见第 8 节，完整说明在 Linux 包的 `docs/KNOWN_LIMITS.md`。
+适用版本：2.3.3（Windows 版）。Linux（x64 / ARM64）和 Docker 的差别见第 8 节，完整说明在 Linux 包的 `docs/KNOWN_LIMITS.md`。
 
 ## 1. 系统和 QQ 版本
 
@@ -12,8 +12,8 @@
 
 ## 2. 测试范围
 
-- 2.3.2 在 Windows（QQ 9.9.37、9.9.38）、Linux x64 Docker（Ubuntu 24.04，Linux QQ 3.2.36-55173）和 ARM64 PRoot（Linux QQ 3.2.36-55173）上完成了全部动作和媒体收发测试；Docker 一行安装还在 Debian 12 上测试了更新、卸载后重装和已有其他 AstrBot 的情况。2.3.1 还在 Debian 12 和 AlmaLinux 8 的 Docker 上完成了同样的测试，并在 Rocky Linux 9、AlmaLinux 9 上安装到显示登录二维码。
-- 更新方式测试了 Windows 用 `upgrade.bat` 从 2.2.2 和 2.3.1 原地升级，Linux 用 `upgrade.sh` 从 2.3.1 升级（ARM64 PRoot），以及 Docker 用安装脚本更新。
+- 2.3.3 在 Windows（QQ 9.9.37、9.9.38）、Linux x64 Docker（Ubuntu 24.04，Linux QQ 3.2.36-55173）和 ARM64 PRoot（Linux QQ 3.2.36-55173）上完成了全部动作和媒体收发测试。2.3.2 还在 Debian 12 上测试了 Docker 一行安装的更新、卸载后重装和已有其他 AstrBot 的情况。2.3.1 还在 Debian 12 和 AlmaLinux 8 的 Docker 上完成了同样的测试，并在 Rocky Linux 9、AlmaLinux 9 上安装到显示登录二维码。
+- 更新方式测试了 Windows 用 `upgrade.bat`、Linux 用 `upgrade.sh`（ARM64 PRoot）从 2.3.2 原地升级，以及 Docker 用安装脚本更新。
 - PRoot 只在 ARM64 Linux 上的 PRoot 和安卓 14 模拟器（含从 2.2.1 升级）上测试过，没有在真实手机上测试。
 - 没有做长时间连续运行测试。测试在有限的群和账号中进行，不能代表所有群和所有消息类型。
 
@@ -36,6 +36,8 @@
 发送：
 
 - 单个请求（HTTP 请求体或一条 WebSocket 消息）最大 64 MiB，超过时返回 `retcode 1400`（`NERONET_REQUEST_TOO_LARGE`），连接保持；超过 128 MiB 的 WebSocket 消息不读取并断开连接。更大的媒体请用 URL、路径或 `upload_file_stream`。
+- 一条消息的文字超过约 15000 字节（约 5000 个汉字）时，按顺序拆成几条发送，优先在换行处断开，其次在句末或空格处；引用留在第一条，返回最后一条的 `message_id`。最多拆成 10 条（约 150000 字节、5 万个汉字），超过时不发送，返回 `NERONET_REQUEST_TOO_LARGE`，请改发文件或合并转发。
+- 合并转发不拆分，内容太大时 QQ 会拒绝（`NERONET_FORWARD_FAILED`，代码 193）。实测 80 个节点、每个 300 字可以发送，100 个节点、每个 300 字被拒绝；更多内容请分成几个转发。
 - @ 的号码不在群里时按文字发送（不提醒），引用的消息 NeroNet 没有存过时去掉引用，其余内容照常发送，改动列在结果的 `degraded` 里。需要整条失败时开启“严格模式”（`messages.strictSegments`）。
 - 一条消息里有视频或音乐卡片和其他内容时，按顺序拆成几条发送（每个视频、每张音乐卡片单独一条），返回最后一条的 `message_id`。
 - 临时会话（群成员不加好友发起的私聊）：收到的消息上报为 `sub_type` 为 `group` 的私聊消息，`sender.group_id` 是来源群。只能回复最近 7 天内发来过临时消息的成员：用 `send_private_msg` 带 `group_id` 指定来源群，不带时使用对方最近一次的临时会话。对方是好友时一律按好友私聊发送。临时会话不能发送文件、合并转发和音乐卡片。
@@ -57,7 +59,7 @@
 - `get_image` 拿不到图片内容时（超过 8 MiB、地址不在 QQ 图片服务器范围内、下载失败）返回图片地址，原因写在 `content_error` 里。
 - `get_record` 转成 wav 以外的格式需要 ffmpeg，没有时返回 `NERONET_RECORD_CONVERTER_MISSING`。
 - `download_file` 只接受 http(s) 地址或 base64 内容，不复制本机文件，不支持自定义请求头；单个文件最大 100 MiB，超过一天自动删除。
-- 按地址下载文件（消息里的媒体、`download_file`）时不访问本机和内网地址；已连接的 OneBot 客户端所在主机的内网地址除外（本机和网关地址仍不访问）。启动前设置 `NERONET_ALLOW_PRIVATE_DOWNLOADS=1` 后不再限制。
+- 按地址下载文件（消息里的媒体、`download_file`）时不访问本机和内网地址；已连接的 OneBot 客户端所在主机的内网地址除外（本机和网关地址仍不访问）。代理软件把域名解析到 `198.18.0.0/15`（fake-ip）时照常下载。启动前设置 `NERONET_ALLOW_PRIVATE_DOWNLOADS=1` 后不再限制。
 - `get_friend_list` 只返回真实好友，不含“我的设备”。
 - `get_online_clients` 返回本次运行中 QQ 最近一次推送的在线设备列表，还没收到推送时为空。
 
